@@ -4,20 +4,364 @@
 // Set `updated` only when you materially revise a post.
 //
 // Body items: a string is a paragraph; an array is a bullet list;
-// { ol: [...] } is a numbered list; { code: "..." } is a code block.
+// { ol: [...] } is a numbered list; { code: "..." } is a code block;
+// { image, alt, caption } is a figure.
 // Inside any text, [[word]] renders as a teal bold brand highlight.
+
+import cleanHandwriting from '../assets/clean-handwriting.jpeg';
+import messyHandwriting from '../assets/messy-handwriting.jpeg';
+import differentPenColor from '../assets/different-pen-color.jpeg';
+import differentScoresheet from '../assets/different-scoresheet-style.jpg';
+import appPreview from '../assets/app-preview.webp';
+import blogWriteScoresheet from '../assets/blog-write-scoresheet.jpg';
+import blogGameAnalysis from '../assets/blog-game-analysis.jpg';
+import blogBlundersExplained from '../assets/blog-blunders-explained.jpg';
+import blogWccGame1Cover from '../assets/blog-wcc-game1-cover.jpg';
+import blogWccGame2Cover from '../assets/blog-wcc-game2-cover.jpg';
+import blogWccFormatCover from '../assets/blog-wcc-format-cover.jpg';
+import wccGame1KibitzzApp from '../assets/wcc-game1-kibitzz-app.jpg';
+import wccGame1KibitzzReview from '../assets/wcc-game1-kibitzz-review.jpg';
+import wccGame2KibitzzApp from '../assets/wcc-game2-kibitzz-app.jpg';
+import wccGame2KibitzzReview from '../assets/wcc-game2-kibitzz-review.jpg';
+import playerGukesh from '../assets/player-gukesh.jpg';
+import playerSindarov from '../assets/player-sindarov.jpg';
 
 const posts = [
   {
+    slug: 'world-chess-championship-2026-format-time-control-tiebreaks',
+    published: '2026-11-26',
+    category: 'World Chess Championship',
+    summaryLabel: 'Quick guide',
+    image: blogWccFormatCover,
+    imageAlt: 'D. Gukesh vs Javokhir Sindarov — World Chess Championship 2026 format, rules and tiebreaks',
+    title: 'World Chess Championship 2026: Format, time control & tiebreaks explained',
+    metaTitle: 'World Chess Championship 2026 Format, Rules, Time Control & Tiebreaks — Kibitzz',
+    description:
+      'Everything you need to know about the 2026 FIDE World Chess Championship (Gukesh vs Sindarov): the 14-game format, 7.5-point target, time controls, no-draw rule, tiebreaks, and $2.5M prize fund.',
+    blurb: 'How the 14-game match works, why players cannot agree to early draws, and what happens if it ends 7–7.',
+    answer:
+      'The 2026 FIDE World Chess Championship in Geneva between D. Gukesh and Javokhir Sindarov is a 14-game classical match. A win is 1 point and a draw is 0.5 points—the first player to reach 7.5 points wins immediately. If the match ends tied 7–7, rapid and blitz tiebreaks decide the champion on the same day.',
+    sections: [
+      {
+        h: '1. Match format: 14 games, first to 7.5 points',
+        body: [
+          'The championship is a head-to-head match between defending champion [[D. Gukesh]] and challenger [[Javokhir Sindarov]] over a maximum of [[14 classical games]].',
+          [
+            'Win: 1 point',
+            'Draw: 0.5 points',
+            'Loss: 0 points',
+          ],
+          'The first player to reach [[7.5 points]] wins the World Championship title right away, so if someone hits 7.5 before Game 14, the remaining games are not played.',
+        ],
+      },
+      {
+        h: '2. Time control: How much time is on the clock?',
+        body: [
+          'Classical chess gives players hours to calculate deep plans, with a strict checkpoint at move 40:',
+          [
+            'Moves 1 to 40: Each player gets 120 minutes (2 hours) on the clock.',
+            'Move 41 onwards: Both players receive an extra 30 minutes for the rest of the game, plus a 30-second increment added after every move starting from move 41.',
+          ],
+          'Because there is no time bonus per move during the first 40 moves, players who spend too long early on can fall into severe time trouble—just as Gukesh experienced around move 20 in Game 1.',
+        ],
+      },
+      {
+        h: '3. Why players cannot agree to an early draw',
+        body: [
+          'To keep games exciting, FIDE rules ban players from agreeing to a draw by mutual handshake before Black\'s 40th move.',
+          'The only way a game can end in a draw before move 40 is if the rules force it automatically—such as a [[threefold repetition]] (where the exact same position occurs three times) or stalemate. That is why Game 1 ended in 38 moves and Game 2 ended in 20 moves via repetition rather than a handshake.',
+        ],
+      },
+      {
+        h: '4. What happens if the match ends in a 7–7 tie?',
+        body: [
+          'If both players finish all 14 classical games locked at [[7–7]], the championship is decided on the same day through progressively faster [[tiebreak games]]:',
+          { ol: [
+            'Rapid tiebreaks: A series of shorter rapid games (starting at 15 minutes + 10 seconds per move) to try to break the deadlock.',
+            'Blitz tiebreaks: If the rapid games are still tied, the players move to even faster blitz games until a winner emerges.',
+          ] },
+        ],
+      },
+      {
+        h: '5. Prize fund: US $2,500,000',
+        body: [
+          'The total prize fund for the 2026 FIDE World Chess Championship is [[US $2,500,000]], structured to reward fighting chess:',
+          [
+            '$200,000 bonus per classical win: Each player earns $200,000 for every classical game they win.',
+            'Remaining pool split evenly: Whatever remains of the $2.5M pool is divided equally between the two players.',
+            'If decided on tiebreaks: When both players finish with the same number of classical wins (or all draws), the champion takes $1,300,000 and the runner-up takes $1,200,000.',
+          ],
+          'Follow our round-by-round recaps and replay every game\'s PGN directly inside [[Kibitzz]].',
+        ],
+      },
+    ],
+    related: ['world-chess-championship-2026-game-2-gukesh-sindarov', 'world-chess-championship-2026-game-1-sindarov-gukesh', 'how-to-analyze-a-chess-game'],
+  },
+
+  {
+    slug: 'world-chess-championship-2026-game-2-gukesh-sindarov',
+    published: '2026-11-25',
+    category: 'World Chess Championship',
+    summaryLabel: 'Game 2 snapshot',
+    image: blogWccGame2Cover,
+    imageAlt: 'D. Gukesh vs Javokhir Sindarov — World Chess Championship 2026 Game 2 cover',
+    title: 'World Chess Championship 2026, Game 2: Gukesh vs Sindarov',
+    metaTitle: 'World Chess Championship 2026 Game 2: Gukesh vs Sindarov Explained — Kibitzz',
+    description:
+      'Easy-to-follow recap of Game 2 of the 2026 FIDE World Chess Championship: why Gukesh played the quiet London System, how Sindarov neutralized it, and full board diagrams.',
+    blurb: 'Gukesh surprises everyone with a quiet London System, but Sindarov stays solid for a 20-move draw (1.0–1.0).',
+    answer:
+      'In Game 2 in Geneva, defending champion D. Gukesh (White) surprised fans by choosing the calm, solid London System instead of an aggressive opening. Challenger Javokhir Sindarov (Black) knew the setup well and neutralized every threat. With little time left on his clock and no clear way to break through, Gukesh accepted a draw by repetition on move 20, keeping the match tied 1.0–1.0.',
+    sections: [
+      {
+        h: 'The matchup: Gukesh takes White for the first time',
+        body: [
+          {
+            matchup: {
+              event: 'Salesforce FIDE World Championship 2026 · Round 2 · Geneva',
+              result: '½–½ (Match: 1.0–1.0)',
+              white: { name: 'D. Gukesh', meta: 'Defending Champion · India', image: playerGukesh },
+              black: { name: 'Javokhir Sindarov', meta: 'Challenger · Uzbekistan', image: playerSindarov },
+            },
+          },
+          'In chess, playing the White pieces gives you the first move—and usually the best chance to push for a win. After defending hard for a draw with Black in Game 1, most fans expected the 20-year-old champion [[D. Gukesh]] to come out swinging in Game 2.',
+          'Instead, he chose patience over fireworks.',
+        ],
+      },
+      {
+        h: 'Why the London System was such a big surprise',
+        body: [
+          'On move 3, Gukesh played 3. Bf4—the [[London System]]. At the amateur level, the London is famous for being safe and easy to play without memorizing mountains of theory. At a World Championship, though, it is rare because Black usually has comfortable ways to equalize.',
+          'Challenger [[Javokhir Sindarov]] did not flinch. He calmly placed his pawns in the center (c5 and e6), developed his pieces to natural squares, and blocked White\'s dark-squared bishop from ever becoming dangerous.',
+          {
+            board: {
+              fen: '2rqbrk1/pp1nb1pp/4p3/2pp1p2/P2P4/2PBP1B1/1P1NQPPP/R4RK1 w - - 0 16',
+              from: 'f7',
+              to: 'f5',
+              caption: 'After 15...f5: Sindarov locks down the center so Gukesh\'s pieces have no easy targets to attack.',
+            },
+          },
+        ],
+      },
+      {
+        h: 'Clock pressure and the 20-move draw',
+        body: [
+          'Even in a quiet position, chess at the highest level takes enormous mental energy. Gukesh spent long stretches thinking on moves 12 and 16, falling behind on the clock while Sindarov answered quickly and confidently.',
+          'Rather than take an unnecessary risk with less time left, Gukesh moved his bishop back and forth (Be5 and Bg3) while Sindarov\'s knight danced between d7 and f6. When the exact same board position appeared three times—a rule known as [[threefold repetition]]—the game ended peacefully in a draw on move 20.',
+          {
+            board: {
+              fen: '2rqbrk1/pp2b1pp/4pn2/2pp1p2/P2P4/2PBPPB1/1P1NQ1PP/R4RK1 w - - 9 21',
+              from: 'd7',
+              to: 'f6',
+              caption: 'Final position after 20...Nf6: Neither player wants to blink, so the game ends in a draw (1.0–1.0 overall).',
+            },
+          },
+        ],
+      },
+      {
+        h: 'Full Game 2 moves (PGN) & Kibitzz App preview',
+        body: [
+          'Here is how Game 2 looks inside the [[Kibitzz]] app—showing the Board Analysis at move 17 (Be5, -0.7) alongside the Coach\'s Review & Move Statistics (zero mistakes, misses, or blunders from either side):',
+          {
+            images: [
+              {
+                src: wccGame2KibitzzApp,
+                alt: 'Kibitzz app Board Analysis screenshot of World Chess Championship 2026 Game 2 between Gukesh D and Javokhir Sindarov at move 17. Be5',
+              },
+              {
+                src: wccGame2KibitzzReview,
+                alt: 'Kibitzz app Game Review of World Chess Championship 2026 Game 2 showing Coach\'s Review and Move Statistics (zero mistakes, misses, or blunders)',
+              },
+            ],
+            caption: 'Game 2 in the Kibitzz app: Board Analysis (left) and Coach\'s Review & Move Statistics (right).',
+          },
+          'Want to play through the game yourself? Copy this PGN into [[Kibitzz]] to step through every move with engine analysis:',
+          { code: '[Event "Salesforce FIDE World Championship 2026"]\n[Site "Geneva SUI"]\n[Date "2026.11.25"]\n[Round "2"]\n[White "Gukesh, D."]\n[Black "Sindarov, Javokhir"]\n[Result "1/2-1/2"]\n[Opening "London System"]\n\n1. d4 d5 2. Nf3 Nf6 3. Bf4 c5 4. e3 e6 5. Nbd2 Nc6 6. c3 Be7 7. Ne5 Qb6 8. Rb1 Nxe5 9. Bxe5 Bd7 10. a4 O-O 11. Bd3 Qd8 12. O-O Rc8 13. Ra1 Be8 14. Qe2 Nd7 15. Bg3 f5 16. f3 Nf6 17. Be5 Nd7 18. Bg3 Nf6 19. Be5 Nd7 20. Bg3 Nf6 1/2-1/2' },
+        ],
+      },
+    ],
+    related: ['world-chess-championship-2026-game-1-sindarov-gukesh', 'how-to-analyze-a-chess-game', 'chess-blunders-mistakes-inaccuracies'],
+  },
+
+  {
+    slug: 'world-chess-championship-2026-game-1-sindarov-gukesh',
+    published: '2026-11-24',
+    category: 'World Chess Championship',
+    summaryLabel: 'Game 1 snapshot',
+    image: blogWccGame1Cover,
+    imageAlt: 'Javokhir Sindarov vs D. Gukesh — World Chess Championship 2026 Game 1 cover',
+    title: 'World Chess Championship 2026, Game 1: Sindarov vs Gukesh',
+    metaTitle: 'World Chess Championship 2026 Game 1: Sindarov vs Gukesh Explained — Kibitzz',
+    description:
+      'Plain-English breakdown of Game 1 of the 2026 FIDE World Chess Championship: how Gukesh survived heavy time trouble against Sindarov in a 38-move Berlin Defense draw.',
+    blurb: 'Sindarov puts Gukesh under heavy clock pressure in Game 1, but the champion defends accurately to draw in 38 moves.',
+    answer:
+      'In the opening game of the 2026 World Chess Championship in Geneva, challenger Javokhir Sindarov (White) traded queens early to test defending champion D. Gukesh (Black) in a technical endgame. Sindarov built a huge lead on the clock, forcing Gukesh to defend with seconds ticking down—but Gukesh held firm until White forced a draw by repetition on move 38.',
+    sections: [
+      {
+        h: 'The opening battle: Queens off by move 8',
+        body: [
+          {
+            matchup: {
+              event: 'Salesforce FIDE World Championship 2026 · Round 1 · Geneva',
+              result: '½–½ (38 moves)',
+              white: { name: 'Javokhir Sindarov', meta: 'Challenger · Uzbekistan', image: playerSindarov },
+              black: { name: 'D. Gukesh', meta: 'Defending Champion · India', image: playerGukesh },
+            },
+          },
+          'In the first game of a 14-game World Championship, nerves are high. [[Javokhir Sindarov]], playing White, chose the [[Berlin Defense]]—a famous opening that trades off both queens by move 8 (8. Qxd8+ Kxd8).',
+          'Without queens on the board, there are fewer sudden checkmate tricks. Instead, it becomes a slow, grinding test of precision and patience.',
+        ],
+      },
+      {
+        h: 'Gukesh falls into deep time trouble',
+        body: [
+          'Every tournament game uses a chess clock, and running low on time is one of the toughest pressures in chess. Sindarov came well-prepared and played his opening moves rapidly, building a massive time lead.',
+          'By move 20, Gukesh was burning through his remaining minutes to find the exact defensive moves as Sindarov pushed pawns forward on the kingside. On move 23, Gukesh spotted a clean way to simplify the center by capturing White\'s e5 pawn with his knight (23...Nxe5), relieving the pressure just in time.',
+          {
+            board: {
+              fen: 'r5r1/1pp1kpp1/4b2p/2p1n2N/1bP3P1/1P2B2P/4RP2/3RN1K1 w - - 0 24',
+              from: 'g6',
+              to: 'e5',
+              caption: 'After 23...Nxe5: Gukesh trades off dangerous pieces in the center to stay safe while low on time.',
+            },
+          },
+        ],
+      },
+      {
+        h: 'The dramatic finish: 32. Bxh6+ forces a repetition',
+        body: [
+          'Even after more pieces were traded off, Sindarov kept probing for a win. On move 32, he played [[32. Bxh6+]], capturing the pawn in front of Gukesh\'s king with check—while his bishop stayed safely defended by his rook on h5.',
+          'Once Gukesh\'s king stepped back to g8, Sindarov\'s rook swung back and forth between g5 and h5, threatening discovered checks with the bishop and keeping the Black king boxed in. Neither player could safely break the pattern, so after 38 moves the game ended in a draw by threefold repetition (0.5–0.5).',
+          {
+            board: {
+              fen: 'r2r4/1pp2pk1/2n4B/2p4R/2P3P1/1PbN3P/8/3R2K1 b - - 0 32',
+              from: 'e3',
+              to: 'h6',
+              spot: true,
+              caption: '32. Bxh6+! Supported by the rook on h5, the bishop captures with check—setting up a repeating rook check between g5 and h5.',
+            },
+          },
+        ],
+      },
+      {
+        h: 'Full Game 1 moves (PGN) & Kibitzz App preview',
+        body: [
+          'Here is how Game 1 looks inside the [[Kibitzz]] app—showing the Board Analysis at move 8 (Qxd8+, +0.6) alongside the Coach\'s Review & Move Statistics (28 Best moves for Sindarov, 29 Best moves for Gukesh, zero mistakes):',
+          {
+            images: [
+              {
+                src: wccGame1KibitzzApp,
+                alt: 'Kibitzz app Board Analysis screenshot of World Chess Championship 2026 Game 1 between Javokhir Sindarov and Gukesh D at move 8. Qxd8+',
+              },
+              {
+                src: wccGame1KibitzzReview,
+                alt: 'Kibitzz app Game Review of World Chess Championship 2026 Game 1 showing Coach\'s Review and Move Statistics (28 vs 29 Best moves, 0 mistakes)',
+              },
+            ],
+            caption: 'Game 1 in the Kibitzz app: Board Analysis (left) and Coach\'s Review & Move Statistics (right).',
+          },
+          'Copy this PGN into [[Kibitzz]] to replay the entire Game 1 endgame move by move:',
+          { code: '[Event "Salesforce FIDE World Championship 2026"]\n[Site "Geneva SUI"]\n[Date "2026.11.24"]\n[Round "1"]\n[White "Sindarov, Javokhir"]\n[Black "Gukesh, D."]\n[Result "1/2-1/2"]\n[Opening "Ruy Lopez: Berlin Defense"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. d4 Nd6 6. Bxc6 dxc6 7. dxe5 Nf5 8. Qxd8+ Kxd8 9. Rd1+ Ke8 10. Nc3 Ne7 11. h3 Ng6 12. Be3 Be7 13. Ne4 Bd7 14. c4 a5 15. Rd2 a4 16. Rad1 Be6 17. b3 Bb4 18. Re2 h6 19. Ng3 c5 20. Nh5 Rg8 21. g4 Ke7 22. Ne1 axb3 23. axb3 Nxe5 24. f4 g6 25. Ng3 Nc6 26. f5 gxf5 27. Nxf5+ Kf6 28. Rf2 Rgd8 29. Nd3 Bxf5 30. Rxf5+ Kg7 31. Rh5 Bc3 32. Bxh6+ Kg8 33. Rg5+ Kh7 34. Rh5 Kg8 35. Rg5+ Kh7 36. Rh5 Kg8 37. Rg5+ Kh7 38. Rh5 Kg8 1/2-1/2' },
+        ],
+      },
+    ],
+    related: ['world-chess-championship-2026-game-2-gukesh-sindarov', 'how-to-analyze-a-chess-game', 'chess-blunders-mistakes-inaccuracies'],
+  },
+
+  {
+    slug: 'how-to-write-a-chess-scoresheet',
+    published: '2026-11-26',
+    category: 'How To: Chess',
+    image: blogWriteScoresheet,
+    imageAlt: 'Paper chess scoresheet on a tournament table with a pen, chessboard corner and digital clock',
+    title: 'How to write a chess scoresheet (simple notation guide)',
+    metaTitle: 'How to Write & Fill Out a Chess Scoresheet (Algebraic Notation) — Kibitzz',
+    description:
+      'Step-by-step beginner guide to writing a chess scoresheet: piece letters, captures, castling, promotion, what to do when two pieces can move to the same square, and FIDE rules.',
+    blurb: 'A clear, beginner-friendly guide to recording your chess moves on a tournament scoresheet.',
+    answer:
+      'To write a chess scoresheet, fill in the player names, round, and date at the top, then write each move using the capital piece letter (K, Q, R, B, N, or no letter for a pawn) followed by the destination square (like Nf3 or e4). Always play your move on the board before writing it down, and sign both sheets with the final score at the end.',
+    sections: [
+      {
+        h: '1. Fill in the top of the sheet before you start',
+        body: [
+          'Before your clock starts, write the basic details at the top: Event name, Round number, Board number, Date, and both players\' names (White on the left, Black on the right). Getting the colors right matters—recording your moves in the wrong column makes the whole sheet hard to follow.',
+          'Use a pen rather than a pencil in rated tournaments so the record cannot be erased, and keep the sheet where the tournament referee (arbiter) can see it.',
+        ],
+      },
+      {
+        h: '2. Learn the board coordinates and piece letters',
+        body: [
+          'Every square on a chessboard has a two-character address: a column letter from a to h (left to right from White\'s side) and a row number from 1 to 8 (bottom to top from White\'s side). A quick check: the corner square a1 is always dark.',
+          'Each chess piece has a single capital letter:',
+          [
+            'K — King',
+            'Q — Queen',
+            'R — Rook',
+            'B — Bishop',
+            'N — Knight (we use N because K is already taken by the King)',
+            'Pawns have no letter—just write the square the pawn lands on, such as e4 or d5.',
+          ],
+          { image: cleanHandwriting, alt: 'Handwritten chess scoresheet showing neat Standard Algebraic Notation moves', caption: 'Clean chess notation: capital piece letters, lowercase target squares, and aligned White and Black columns.' },
+        ],
+      },
+      {
+        h: '3. How to write captures, castling, promotions and checks',
+        body: [
+          'Special moves only need a few extra symbols:',
+          [
+            'Captures: add an x before the destination square (Bxf7). When a pawn captures, write its starting column, x, and the target square (exd5). For an en passant capture, write the square your pawn lands on (like exd6).',
+            'Castling: write 0-0 (or O-O) for short kingside castling, and 0-0-0 (or O-O-O) for long queenside castling.',
+            'Pawn promotion: when a pawn reaches the last row, write the square, an equals sign, and the new piece (e8=Q or a1=N). If it captures to get there, write dxe8=Q.',
+            'Check and checkmate: add + for check (Qh5+) and # for checkmate (Qxf7#).',
+            'Draw offers: if you or your opponent offers a draw, write (=) next to that move.',
+          ],
+          { code: '1. e4     e5\n2. Nf3    Nc6\n3. Bb5    a6\n4. Ba4    Nf6\n5. 0-0    Be7\n6. Bxc6   dxc6' },
+        ],
+      },
+      {
+        h: '4. What if two identical pieces can reach the same square?',
+        body: [
+          'Sometimes two knights or two rooks could both legally move to the same target square. To make clear which one moved, add its starting column or row right after the piece letter:',
+          { ol: [
+            'Different columns: add the starting column letter (Nbd2 means the knight on the b-file moved to d2).',
+            'Same column, different rows: add the starting row number (R1e2 means the rook on the 1st rank moved to e2).',
+            'Same column and same row (rare, after a promotion): write both (Qh4e1).',
+          ] },
+        ],
+      },
+      {
+        h: '5. Tournament rules every player should know',
+        body: [
+          { image: differentPenColor, alt: 'Handwritten chess scoresheet with clear ink strokes and neat single-line correction', caption: 'Made a mistake? Cross it out with one clean line instead of scribbling over it.' },
+          [
+            'Play first, write second: official FIDE rules require you to make your move on the board before writing it down—you cannot write a move in advance while thinking. Writing it right before pressing your clock is a good habit so you never skip a row.',
+            'Fix mistakes cleanly: draw a single neat line through a wrong move and write the right one beside or below it.',
+            'Low on time? If you have under 5 minutes left (and the clock adds less than 30 seconds per move), you can stop writing until the time control passes, then copy the missing moves from your opponent\'s sheet.',
+            'Finishing the game: write the result at the bottom (1-0 for White win, 0-1 for Black win, ½-½ for a draw), and make sure both players sign both sheets.',
+          ],
+          'After the game, take a quick photo of your sheet with [[Kibitzz]] to turn your handwritten moves into a digital game with instant Stockfish analysis.',
+        ],
+      },
+    ],
+    related: ['how-to-digitize-a-chess-scoresheet', 'what-is-chess-ocr', 'how-to-analyze-a-chess-game'],
+  },
+
+  {
     slug: 'how-to-digitize-a-chess-scoresheet',
     published: '2026-10-06',
-    title: 'How to digitize a chess scoresheet',
-    metaTitle: 'How to Digitize a Chess Scoresheet (2 Ways) — Kibitzz',
+    updated: '2026-11-26',
+    category: 'How To: Chess',
+    image: cleanHandwriting,
+    imageAlt: 'Handwritten chess scoresheet with clean algebraic notation',
+    title: 'How to digitize a chess scoresheet (and convert to PGN)',
+    metaTitle: 'How to Digitize a Chess Scoresheet & Convert to PGN — Kibitzz',
     description:
-      'Two ways to turn a handwritten chess scoresheet into a digital game you can replay and analyze: typing it in, or using a scanning app. Steps, tips and trade-offs.',
-    blurb: 'Two ways to get a handwritten game onto your phone or computer, and which one fits you.',
+      'Two easy ways to turn a handwritten chess scoresheet into a digital game and PGN file: typing moves by hand, or scanning with an app. Includes a PGN guide and tips.',
+    blurb: 'Turn a paper chess scoresheet into a playable digital game or PGN file—manually or with a phone camera.',
     answer:
-      'To digitize a chess scoresheet, you either photograph/upload it on the Kibitzz app and let it read the handwriting for you, or re-enter the moves by hand into the chess board. Either way, the goal is a playable game or a PGN file you can replay and run through the engine.',
+      'To digitize a chess scoresheet, either take a photo of it with Kibitzz so it reads your handwriting and creates a PGN file automatically, or type the moves by hand into a digital chess board. Either way, you end up with a playable game you can save, share, and check with a chess engine.',
     sections: [
       {
         h: 'Why digitize your scoresheets at all?',
@@ -35,7 +379,7 @@ const posts = [
             'Enter the moves in order, one at a time, from the scoresheet.',
             'If a move is rejected as illegal, re-read the sheet: you have usually mistaken a symbol or skipped a move.',
             'Fill in the player names, event, date and result.',
-            'Save or export the game as PGN.',
+            'Save or export the game as a .pgn file.',
           ] },
           'This is accurate and free, but it is slow. Entering a 40-move game carefully takes several minutes, and a pile of tournament sheets can take an evening.',
         ],
@@ -44,17 +388,26 @@ const posts = [
         h: 'Method 2: Photograph it and use a scanner app',
         body: [
           'A scoresheet scanner reads the handwriting from a photo and rebuilds the game for you. The better ones do more than read characters: they check each reading against the rules of chess, so a smudged move that could only be one legal move is corrected automatically.',
+          { image: appPreview, alt: 'Kibitzz app preview showing scanned scoresheet converted to playable board and analysis', caption: 'Kibitzz converts a photo of a handwritten scoresheet into a validated board and Stockfish review in seconds.' },
           { ol: [
             'Place the sheet flat on a table with even lighting and no shadow across it.',
             'Photograph the whole sheet from directly above, with all move columns in frame.',
-            'Let the app read it, then step through the reconstructed game and fix any move it misread as illegal.',
-            'Export or analyze the finished game.',
+            'Let the app read it, then step through the reconstructed game and fix any move it flagged.',
+            'Export as PGN or analyze the finished game right away.',
           ] },
           '[[Kibitzz]] works this way: you photograph the handwritten sheet, it reconstructs the game move by move, validates every move against the rules and runs Stockfish analysis. For a typical 40-move game that takes about 8 seconds from photo to playable game.',
         ],
       },
       {
-        h: 'Tips that make these methods more accurate',
+        h: 'What the resulting PGN file looks like',
+        body: [
+          'PGN stands for Portable Game Notation—the universal plain-text format that nearly every engine, database and chess website opens. A PGN has two parts: header tags in square brackets, followed by the moves and result:',
+          { code: '[Event "Club Night"]\n[Site "Bengaluru"]\n[Date "2026.10.06"]\n[Round "1"]\n[White "Player A"]\n[Black "Player B"]\n[Result "1-0"]\n\n1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# 1-0' },
+          'Watch out for common hand-conversion traps: use capital letter O for castling (O-O, not 0-0), use English piece letters (N for knight), and make sure the Result tag matches the final token (1-0, 0-1, or 1/2-1/2).',
+        ],
+      },
+      {
+        h: 'Tips that make any method more accurate',
         body: [
           [
             'Write clearly during the game. Distinguish b from 6, and 1 from l, because those are the most common sources of misreads.',
@@ -65,86 +418,24 @@ const posts = [
           ],
         ],
       },
-      {
-        h: 'Which method should you choose?',
-        body: [
-          'If you play one or two games a month, typing them in is fine. If you play regularly, coach students, or run a club and collect many sheets, a scanner saves hours and removes most of the copying errors. Many players mix the two: scan first, then correct the few moves the scanner was unsure about.',
-        ],
-      },
     ],
-    related: ['how-to-convert-chess-scoresheet-to-pgn', 'what-is-chess-ocr', 'how-to-analyze-a-chess-game'],
-  },
-
-  {
-    slug: 'how-to-convert-chess-scoresheet-to-pgn',
-    published: '2026-10-06',
-    title: 'How to convert a chess scoresheet to PGN',
-    metaTitle: 'How to Convert a Chess Scoresheet to PGN — Kibitzz',
-    description:
-      'Learn what PGN is and how to turn a handwritten chess scoresheet into a clean PGN file: header tags, move format, castling, results, and how to validate the result.',
-    blurb: 'What a PGN file contains and how to turn a handwritten sheet into one without errors.',
-    answer:
-      'To convert a chess scoresheet to PGN, write the game as a short header of tags followed by the moves in standard algebraic notation and the result. You can type that by hand, or photograph the sheet and let a scanner such as Kibitzz produce the PGN for you.',
-    sections: [
-      {
-        h: 'What is a PGN file?',
-        body: [
-          'PGN stands for Portable Game Notation. It is a plain-text format for chess games that nearly every engine, database and chess website can open. Because it is just text, you can store it, email it or paste it into an analysis board.',
-        ],
-      },
-      {
-        h: 'What does a PGN look like?',
-        body: [
-          'A PGN has two parts: header tags in square brackets, then the moves. Here is a complete, very short example:',
-          { code: '[Event "Club Night"]\n[Site "Bengaluru"]\n[Date "2026.10.06"]\n[Round "1"]\n[White "Player A"]\n[Black "Player B"]\n[Result "1-0"]\n\n1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# 1-0' },
-          'The seven tags above (Event, Site, Date, Round, White, Black and Result) are the standard set. The game ends with the result: 1-0 for a White win, 0-1 for a Black win, 1/2-1/2 for a draw, or * if the game is unfinished.',
-        ],
-      },
-      {
-        h: 'How to convert a scoresheet to PGN by hand',
-        body: [
-          { ol: [
-            'Copy the header details from the top of the sheet: players, event, round, date and result.',
-            'Write the moves in order as White move, Black move, with the move number before each pair.',
-            'Use the PGN spelling for special moves: O-O and O-O-O for castling (the capital letter O, not the digit zero), x for captures, = for promotion such as e8=Q, + for check and # for checkmate.',
-            'End with the result token, matching the Result tag.',
-            'Paste the text into a chess board or database and replay it. An illegal move means you miscopied something earlier.',
-            'Save the file with a .pgn extension.',
-          ] },
-        ],
-      },
-      {
-        h: 'Common mistakes when writing PGN',
-        body: [
-          [
-            'Using zeros instead of the letter O for castling.',
-            'Omitting a move, which makes every later move illegal in the replay.',
-            'Mixing up similar-looking characters, such as b and 6 or 1 and l.',
-            'Writing piece letters from another language, such as S for a knight, instead of the English N.',
-            'Forgetting the result, or giving a Result tag that does not match the last move.',
-          ],
-        ],
-      },
-      {
-        h: 'Converting a scoresheet to PGN automatically',
-        body: [
-          'A scoresheet scanner, such as [[Kibitzz]] skips the typing. You photograph the handwritten sheet and the app reads the moves, rebuilds the game, validates every move against the rules of chess and gives you a game you can export as PGN. [[Kibitzz]] supports PGN export, so the digitized game opens in any engine or chess database.',
-        ],
-      },
-    ],
-    related: ['how-to-digitize-a-chess-scoresheet', 'what-is-chess-ocr', 'how-to-analyze-a-chess-game'],
+    related: ['what-is-chess-ocr', 'how-to-analyze-a-chess-game', 'chess-blunders-mistakes-inaccuracies'],
   },
 
   {
     slug: 'what-is-chess-ocr',
-    published: '2026-10-06',
-    title: 'What is chess OCR?',
-    metaTitle: 'What Is Chess OCR? Reading Handwritten Scoresheets — Kibitzz',
+    published: '2026-10-12',
+    updated: '2026-11-26',
+    category: 'Technology',
+    image: messyHandwriting,
+    imageAlt: 'Messy handwritten tournament chess scoresheet',
+    title: 'What is chess OCR? How software reads handwritten scoresheets',
+    metaTitle: 'What Is Chess OCR? How Software Reads Chess Scoresheets — Kibitzz',
     description:
-      'Chess OCR is optical character recognition specialized for chess notation. See how it reads handwritten scoresheets, why chess rules make it more accurate, and where it still struggles.',
-    blurb: 'How software reads handwritten chess notation, and why chess rules make it more reliable.',
+      'Learn what chess OCR is, how it reads handwritten chess notation from a photo, why chess rules make it far more accurate than regular text scanners, and where humans still help.',
+    blurb: 'How software reads messy handwritten chess moves from a photo—and why chess rules make it work.',
     answer:
-      'Chess OCR is optical character recognition specialized for chess notation: software that reads a photo of a handwritten or printed scoresheet and turns it into a list of moves. The best systems also check each move against the rules of chess to correct reading errors.',
+      'Chess OCR (optical character recognition) is software built specifically to read photos of handwritten or printed chess scoresheets and turn them into digital moves. Because it also checks whether each move is actually legal on the chessboard, it can fix messy handwriting errors automatically.',
     sections: [
       {
         h: 'How is chess OCR different from ordinary OCR?',
@@ -168,6 +459,7 @@ const posts = [
       {
         h: 'What makes handwritten chess notation hard?',
         body: [
+          { image: differentScoresheet, alt: 'Example of varied chess scoresheet layouts and handwriting styles', caption: 'Different tournament sheet layouts, pen colors and rushed time-pressure handwriting all challenge standard OCR.' },
           [
             'Look-alike characters: b and 6, 1 and l, 5 and S, 0 and O.',
             'Different habits for the same move, such as 0-0 instead of O-O.',
@@ -187,28 +479,33 @@ const posts = [
       {
         h: 'Chess OCR in Kibitzz',
         body: [
-          'Kibitzz reads standard handwritten scoresheets, including messy tournament notation, from a photo. It reconstructs the game move by move, validates every move against the rules, and then analyzes the game with Stockfish. The result is a playable game you can step through and export as PGN.',
+          '[[Kibitzz]] reads standard handwritten scoresheets, including messy tournament notation, from a photo. It reconstructs the game move by move, validates every move against the rules, and then analyzes the game with Stockfish. The result is a playable game you can step through and export as PGN.',
         ],
       },
     ],
-    related: ['how-to-digitize-a-chess-scoresheet', 'how-to-convert-chess-scoresheet-to-pgn', 'how-to-analyze-a-chess-game'],
+    related: ['how-to-digitize-a-chess-scoresheet', 'how-to-analyze-a-chess-game', 'chess-blunders-mistakes-inaccuracies'],
   },
 
   {
     slug: 'how-to-analyze-a-chess-game',
-    published: '2026-10-06',
-    title: 'How to analyze a chess game',
+    published: '2026-10-20',
+    updated: '2026-11-26',
+    category: 'Analysis & Improvement',
+    image: blogGameAnalysis,
+    imageAlt: 'Chessboard with tactical analysis arrows and review notebook',
+    title: 'How to analyze a chess game (step-by-step guide)',
     metaTitle: 'How to Analyze a Chess Game to Improve Faster — Kibitzz',
     description:
-      'A practical method for analyzing your own chess games: review before using an engine, find the critical moments, classify your mistakes and turn them into training.',
-    blurb: 'A step-by-step method to find what really cost you the game and fix it.',
+      'A simple, step-by-step routine to analyze your online and tournament chess games: review without an engine first, spot critical turning points, and turn mistakes into practice.',
+    blurb: 'A simple step-by-step routine to review your games, spot what went wrong, and actually improve.',
     answer:
-      'To analyze a chess game, replay it, note where you felt unsure, then use an engine to find the moments where the evaluation changed most. Work out why each mistake happened, and look for patterns across many games so you know what to train.',
+      'To analyze a chess game, get the moves onto a screen, replay them once on your own to note where you felt unsure, and then use a chess engine to find the biggest turning points. Group your mistakes by type—such as missed tactics or time trouble—so you know exactly what to practice next.',
     sections: [
       {
         h: 'Step 1: Get the game onto a board',
         body: [
-          'You cannot analyze a game on paper. Enter or scan the moves so you can replay them. If you played over the board, see our guide to digitizing a chess scoresheet. If you played online, the game is already saved for you, simply export it as PGN and upload it into [[Kibitzz]].',
+          'You cannot analyze a game on paper. If you played online, export the PGN and load it into [[Kibitzz]]. If you played over the board, scan or enter your scoresheet that same day while your memory of the game is still fresh.',
+          'During a tournament, jot a small mark next to moves where you felt unsure, and always keep a clear copy of your own sheet so digitizing after the round takes seconds instead of guesswork.',
         ],
       },
       {
@@ -238,9 +535,10 @@ const posts = [
         ],
       },
       {
-        h: 'Step 5: Look for patterns, not single games',
+        h: 'Step 5: Look for patterns across tournaments and students',
         body: [
-          'One game shows one mistake. Ten games show what you keep doing. The [[Kibitzz]] Insights page gives you exactly this. If most of your swings are tactical oversights, drill tactics. If they cluster in the opening, fix your repertoire. Visit the Insights page to track your common errors after every game.',
+          'One game shows one mistake; an entire tournament shows what you keep doing. Line up the critical moments from every round and look for what repeats: the same opening trouble, late-game collapses, or blunders under time pressure.',
+          'For coaches and clubs, scanning a stack of student scoresheets lets you skip manual entry and spend lesson time discussing ideas. The [[Kibitzz]] Insights page aggregates your accuracy and error patterns across games so you always know what to train next.',
         ],
       },
       {
@@ -251,73 +549,22 @@ const posts = [
         ],
       },
     ],
-    related: ['how-to-analyze-tournament-chess-games', 'chess-blunders-mistakes-inaccuracies', 'how-to-digitize-a-chess-scoresheet'],
-  },
-
-  {
-    slug: 'how-to-analyze-tournament-chess-games',
-    published: '2026-10-06',
-    title: 'How to analyze tournament chess games',
-    metaTitle: 'How to Analyze Tournament Chess Games — Kibitzz',
-    description:
-      'Over-the-board tournament games need a different review routine from online games. How to capture, digitize and study your tournament games, and how coaches can review students.',
-    blurb: 'A routine for reviewing over-the-board games, for players and for coaches.',
-    answer:
-      'To analyze tournament chess games, digitize your scoresheets soon after the round, write down your thoughts while they are fresh, then review with an engine and track patterns across the whole event. Over-the-board games take extra effort because the moves start on paper.',
-    sections: [
-      {
-        h: 'Why tournament games are harder to analyze than online games',
-        body: [
-          'An online game is saved automatically, with every move and often the clock times. A tournament game exists only on your handwritten scoresheet, so you have to get it onto a screen before any real analysis can begin. That extra step is why many players never review their over-the-board games, even though those are the games that matter most.',
-        ],
-      },
-      {
-        h: 'Before and during the game',
-        body: [
-          [
-            'Write your moves legibly and in full. Clear notation makes digitizing fast and accurate.',
-            'If you have a moment between moves, jot a symbol next to a move you were unsure about. It will help you remember where to look.',
-            'Keep your own sheet. Copy the opponent\'s sheet or take a photo of yours at the end if the organizers allow it.',
-          ],
-        ],
-      },
-      {
-        h: 'Right after the round',
-        body: [
-          { ol: [
-            'Photograph or enter the scoresheet that day, while you still remember the game.',
-            'Write a few lines on how it felt: where you were comfortable, where you were worried, and where you think it turned.',
-            'Only then run the engine, so your own impressions are recorded first.',
-          ] },
-        ],
-      },
-      {
-        h: 'Reviewing the whole tournament',
-        body: [
-          'The real value comes from comparing games. After the event, line up the critical moments from every round and look for what repeats: the same opening trouble, the same kind of tactical oversight, collapses late in a long game, or mistakes under time pressure. Choose one theme to work on before the next event.',
-        ],
-      },
-      {
-        h: 'For coaches and clubs',
-        body: [
-          'Coaches reviewing several students face the same bottleneck at larger scale: a stack of paper sheets. Digitizing them quickly lets you open each game, see the engine\'s critical moments, and spend your time discussing ideas instead of copying notation. Keeping every student\'s games in one digital collection also makes it easy to track progress from one tournament to the next.',
-          '[[Kibitzz]] is designed for this use: tournament and club players, improving players, and coaches and clubs can scan a sheet and get a playable, engine-checked game with a plain-English summary of the critical moments.',
-        ],
-      },
-    ],
-    related: ['how-to-analyze-a-chess-game', 'how-to-digitize-a-chess-scoresheet', 'chess-blunders-mistakes-inaccuracies'],
+    related: ['chess-blunders-mistakes-inaccuracies', 'how-to-digitize-a-chess-scoresheet', 'what-is-chess-ocr'],
   },
 
   {
     slug: 'chess-blunders-mistakes-inaccuracies',
-    published: '2026-10-06',
+    published: '2026-10-28',
+    category: 'Analysis & Improvement',
+    image: blogBlundersExplained,
+    imageAlt: 'Chessboard corner next to engine evaluation bar and win-probability curve',
     title: 'Chess blunders, mistakes, misses and inaccuracies explained',
-    metaTitle: 'Chess Blunder vs Mistake vs Miss Explained — Kibitzz',
+    metaTitle: 'Chess Blunder vs Mistake vs Miss Explained Simply — Kibitzz',
     description:
-      'What blunder, mistake, miss and inaccuracy mean in chess game analysis, how Chess.com and Lichess decide each label, and how to use them to find what to practice.',
-    blurb: 'What the move labels in game analysis really mean, and how to use them to improve.',
+      'What blunder, mistake, miss and inaccuracy mean in chess game analysis, how Chess.com and Lichess score each move, and how to use them to improve faster.',
+    blurb: 'What those red and yellow move labels in chess game review actually mean—in plain English.',
     answer:
-      'Game analysis labels each move by how much it hurt your position: an inaccuracy is a small slip, a mistake is a clearly worse move, a miss is failing to punish your opponent\'s error, and a blunder throws away a large part of your advantage or loses material or the game. The labels come from how much a move changes the engine\'s evaluation.',
+      'Chess analysis tools label moves by how much they hurt your chances of winning: an inaccuracy is a tiny slip, a mistake is a clear error, a miss means you overlooked a chance to punish your opponent, and a blunder is a major error that loses material or the game.',
     sections: [
       {
         h: 'How do tools decide the labels?',
@@ -375,12 +622,20 @@ const posts = [
         ],
       },
     ],
-    related: ['how-to-analyze-a-chess-game', 'how-to-analyze-tournament-chess-games', 'what-is-chess-ocr'],
+    related: ['how-to-analyze-a-chess-game', 'how-to-digitize-a-chess-scoresheet', 'what-is-chess-ocr'],
   },
 ];
 
 // Newest first. Array.sort is stable, so posts with the same date keep their order above.
 export const articles = [...posts].sort((a, b) => (a.published < b.published ? 1 : a.published > b.published ? -1 : 0));
+
+export const categories = [
+  'All',
+  'How To: Chess',
+  'Analysis & Improvement',
+  'Technology',
+  'World Chess Championship',
+];
 
 export const getArticle = (slug) => articles.find((a) => a.slug === slug);
 
@@ -393,7 +648,13 @@ export const formatDate = (iso) => {
 };
 
 const textOf = (item) =>
-  typeof item === 'string' ? item : Array.isArray(item) ? item.join(' ') : item.ol ? item.ol.join(' ') : item.code || '';
+  typeof item === 'string'
+    ? item
+    : Array.isArray(item)
+      ? item.join(' ')
+      : item.ol
+        ? item.ol.join(' ')
+        : item.code || item.caption || item.board?.caption || '';
 
 // Reading time at about 200 words per minute, never less than 1.
 export const readingMinutes = (a) => {
