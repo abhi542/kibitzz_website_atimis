@@ -18,15 +18,112 @@ import blogGameAnalysis from '../assets/blog-game-analysis.jpg';
 import blogBlundersExplained from '../assets/blog-blunders-explained.jpg';
 import blogWccGame1Cover from '../assets/blog-wcc-game1-cover.jpg';
 import blogWccGame2Cover from '../assets/blog-wcc-game2-cover.jpg';
+import blogWccGame3Cover from '../assets/blog-wcc-game3-cover.jpg';
 import blogWccFormatCover from '../assets/blog-wcc-format-cover.jpg';
 import wccGame1KibitzzApp from '../assets/wcc-game1-kibitzz-app.jpg';
 import wccGame1KibitzzReview from '../assets/wcc-game1-kibitzz-review.jpg';
 import wccGame2KibitzzApp from '../assets/wcc-game2-kibitzz-app.jpg';
 import wccGame2KibitzzReview from '../assets/wcc-game2-kibitzz-review.jpg';
+import wccGame3KibitzzApp from '../assets/wcc-game3-kibitzz-app.jpg';
+import wccGame3KibitzzReview from '../assets/wcc-game3-kibitzz-review.jpg';
 import playerGukesh from '../assets/player-gukesh.jpg';
 import playerSindarov from '../assets/player-sindarov.jpg';
 
 const posts = [
+  {
+    slug: 'world-chess-championship-2026-game-3-sindarov-gukesh',
+    published: '2026-11-27',
+    category: 'World Chess Championship',
+    summaryLabel: 'Game 3 snapshot',
+    image: blogWccGame3Cover,
+    imageAlt: 'Javokhir Sindarov vs D. Gukesh — World Chess Championship 2026 Game 3 cover',
+    title: 'World Chess Championship 2026, Game 3: Sindarov vs Gukesh',
+    metaTitle: 'World Chess Championship 2026 Game 3: Sindarov vs Gukesh Explained — Kibitzz',
+    description:
+      'Plain-English breakdown of Game 3 of the 2026 FIDE World Chess Championship: Gukesh surprises with the rare Rio de Janeiro Berlin, Sindarov survives with 6 seconds left, and a thrilling 60-move draw (1.5–1.5).',
+    blurb: 'Gukesh springs a 19th-century opening surprise to gain a 50-minute clock lead, and Sindarov reaches move 40 with just 6 seconds left in a 60-move thriller (1.5–1.5).',
+    answer:
+      'Game 3 in Geneva was the sharpest battle of the 2026 World Chess Championship so far. Playing Black, D. Gukesh stunned Javokhir Sindarov with a rare historical sideline (5...Be7) and built an early 50-minute lead on the clock. Both players pushed hard for a win—with Sindarov making move 40 with only six seconds left—before a 60-move draw left the match tied 1.5–1.5 going into the first rest day.',
+    sections: [
+      {
+        h: 'The matchup: A rare 19th-century surprise',
+        body: [
+          {
+            matchup: {
+              event: 'Salesforce FIDE World Championship 2026 · Round 3 · Geneva',
+              result: '½–½ (Match: 1.5–1.5)',
+              white: { name: 'Javokhir Sindarov', meta: 'Challenger · Uzbekistan', image: playerSindarov },
+              black: { name: 'D. Gukesh', meta: 'Defending Champion · India', image: playerGukesh },
+            },
+          },
+          'Just like in Game 1, [[Javokhir Sindarov]] opened with 1. e4 and [[D. Gukesh]] answered with the Berlin Defense. But on move 5, Gukesh unveiled a major home-preparation surprise: [[5...Be7]]—the rare Rio de Janeiro Variation, last seen in a World Championship match back in 1981.',
+          'Gukesh rattled off his first 15 moves in under three minutes, building a massive [[50-minute lead]] on the clock while Sindarov had to figure out the unfamiliar position over the board.',
+        ],
+      },
+      {
+        h: '29. f4 sets the board on fire',
+        body: [
+          'After the queens were traded on move 16, Gukesh marched his kingside pawns forward and walked his king to d7—an active, fearless plan. Wanting to create real winning chances with White, Sindarov struck back on move 29 with [[29. f4]], cracking open the kingside.',
+          'Even though the computer called the position roughly equal, the sudden pawn break created real practical tension for both sides.',
+          {
+            board: {
+              fen: '1r6/2p2p2/2p1k3/3pP1pp/rPbB1P2/P3R3/6PP/R5K1 b - - 0 29',
+              from: 'f3',
+              to: 'f4',
+              caption: 'After 29. f4: Sindarov opens the kingside to challenge Gukesh, though his clock is steadily ticking down.',
+            },
+          },
+        ],
+      },
+      {
+        h: 'Six seconds left on the clock',
+        body: [
+          'Gukesh accepted the pawn on f4, doubled his rooks on the a-file, and hit back sharply in the center with [[33...c5!]]—right when Sindarov had only about four minutes left to reach the move-40 time checkpoint.',
+          'Under intense clock pressure, Sindarov kept his cool, steered through the tactical complications, and pressed his clock on move 40 with just [[six seconds to spare]] before both players received their extra 30 minutes.',
+          {
+            board: {
+              fen: 'r7/2p2p2/4k3/2ppP2p/rPbB1p2/P4RPP/6K1/R7 w - - 0 34',
+              from: 'c6',
+              to: 'c5',
+              spot: true,
+              caption: 'After 33...c5!: Gukesh strikes in the center while Sindarov faces severe time trouble.',
+            },
+          },
+        ],
+      },
+      {
+        h: 'A late endgame trap avoided—and 1.5–1.5 at the rest day',
+        body: [
+          'Even after move 40, the fight wasn\'t over. Sindarov sacrificed a pawn (48. f5+) as a clever practical try, and briefly considered pushing 49. f7??—before spotting that Black would win on the spot with 49...Re3+! 50. Kh2 Re8!.',
+          'Instead, Sindarov calmly captured Black\'s rook (49. Bxe1). With opposite-colored bishops remaining on the board, neither player could break through, and the game ended in a draw by repetition on move 60.',
+          'The match now stands level at [[1.5–1.5]] heading into Friday\'s first rest day, with Gukesh taking the White pieces in Game 4 on Saturday, November 28.',
+        ],
+      },
+      {
+        h: 'Full Game 3 moves (PGN) & Kibitzz App preview',
+        body: [
+          'Here is how Game 3 looks inside the [[Kibitzz]] app—showing the Board Analysis at move 48 (f5+, -1.1) alongside the Coach\'s Review & Move Statistics (35 Best moves for Sindarov, 43 Best moves for Gukesh, zero mistakes or misses):',
+          {
+            images: [
+              {
+                src: wccGame3KibitzzApp,
+                alt: 'Kibitzz app Board Analysis screenshot of World Chess Championship 2026 Game 3 between Javokhir Sindarov and Gukesh D at move 48. f5+',
+              },
+              {
+                src: wccGame3KibitzzReview,
+                alt: 'Kibitzz app Game Review of World Chess Championship 2026 Game 3 showing Coach\'s Review and Move Statistics (35 vs 43 Best moves, 0 mistakes)',
+              },
+            ],
+            caption: 'Game 3 in the Kibitzz app: Board Analysis (left) and Coach\'s Review & Move Statistics (right).',
+          },
+          'Copy this verified 60-move PGN into [[Kibitzz]] to replay every turning point with Stockfish:',
+          { code: '[Event "Salesforce FIDE World Championship 2026"]\n[Site "Geneva SUI"]\n[Date "2026.11.27"]\n[Round "3"]\n[White "Sindarov, Javokhir"]\n[Black "Gukesh, D."]\n[Result "1/2-1/2"]\n[Opening "Ruy Lopez: Berlin Defense, Rio de Janeiro Variation"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. d4 Be7 6. Qe2 Nd6 7. Bxc6 bxc6 8. dxe5 Nf5 9. Qe4 g6 10. Nd4 Nxd4 11. Qxd4 d5 12. Nc3 Be6 13. Na4 Qb8 14. a3 Qb5 15. Be3 Qc4 16. b3 Qxd4 17. Bxd4 Bf5 18. Ra2 a5 19. f3 h5 20. Re1 g5 21. c3 Kd7 22. Nc5+ Bxc5 23. Bxc5 Rhb8 24. b4 axb4 25. cxb4 Ra4 26. Raa1 Ke6 27. Bd4 Bd3 28. Re3 Bc4 29. f4 gxf4 30. Rf3 Rba8 31. h3 Kf5 32. g3 Ke6 33. Kg2 c5 34. Bxc5 d4 35. Rxf4 Bd5+ 36. Kf2 d3 37. b5 Rxf4+ 38. gxf4 Bc4 39. Bb4 Bxb5 40. Rc1 c6 41. Ke3 Rg8 42. Ke4 f5+ 43. exf6 Rg2 44. Bc3 Re2+ 45. Kf3 c5 46. Re1 Bc6+ 47. Kg3 Rxe1 48. f5+ Kxf5 49. Bxe1 Kxf6 50. Kf4 Ke6 51. Ke3 Bb5 52. a4 Ba6 53. Kd2 Ke5 54. Bf2 Kf4 55. h4 Kg4 56. Kc3 Kf3 57. Be1 Ke2 58. Bd2 Kf3 59. Bg5 Ke2 60. Bd2 Kf3 1/2-1/2' },
+        ],
+      },
+    ],
+    related: ['world-chess-championship-2026-game-2-gukesh-sindarov', 'world-chess-championship-2026-game-1-sindarov-gukesh', 'world-chess-championship-2026-format-time-control-tiebreaks'],
+  },
+
   {
     slug: 'world-chess-championship-2026-format-time-control-tiebreaks',
     published: '2026-11-26',

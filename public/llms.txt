@@ -18,6 +18,7 @@ Kibitzz is built by ATIMIS (https://www.atimis.in/). Contact: contact@kibitzz.in
 
 - [Home — what Kibitzz does, how it works, features, FAQ](https://kibitzz.in/): overview of the app and answers to common questions.
 - [Blog](https://kibitzz.in/blog): guides, ideas and updates for chess players and coaches, including articles on chess scoresheets, PGN and game analysis.
+- [World Chess Championship 2026, Game 3: Sindarov vs Gukesh](https://kibitzz.in/blog/world-chess-championship-2026-game-3-sindarov-gukesh): Game 3 report, PGN and board positions as Gukesh's Rio de Janeiro surprise leads to a thrilling 60-move draw (1.5–1.5).
 - [World Chess Championship 2026: Format, time control & tiebreaks explained](https://kibitzz.in/blog/world-chess-championship-2026-format-time-control-tiebreaks): 14-game format, 7.5-point rule, time controls, no-draw rule, tiebreaks, and $2.5M prize fund.
 - [World Chess Championship 2026, Game 2: Gukesh vs Sindarov](https://kibitzz.in/blog/world-chess-championship-2026-game-2-gukesh-sindarov): Game 2 report, PGN and board positions as Gukesh's London System ends in a 20-move draw (1.0–1.0).
 - [World Chess Championship 2026, Game 1: Sindarov vs Gukesh](https://kibitzz.in/blog/world-chess-championship-2026-game-1-sindarov-gukesh): Game 1 report, PGN and board positions as Gukesh holds Sindarov's Berlin Endgame in 38 moves.
