@@ -19,6 +19,7 @@ import blogBlundersExplained from '../assets/blog-blunders-explained.jpg';
 import blogWccGame1Cover from '../assets/blog-wcc-game1-cover.jpg';
 import blogWccGame2Cover from '../assets/blog-wcc-game2-cover.jpg';
 import blogWccGame3Cover from '../assets/blog-wcc-game3-cover.jpg';
+import blogWccGame4Cover from '../assets/blog-wcc-game4-cover.jpg';
 import blogWccFormatCover from '../assets/blog-wcc-format-cover.jpg';
 import wccGame1KibitzzApp from '../assets/wcc-game1-kibitzz-app.jpg';
 import wccGame1KibitzzReview from '../assets/wcc-game1-kibitzz-review.jpg';
@@ -26,10 +27,99 @@ import wccGame2KibitzzApp from '../assets/wcc-game2-kibitzz-app.jpg';
 import wccGame2KibitzzReview from '../assets/wcc-game2-kibitzz-review.jpg';
 import wccGame3KibitzzApp from '../assets/wcc-game3-kibitzz-app.jpg';
 import wccGame3KibitzzReview from '../assets/wcc-game3-kibitzz-review.jpg';
+import wccGame4KibitzzApp from '../assets/wcc-game4-kibitzz-app.jpg';
+import wccGame4KibitzzReview from '../assets/wcc-game4-kibitzz-review.jpg';
 import playerGukesh from '../assets/player-gukesh.jpg';
 import playerSindarov from '../assets/player-sindarov.jpg';
 
 const posts = [
+  {
+    slug: 'world-chess-championship-2026-game-4-gukesh-sindarov',
+    published: '2026-11-28',
+    category: 'World Chess Championship',
+    summaryLabel: 'Game 4 snapshot',
+    image: blogWccGame4Cover,
+    imageAlt: 'D. Gukesh vs Javokhir Sindarov — World Chess Championship 2026 Game 4 cover',
+    title: 'World Chess Championship 2026, Game 4: Gukesh vs Sindarov',
+    metaTitle: 'World Chess Championship 2026 Game 4: Gukesh vs Sindarov Explained — Kibitzz',
+    description:
+      'Plain-English breakdown of Game 4 of the 2026 FIDE World Chess Championship: Gukesh tests Sindarov\'s Petroff Defense with 5. Be2 and 9. Qb1, ending in a 34-move draw (2.0–2.0).',
+    blurb: 'Gukesh springs another early move-5 surprise against Sindarov\'s Petroff Defense, but the challenger stays calm for a 34-move draw (2.0–2.0).',
+    answer:
+      'In Game 4 of the 2026 World Chess Championship in Geneva, D. Gukesh (White) tested Javokhir Sindarov\'s Petroff Defense with a rare move-5 idea (5. Be2) followed by 9. Qb1. Sindarov stayed composed, neutralized every threat through clean piece trades, and Gukesh claimed a draw by threefold repetition on move 34—leaving the match tied 2.0–2.0 with 10 games to go.',
+    sections: [
+      {
+        h: 'The matchup: Another early move-5 surprise',
+        body: [
+          {
+            matchup: {
+              event: 'Salesforce FIDE World Championship 2026 · Round 4 · Geneva',
+              result: '½–½ (Match: 2.0–2.0)',
+              white: { name: 'D. Gukesh', meta: 'Defending Champion · India', image: playerGukesh },
+              black: { name: 'Javokhir Sindarov', meta: 'Challenger · Uzbekistan', image: playerSindarov },
+            },
+          },
+          'Coming off the first rest day, [[D. Gukesh]] had the White pieces and opened with 1. e4. [[Javokhir Sindarov]] replied with the rock-solid [[Petroff Defense]] (1. e4 e5 2. Nf3 Nf6), a favorite weapon for challengers looking for a reliable, well-organized setup with Black.',
+          'Just as he did in Game 3, Gukesh sprang a surprise on move five—choosing the quiet [[5. Be2]] instead of more common lines, and following up on move 9 with the unusual queen retreat [[9. Qb1]].',
+        ],
+      },
+      {
+        h: 'Sindarov stays calm against 9. Qb1',
+        body: [
+          'Why play 9. Qb1? White keeps the queen flexible on the b1–h7 diagonal while preparing to push pawns on the queenside (11. a4).',
+          'Sindarov didn\'t flinch. He traded his knight on c3, tucked his queen neatly to c8, castled safely, and challenged White\'s center with 13...f6. Every time Gukesh tried to build pressure, Sindarov found clean, practical defensive moves.',
+          {
+            board: {
+              fen: 'r2qk2r/1pp1bppp/p1n1b3/3pP3/4n3/2N1BN2/PPP1BPPP/RQ3RK1 b kq - 5 9',
+              from: 'd1',
+              to: 'b1',
+              caption: 'After 9. Qb1: Gukesh tries an offbeat queen retreat to steer Sindarov out of standard Petroff theory.',
+            },
+          },
+        ],
+      },
+      {
+        h: 'Clean trades lead to a 34-move queen repetition',
+        body: [
+          'As the middlegame unfolded, both players traded rooks down the open e-file and entered a sharp queen-and-minor-piece phase. On move 24, Gukesh snapped off Black\'s d5 pawn with check (24. Bxd5+), leading to a balanced queen endgame after 28. Qxc7 Qxd4.',
+          'With queens still on the board but neither king in real danger, Gukesh checked back and forth between c8 and b7 (30. Qc8+ Kf7 31. Qb7+ Kf8 32. Qc8+ Kf7 33. Qb7+ Kf8 34. Qc8+), claiming a draw by threefold repetition.',
+          {
+            board: {
+              fen: '6k1/2pq2pp/p7/Pp1B4/3P4/7P/2b2PP1/4Q1K1 b - - 0 24',
+              from: 'f3',
+              to: 'd5',
+              spot: true,
+              caption: 'After 24. Bxd5+: White wins back the pawn with check, steering into a balanced queen endgame.',
+            },
+          },
+          'That makes four straight draws to open the match, leaving the score level at [[2.0–2.0]] with 10 games remaining. Sindarov takes White in Game 5 on Sunday, November 29.',
+        ],
+      },
+      {
+        h: 'Full Game 4 moves (PGN) & Kibitzz App preview',
+        body: [
+          'Here is how Game 4 looks inside the [[Kibitzz]] app—showing the Board Analysis at move 24 (Bxd5+, -0.1) alongside the Coach\'s Review & Move Statistics (21 Best moves for Gukesh, 20 Best moves for Sindarov, zero mistakes, misses, or blunders):',
+          {
+            images: [
+              {
+                src: wccGame4KibitzzApp,
+                alt: 'Kibitzz app Board Analysis screenshot of World Chess Championship 2026 Game 4 between Gukesh D and Javokhir Sindarov at move 24. Bxd5+',
+              },
+              {
+                src: wccGame4KibitzzReview,
+                alt: 'Kibitzz app Game Review of World Chess Championship 2026 Game 4 showing Coach\'s Review and Move Statistics (21 vs 20 Best moves, 0 mistakes or blunders)',
+              },
+            ],
+            caption: 'Game 4 in the Kibitzz app: Board Analysis (left) and Coach\'s Review & Move Statistics (right).',
+          },
+          'Copy this verified 34-move PGN into [[Kibitzz]] to step through every move with Stockfish:',
+          { code: '[Event "Salesforce FIDE World Championship 2026"]\n[Site "Geneva SUI"]\n[Date "2026.11.28"]\n[Round "4"]\n[White "Gukesh, D."]\n[Black "Sindarov, Javokhir"]\n[Result "1/2-1/2"]\n[Opening "Petroff Defense"]\n\n1. e4 e5 2. Nf3 Nf6 3. d4 Nxe4 4. dxe5 d5 5. Be2 Nc6 6. O-O a6 7. Nc3 Be6 8. Be3 Be7 9. Qb1 Nxc3 10. bxc3 Qc8 11. a4 b6 12. h3 O-O 13. Re1 f6 14. exf6 Bxf6 15. Nd4 Nxd4 16. Bxd4 Qd7 17. a5 b5 18. Qb4 Bf5 19. Bf3 Bxd4 20. cxd4 Rae8 21. Rxe8 Rxe8 22. Re1 Rxe1+ 23. Qxe1 Bxc2 24. Bxd5+ Kf8 25. Qb4+ Qe7 26. Qc3 Be4 27. Bxe4 Qxe4 28. Qxc7 Qxd4 29. g3 Qf6 30. Qc8+ Kf7 31. Qb7+ Kf8 32. Qc8+ Kf7 33. Qb7+ Kf8 34. Qc8+ 1/2-1/2' },
+        ],
+      },
+    ],
+    related: ['world-chess-championship-2026-game-3-sindarov-gukesh', 'world-chess-championship-2026-game-2-gukesh-sindarov', 'world-chess-championship-2026-format-time-control-tiebreaks'],
+  },
+
   {
     slug: 'world-chess-championship-2026-game-3-sindarov-gukesh',
     published: '2026-11-27',
