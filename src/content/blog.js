@@ -20,6 +20,7 @@ import blogWccGame1Cover from '../assets/blog-wcc-game1-cover.jpg';
 import blogWccGame2Cover from '../assets/blog-wcc-game2-cover.jpg';
 import blogWccGame3Cover from '../assets/blog-wcc-game3-cover.jpg';
 import blogWccGame4Cover from '../assets/blog-wcc-game4-cover.jpg';
+import blogWccGame5Cover from '../assets/blog-wcc-game5-cover.jpg';
 import blogWccFormatCover from '../assets/blog-wcc-format-cover.jpg';
 import wccGame1KibitzzApp from '../assets/wcc-game1-kibitzz-app.jpg';
 import wccGame1KibitzzReview from '../assets/wcc-game1-kibitzz-review.jpg';
@@ -29,10 +30,107 @@ import wccGame3KibitzzApp from '../assets/wcc-game3-kibitzz-app.jpg';
 import wccGame3KibitzzReview from '../assets/wcc-game3-kibitzz-review.jpg';
 import wccGame4KibitzzApp from '../assets/wcc-game4-kibitzz-app.jpg';
 import wccGame4KibitzzReview from '../assets/wcc-game4-kibitzz-review.jpg';
+import wccGame5KibitzzApp from '../assets/wcc-game5-kibitzz-app.jpg';
+import wccGame5KibitzzReview from '../assets/wcc-game5-kibitzz-review.jpg';
 import playerGukesh from '../assets/player-gukesh.jpg';
 import playerSindarov from '../assets/player-sindarov.jpg';
 
 const posts = [
+  {
+    slug: 'world-chess-championship-2026-game-5-sindarov-gukesh',
+    published: '2026-11-29',
+    category: 'World Chess Championship',
+    summaryLabel: 'Game 5 snapshot',
+    image: blogWccGame5Cover,
+    imageAlt: 'Javokhir Sindarov vs D. Gukesh — World Chess Championship 2026 Game 5 cover',
+    title: 'World Chess Championship 2026, Game 5: Sindarov wins to take 3–2 lead',
+    metaTitle: 'World Chess Championship 2026 Game 5: Sindarov Beats Gukesh (3–2) — Kibitzz',
+    description:
+      'Full breakdown of Game 5 of the 2026 FIDE World Chess Championship in Geneva: Javokhir Sindarov defeats D. Gukesh in 47 moves with the King\'s Indian Attack to take a 3–2 lead.',
+    blurb: 'First blood in Geneva! Sindarov outlasts Gukesh in a 47-move King\'s Indian Attack to take a 3–2 match lead.',
+    answer:
+      'After four straight draws, challenger Javokhir Sindarov (White) scored the first win of the 2026 World Chess Championship in Game 5, defeating defending champion D. Gukesh in 47 moves. Playing the King\'s Indian Attack, Sindarov put Gukesh under severe clock pressure, broke through in the rook endgame, and forced resignation to take a 3–2 lead.',
+    sections: [
+      {
+        h: 'The matchup: Sindarov breaks the deadlock',
+        body: [
+          {
+            matchup: {
+              event: 'Salesforce FIDE World Championship 2026 · Round 5 · Geneva',
+              result: '1–0 (Match: 3.0–2.0)',
+              white: { name: 'Javokhir Sindarov', meta: 'Challenger · Uzbekistan', image: playerSindarov },
+              black: { name: 'D. Gukesh', meta: 'Defending Champion · India', image: playerGukesh },
+            },
+          },
+          'After four consecutive draws, [[Javokhir Sindarov]] opened his third White game with a surprise of his own: [[1. Nf3]] followed by `2. g3` and `3. Bg2`, steering into the [[King\'s Indian Attack]].',
+          'Gukesh—who had played the Berlin Defense in his first two Black games—paused for over five minutes on move 2 and later burned 24 minutes on move 10 and 32 minutes on move 14. Even though the position stayed roughly balanced through the early middlegame (`15...Nxf4 16. bxc4 Bh6`), the clock gap began to tell.',
+        ],
+      },
+      {
+        h: '31...Qd2: The queen trade that turns into a losing endgame',
+        body: [
+          'As White pushed `23. h5` and `25. h6`, Gukesh found himself down to under a minute per move before the move-40 time control. Hoping to simplify into a safe draw, Black offered a queen exchange on move 31 with [[31...Qd2]]—thinking the resulting rook endgame would be fine to hold.',
+          'In reality, trading queens was a critical mistake. After `32. Qxd2 Rxd2 33. axb5 axb5`, Sindarov\'s rook immediately infiltrated behind Black\'s pawns with `34. Ra8+ Ke7 35. Rh8`, turning White\'s h6 pawn into an unstoppable threat.',
+          {
+            board: {
+              fen: '3rk3/5p1p/p3p1pP/1p2P1P1/P1p5/2P1QPK1/1P1q4/R7 w - - 1 32',
+              from: 'd5',
+              to: 'd2',
+              spot: true,
+              caption: 'After 31...Qd2: Gukesh offers a queen trade thinking the rook endgame is safe—but 32. Qxd2 Rxd2 33. axb5 axb5 34. Ra8+! is losing for Black.',
+            },
+          },
+          {
+            board: {
+              fen: '3r3R/4kp1p/4p1pP/1p2P1P1/2p5/2P2PK1/1P6/8 w - - 4 36',
+              from: 'd2',
+              to: 'd8',
+              caption: 'Position after 35...Rd8: Sindarov\'s rook sits behind Black\'s h7 pawn, ready to launch a decisive passed h-pawn.',
+            },
+          },
+        ],
+      },
+      {
+        h: '39. f5 and 40. g6 break Black\'s defenses',
+        body: [
+          'Sindarov captured on h7 (`36. Rxh7`) and timed his kingside breakthrough with precision: [[39. f5 gxf5 40. g6! fxg6 41. Rxg6]]. Clearing the g-file left White\'s h6 pawn—a [[passed pawn]] with no opposing pawns in front of it—ready to march toward promotion.',
+          'When White\'s rook scooped up Black\'s e6 pawn (`43. Rxe6`), Sindarov was left with two dangerous passed pawns (`e5` and `h6`) and complete control. Gukesh fought on until move 47 before resigning, giving Sindarov a [[3–2 lead]] with 9 games remaining.',
+          {
+            board: {
+              fen: '6k1/8/4R2P/1p2Pp2/2p5/2P3K1/1P1r4/8 w - - 1 44',
+              from: 'd8',
+              to: 'd2',
+              spot: true,
+              caption: 'Position after 43...Rd2: White has two passed pawns (e5 and h6) and an active rook—Gukesh resigned four moves later.',
+            },
+          },
+        ],
+      },
+      {
+        h: 'Game 5 in the Kibitzz App & endgame moves',
+        body: [
+          'Here is how Game 5 looks inside the [[Kibitzz]] app—showing the Board Analysis after `35...Rd8` (`+3.3` advantage for Sindarov) alongside the Coach\'s Review & Move Statistics (`29` Best moves for White with `0` mistakes, vs `27` Best moves and `1` mistake for Black):',
+          {
+            images: [
+              {
+                src: wccGame5KibitzzApp,
+                alt: 'Kibitzz app Board Analysis screenshot of World Chess Championship 2026 Game 5 between Javokhir Sindarov and Gukesh D at move 35...Rd8 (+3.3)',
+              },
+              {
+                src: wccGame5KibitzzReview,
+                alt: 'Kibitzz app Game Review of World Chess Championship 2026 Game 5 showing Coach\'s Review and Move Statistics (29 vs 27 Best moves, 0 vs 1 mistake)',
+              },
+            ],
+            caption: 'Game 5 in the Kibitzz app: Board Analysis (left, +3.3) and Coach\'s Review & Move Statistics (right).',
+          },
+          'Copy this verified 47-move PGN into [[Kibitzz]] to replay every move from start to finish with Stockfish:',
+          { code: '[Event "Gukesh - Sindarov World Championship Match"]\n[Site "Geneva SUI"]\n[Date "2026.11.29"]\n[Round "5"]\n[White "Sindarov, Javokhir"]\n[Black "Gukesh D"]\n[Result "1-0"]\n[Opening "King\'s Indian Attack"]\n\n1. Nf3 d5 2. g3 Nf6 3. Bg2 c5 4. O-O g6 5. d3 Bg7 6. Nbd2 O-O 7. e4 Nc6 8. c3 dxe4 9. dxe4 Qc7 10. Qe2 Rd8 11. Nc4 b5 12. Bf4 Qb7 13. e5 Nd5 14. Ne3 Be6 15. Rfd1 Nxf4 16. gxf4 Bh6 17. Ng5 Bxg5 18. fxg5 Qb6 19. h4 c4 20. Nd5 Bxd5 21. Bxd5 e6 22. Bg2 Qc5 23. h5 Rac8 24. Bxc6 Qxc6 25. h6 Kf8 26. Kh2 Ke8 27. Qe3 a6 28. Kg3 Rd5 29. Rxd5 Qxd5 30. a4 Rd8 31. f3 Qd2 32. Qxd2 Rxd2 33. axb5 axb5 34. Ra8+ Ke7 35. Rh8 Rd8 36. Rxh7 Rb8 37. f4 Rd8 38. Rg7 Kf8 39. f5 gxf5 40. g6 fxg6 41. Rxg6 Kf7 42. Rf6+ Kg8 43. Rxe6 Rd2 44. Re7 Rxb2 45. e6 Re2 46. Rg7+ Kh8 47. e7 1-0' },
+        ],
+      },
+    ],
+    related: ['world-chess-championship-2026-game-4-gukesh-sindarov', 'world-chess-championship-2026-game-3-sindarov-gukesh', 'world-chess-championship-2026-format-time-control-tiebreaks'],
+  },
+
   {
     slug: 'world-chess-championship-2026-game-4-gukesh-sindarov',
     published: '2026-11-28',
