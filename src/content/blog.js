@@ -21,6 +21,7 @@ import blogWccGame2Cover from '../assets/blog-wcc-game2-cover.jpg';
 import blogWccGame3Cover from '../assets/blog-wcc-game3-cover.jpg';
 import blogWccGame4Cover from '../assets/blog-wcc-game4-cover.jpg';
 import blogWccGame5Cover from '../assets/blog-wcc-game5-cover.jpg';
+import blogWccGame6Cover from '../assets/blog-wcc-game6-cover.jpg';
 import blogWccFormatCover from '../assets/blog-wcc-format-cover.jpg';
 import wccGame1KibitzzApp from '../assets/wcc-game1-kibitzz-app.jpg';
 import wccGame1KibitzzReview from '../assets/wcc-game1-kibitzz-review.jpg';
@@ -32,10 +33,99 @@ import wccGame4KibitzzApp from '../assets/wcc-game4-kibitzz-app.jpg';
 import wccGame4KibitzzReview from '../assets/wcc-game4-kibitzz-review.jpg';
 import wccGame5KibitzzApp from '../assets/wcc-game5-kibitzz-app.jpg';
 import wccGame5KibitzzReview from '../assets/wcc-game5-kibitzz-review.jpg';
+import wccGame6KibitzzApp from '../assets/wcc-game6-kibitzz-app.jpg';
+import wccGame6KibitzzReview from '../assets/wcc-game6-kibitzz-review.jpg';
 import playerGukesh from '../assets/player-gukesh.jpg';
 import playerSindarov from '../assets/player-sindarov.jpg';
 
 const posts = [
+  {
+    slug: 'world-chess-championship-2026-game-6-gukesh-sindarov',
+    published: '2026-11-30',
+    category: 'World Chess Championship',
+    summaryLabel: 'Game 6 snapshot',
+    image: blogWccGame6Cover,
+    imageAlt: 'D. Gukesh vs Javokhir Sindarov — World Chess Championship 2026 Game 6 cover',
+    title: 'World Chess Championship 2026, Game 6: Sindarov wins brilliantly to lead 4–2',
+    metaTitle: 'World Chess Championship 2026 Game 6: Sindarov Beats Gukesh in 25 Moves (4–2) — Kibitzz',
+    description:
+      'Full breakdown of Game 6 of the 2026 FIDE World Chess Championship in Geneva: Javokhir Sindarov sacrifices the exchange with 13...Rxf3! to beat D. Gukesh in 25 moves and take a 4–2 lead.',
+    blurb: 'Sindarov unleashes a stunning rook sacrifice on move 13 and defeats Gukesh in just 25 moves to extend his lead to 4–2.',
+    answer:
+      'In Game 6 of the 2026 World Chess Championship in Geneva, challenger Javokhir Sindarov (Black) scored a second straight win, defeating defending champion D. Gukesh in just 25 moves. Playing the sharp Hyperaccelerated Dragon, Sindarov sacrificed a rook for a knight on move 13 (13...Rxf3!), turned down a draw at move 19, and crashed through against Gukesh\'s queenside king to take a 4–2 lead.',
+    sections: [
+      {
+        h: 'The matchup: Bold Hyperaccelerated Dragon surprise',
+        body: [
+          {
+            matchup: {
+              event: 'Salesforce FIDE World Championship 2026 · Round 6 · Geneva',
+              result: '0–1 (Match: 2.0–4.0)',
+              white: { name: 'D. Gukesh', meta: 'Defending Champion · India', image: playerGukesh },
+              black: { name: 'Javokhir Sindarov', meta: 'Challenger · Uzbekistan', image: playerSindarov },
+            },
+          },
+          'Leading 3–2 after Game 5, most fans expected [[Javokhir Sindarov]] to play something quiet and solid with Black. Instead, he shocked [[D. Gukesh]] with the aggressive [[Hyperaccelerated Dragon]] (`1. e4 c5 2. Nf3 g6`), aiming to put his dark-squared bishop on g7 and attack White\'s castled king.',
+          'The surprise worked immediately: Gukesh burned nearly 25 minutes before playing `11. exf6`, falling well behind on the clock early in a sharp position.',
+        ],
+      },
+      {
+        h: '13...Rxf3!: The exchange sacrifice that lit up Geneva',
+        body: [
+          'On move 13, Sindarov played the move of the tournament so far: [[13...Rxf3!]], deliberately trading his rook for White\'s knight (known in chess as an [[exchange sacrifice]]).',
+          'Why give up a stronger piece for a weaker one? Removing White\'s f3 knight immediately cleared the long diagonal for Black\'s g7 bishop, wrecked White\'s pawn shelter, and let Black\'s minor pieces swarm toward White\'s king on c1.',
+          {
+            board: {
+              fen: 'r1bq2k1/pp2p1bp/1nn3p1/3p4/8/2N1BrQ1/PPP2PPP/2KR1B1R w - - 0 14',
+              from: 'f6',
+              to: 'f3',
+              spot: true,
+              caption: 'After 13...Rxf3!: Sindarov sacrifices the exchange to open the long diagonal and seize a fierce attacking initiative.',
+            },
+          },
+        ],
+      },
+      {
+        h: 'Turning down a draw—and crashing through in 25 moves',
+        body: [
+          'By move 15, Gukesh was over 30 minutes behind on the clock. On move 19, Sindarov actually had the chance to force a safe draw by repetition—but sensing his opponent\'s clock pressure, he played [[19...Na5!]] to bring both knights into the attack.',
+          'Black\'s knights hopped straight to c4 and a4, and after `24...Naxb2 25. Bxc4 Qxc4`, Gukesh\'s defense collapsed and he resigned at move 25—prompting praise from Garry Kasparov, Magnus Carlsen, and commentators worldwide.',
+          {
+            board: {
+              fen: '2r3k1/pp2p1bp/6p1/3b4/2qpNBQ1/P7/1nP1RPPP/2K4R w - - 0 26',
+              from: 'c6',
+              to: 'c4',
+              caption: 'Final position after 25...Qxc4: Black\'s pieces overwhelm White\'s king—Gukesh resigned, giving Sindarov a 4–2 lead.',
+            },
+          },
+          'Sindarov enters Tuesday\'s second rest day with a commanding [[4–2 lead]], though Gukesh still has 8 classical games left (4 with White) starting with Game 7 on Wednesday, December 2.',
+        ],
+      },
+      {
+        h: 'Full Game 6 moves (PGN) & Kibitzz App preview',
+        body: [
+          'Here is how Game 6 looks inside the [[Kibitzz]] app—showing the final Board Analysis at move `25...Qxc4` (`-8.8` evaluation, flagging `23. Qg4??`) alongside the Coach\'s Review & Move Statistics (`17` Best moves for Sindarov vs `12` Best moves and `1` Blunder for Gukesh):',
+          {
+            images: [
+              {
+                src: wccGame6KibitzzApp,
+                alt: 'Kibitzz app Board Analysis screenshot of World Chess Championship 2026 Game 6 between Gukesh D and Javokhir Sindarov at move 25...Qxc4 (-8.8)',
+              },
+              {
+                src: wccGame6KibitzzReview,
+                alt: 'Kibitzz app Game Review of World Chess Championship 2026 Game 6 showing Coach\'s Review and Move Statistics (12 vs 17 Best moves, 1 blunder for White)',
+              },
+            ],
+            caption: 'Game 6 in the Kibitzz app: Board Analysis (left, -8.8) and Coach\'s Review & Move Statistics (right).',
+          },
+          'Copy this verified 25-move PGN into [[Kibitzz]] to replay Sindarov\'s attack move by move with Stockfish:',
+          { code: '[Event "Gukesh - Sindarov World Championship Match"]\n[Site "Geneva SUI"]\n[Date "2026.11.30"]\n[Round "6"]\n[White "Gukesh D"]\n[Black "Sindarov, Javokhir"]\n[Result "0-1"]\n[Opening "Sicilian Defense: Hyperaccelerated Dragon"]\n\n1. e4 c5 2. Nf3 g6 3. d4 cxd4 4. Qxd4 Nf6 5. e5 Nc6 6. Qa4 Nd5 7. Bd2 Bg7 8. Nc3 Nb6 9. Qf4 O-O 10. O-O-O f6 11. exf6 Rxf6 12. Qg3 d5 13. Be3 Rxf3 14. Qxf3 d4 15. Ne4 Be6 16. Bf4 Bd5 17. a3 Qd7 18. Nc5 Qc8 19. Ne4 Na5 20. Bd3 Qc6 21. Qe2 Nac4 22. Rde1 Rc8 23. Qg4 Na4 24. Re2 Naxb2 25. Bxc4 Qxc4 0-1' },
+        ],
+      },
+    ],
+    related: ['world-chess-championship-2026-game-5-sindarov-gukesh', 'world-chess-championship-2026-game-4-gukesh-sindarov', 'world-chess-championship-2026-format-time-control-tiebreaks'],
+  },
+
   {
     slug: 'world-chess-championship-2026-game-5-sindarov-gukesh',
     published: '2026-11-29',
