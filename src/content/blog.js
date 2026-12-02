@@ -22,6 +22,7 @@ import blogWccGame3Cover from '../assets/blog-wcc-game3-cover.jpg';
 import blogWccGame4Cover from '../assets/blog-wcc-game4-cover.jpg';
 import blogWccGame5Cover from '../assets/blog-wcc-game5-cover.jpg';
 import blogWccGame6Cover from '../assets/blog-wcc-game6-cover.jpg';
+import blogWccGame7Cover from '../assets/blog-wcc-game7-cover.jpg';
 import blogWccFormatCover from '../assets/blog-wcc-format-cover.jpg';
 import wccGame1KibitzzApp from '../assets/wcc-game1-kibitzz-app.jpg';
 import wccGame1KibitzzReview from '../assets/wcc-game1-kibitzz-review.jpg';
@@ -35,10 +36,97 @@ import wccGame5KibitzzApp from '../assets/wcc-game5-kibitzz-app.jpg';
 import wccGame5KibitzzReview from '../assets/wcc-game5-kibitzz-review.jpg';
 import wccGame6KibitzzApp from '../assets/wcc-game6-kibitzz-app.jpg';
 import wccGame6KibitzzReview from '../assets/wcc-game6-kibitzz-review.jpg';
+import wccGame7KibitzzApp from '../assets/wcc-game7-kibitzz-app.jpg';
+import wccGame7KibitzzReview from '../assets/wcc-game7-kibitzz-review.jpg';
 import playerGukesh from '../assets/player-gukesh.jpg';
 import playerSindarov from '../assets/player-sindarov.jpg';
 
 const posts = [
+  {
+    slug: 'world-chess-championship-2026-game-7-sindarov-gukesh',
+    published: '2026-12-02',
+    category: 'World Chess Championship',
+    summaryLabel: 'Game 7 snapshot',
+    image: blogWccGame7Cover,
+    imageAlt: 'Javokhir Sindarov vs D. Gukesh — World Chess Championship 2026 Game 7 cover',
+    title: 'World Chess Championship 2026, Game 7: Gukesh presses, Sindarov holds 4.5–2.5 lead',
+    metaTitle: 'World Chess Championship 2026 Game 7: Sindarov vs Gukesh Draw (4.5–2.5) — Kibitzz',
+    description:
+      'Full breakdown of Game 7 of the 2026 FIDE World Chess Championship in Geneva: Gukesh plays the French Defense Exchange Variation, builds an 11-minute clock lead, and Sindarov holds a 48-move draw to lead 4.5–2.5.',
+    blurb: 'Gukesh switches to the French Defense and presses with an 11-minute clock lead, but Sindarov defends accurately to draw in 48 moves (4.5–2.5).',
+    answer:
+      'In Game 7 of the 2026 World Chess Championship in Geneva, defending champion D. Gukesh (Black) switched to the French Defense for the first time in the match. Gukesh built an 11-minute clock lead and pushed hard in a sharp rook endgame, but challenger Javokhir Sindarov defended cleanly under time pressure to hold a 48-move draw—keeping a 4.5–2.5 lead with seven games left.',
+    sections: [
+      {
+        h: 'The matchup: Gukesh switches to the French Defense',
+        body: [
+          {
+            matchup: {
+              event: 'Salesforce FIDE World Championship 2026 · Round 7 · Geneva',
+              result: '½–½ (Match: 4.5–2.5)',
+              white: { name: 'Javokhir Sindarov', meta: 'Challenger · Uzbekistan', image: playerSindarov },
+              black: { name: 'D. Gukesh', meta: 'Defending Champion · India', image: playerGukesh },
+            },
+          },
+          'Trailing 2–4 after back-to-back losses in Games 5 and 6, [[D. Gukesh]] needed a fresh start after Tuesday\'s rest day. Playing Black, he met `1. e4` with `1...e6`—bringing out the [[French Defense]] for the first time in the match.',
+          '[[Javokhir Sindarov]] chose the solid Exchange Variation (`3. exd5 exd5`), and both players castled on opposite sides (`10...O-O-O 11. O-O-O`). Unlike earlier rounds, Gukesh played briskly and built an [[11-minute lead on the clock]] early on.',
+        ],
+      },
+      {
+        h: 'Queens off—and a tense rook battle begins',
+        body: [
+          'By move 23, the queens were traded (`23. Qxc4 dxc4`), but the board remained packed with tactical possibilities. Gukesh pushed his rook onto the fourth rank (`25...Rh4`) to pressure White\'s kingside while challenging the center.',
+          {
+            board: {
+              fen: '2kr1n2/ppp1b3/6p1/4Pp2/2pP3r/P3B1RP/1PP1N3/1K5R w - - 1 26',
+              from: 'h8',
+              to: 'h4',
+              caption: 'After 25...Rh4: Even with queens off the board, Gukesh activates his rook and keeps practical pressure on White.',
+            },
+          },
+        ],
+      },
+      {
+        h: 'A thriller on the clock: 41...f2 and a 48-move draw',
+        body: [
+          'As both players raced toward the move-40 time control—with Sindarov down to under two minutes for his last two moves—Gukesh surged forward with his f-pawn (`36...f4`, `40...f3`, `41...f2`), threatening to promote right in front of White\'s bishop.',
+          'Sindarov stayed calm, gave back his bishop for the dangerous pawn (`42. Bxf2 Rxf2`), and neutralized Black\'s rooks (`43. Rxc4`). With only a rook and knight vs rook and pawn remaining, the game ended in a 48-move repetition draw—leaving Sindarov ahead [[4.5–2.5]] with 7 games remaining.',
+          {
+            board: {
+              fen: '5n2/1p3k2/p7/2P2r2/2pR2R1/P7/KPP2p2/6Br w - - 0 42',
+              from: 'f3',
+              to: 'f2',
+              spot: true,
+              caption: 'After 41...f2: Gukesh pushes his passed pawn to the 2nd rank, forcing Sindarov to stay sharp and give up his bishop (`42. Bxf2`) to hold the draw.',
+            },
+          },
+        ],
+      },
+      {
+        h: 'Full Game 7 moves (PGN) & Kibitzz App preview',
+        body: [
+          'Here is how Game 7 looks inside the [[Kibitzz]] app—showing the Board Analysis at move `41...f2` (`-0.9` evaluation) alongside the Coach\'s Review & Move Statistics (`23` Best moves for Sindarov vs `26` Best moves for Gukesh, zero mistakes or misses from either side):',
+          {
+            images: [
+              {
+                src: wccGame7KibitzzApp,
+                alt: 'Kibitzz app Board Analysis screenshot of World Chess Championship 2026 Game 7 between Javokhir Sindarov and Gukesh D at move 41...f2 (-0.9)',
+              },
+              {
+                src: wccGame7KibitzzReview,
+                alt: 'Kibitzz app Game Review of World Chess Championship 2026 Game 7 showing Coach\'s Review and Move Statistics (23 vs 26 Best moves, 0 mistakes)',
+              },
+            ],
+            caption: 'Game 7 in the Kibitzz app: Board Analysis (left, -0.9) and Coach\'s Review & Move Statistics (right).',
+          },
+          'Copy this verified 48-move PGN into [[Kibitzz]] to replay every move with Stockfish:',
+          { code: '[Event "Gukesh - Sindarov World Championship Match"]\n[Site "Geneva SUI"]\n[Date "2026.12.02"]\n[Round "7"]\n[White "Sindarov, Javokhir"]\n[Black "Gukesh D"]\n[Result "1/2-1/2"]\n[Opening "French Defense: Exchange Variation"]\n\n1. e4 e6 2. d4 d5 3. exd5 exd5 4. Nf3 Nc6 5. Nc3 Nge7 6. h3 Ng6 7. a3 Bf5 8. Bd3 Qd7 9. Qe2+ Be7 10. Be3 O-O-O 11. O-O-O h5 12. Bxf5 Qxf5 13. Qd3 Qd7 14. Kb1 h4 15. Rde1 Bf6 16. Nh2 Nf8 17. Ng4 Be7 18. f4 f5 19. Ne5 Nxe5 20. fxe5 g6 21. Ne2 Qc6 22. Reg1 Qc4 23. Qxc4 dxc4 24. g4 hxg3 25. Rxg3 Rh4 26. Rf1 c5 27. dxc5 Rd5 28. e6 Re5 29. Nc3 a6 30. Ka2 Kd8 31. Rd1+ Ke8 32. Nd5 Nxe6 33. Rxg6 Rxh3 34. Bg1 Rh1 35. Rg8+ Bf8 36. Rg2 f4 37. Nf6+ Kf7 38. Nd7 Rf5 39. Nxf8 Nxf8 40. Rg4 f3 41. Rdd4 f2 42. Bxf2 Rxf2 43. Rxc4 Ne6 44. c6 bxc6 45. Rxc6 a5 46. Re4 Nf4 47. Rec4 Ne6 48. Re4 Nf4 1/2-1/2' },
+        ],
+      },
+    ],
+    related: ['world-chess-championship-2026-game-6-gukesh-sindarov', 'world-chess-championship-2026-game-5-sindarov-gukesh', 'world-chess-championship-2026-format-time-control-tiebreaks'],
+  },
+
   {
     slug: 'world-chess-championship-2026-game-6-gukesh-sindarov',
     published: '2026-11-30',
