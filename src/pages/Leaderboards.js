@@ -29,6 +29,7 @@ const AWARDS = {
   best_game: { title: 'Best Game', short: 'Best game', blurb: 'Highest game quality: accuracy, weighted towards the critical moments.' },
   brilliant_move: { title: 'Brilliant Move', short: 'Brilliant', blurb: 'Sacrifices that were the only good move. Players are ranked by how many they found.' },
   comeback: { title: 'Best Comeback', short: 'Comeback', blurb: 'Wins from the worst position, by the lowest winning chance the player held.' },
+  clean_game: { title: 'Clean Game', short: 'Clean game', blurb: 'Players who played a game without a serious mistake.' },
 };
 
 async function getJson(path, options) {
@@ -143,6 +144,36 @@ function outcome(e) {
 function lineKey(award, e) {
   if (e.locked) return `locked:${e.rank}:${e.category || ''}`;
   return award === 'brilliant_move' ? `${e.game_id}:${e.ply}` : `${e.display_name}:${e.title || ''}`;
+}
+
+// The API lists Clean game as one line per game. It isn't a ranking: the page shows
+// each player who played one, once, with how many, most clean games first. Unclaimed players can't be told
+// apart, so their games stay as locked lines, counted at the end.
+function cleanGamePlayers(rows) {
+  const seen = new Map();
+  const named = [];
+  const locked = [];
+  rows.forEach((e) => {
+    if (e.locked) { locked.push(e); return; }
+    const k = `${e.display_name}:${e.title || ''}`;
+    if (seen.has(k)) { seen.get(k).clean_count += 1; return; }
+    const p = { display_name: e.display_name, title: e.title, category: e.category, locked: false, clean_count: 1 };
+    seen.set(k, p);
+    named.push(p);
+  });
+  // Most clean games first; equal counts in name order
+  named.sort((a, b) => b.clean_count - a.clean_count || a.display_name.localeCompare(b.display_name));
+  // rank only keeps the locked lines apart; it is never shown
+  return [...named, ...locked.map((e, i) => ({ display_name: e.display_name, category: e.category, locked: true, rank: i + 1 }))];
+}
+
+// Board data as the page shows it: Clean game turned into a list of players
+function shownBoards(data) {
+  if (!data?.boards) return null;
+  return Object.fromEntries(Object.entries(data.boards).map(([a, board]) => [
+    a,
+    a === 'clean_game' ? Object.fromEntries(Object.entries(board).map(([k, rows]) => [k, cleanGamePlayers(rows || [])])) : board,
+  ]));
 }
 
 function Trophy({ size = 56 }) {
@@ -265,6 +296,7 @@ function Podium({ award, top, moves, onPick }) {
 // age categories youngest first, then girls' categories, Women, rating bands
 function groupOrder(g, bandIndex) {
   const k = g.key;
+  if (k === 'overall') return [-1, 0];
   const age = parseInt((k.match(/\d+/) || ['999'])[0], 10);
   if (k.startsWith('cat:U')) return [0, age];
   if (k.startsWith('cat:F')) return [1, age];
@@ -285,11 +317,11 @@ function shortScore(award, e) {
   if (e.value === null || e.value === undefined) return '—';
   if (award === 'best_game') return Number(e.value).toFixed(1);
   if (award === 'brilliant_move') return `${brilliantCount(e)} !!`;
-  if (award === 'comeback') return '';
+  if (award === 'comeback') return 'Won';
   return '';
 }
 
-function CategoryGrid({ award, groups, prevBoard, onInteract, tv, title = 'Every category' }) {
+function CategoryGrid({ award, groups, prevBoard, onInteract, onWatch, tv, title = 'Every category' }) {
   const [open, setOpen] = useState({});
   const [page, setPage] = useState(0);
   const filled = groups.filter((g) => g.rows.length > 0);
@@ -340,6 +372,9 @@ function CategoryGrid({ award, groups, prevBoard, onInteract, tv, title = 'Every
                         </span>
                       </span>
                       <b className={'lbx-cat-score' + (e.rank === 1 ? ' first' : '')}>{shortScore(award, e)}</b>
+                      {onWatch && !tv && canShowMoment(e) && (
+                        <button type="button" className="lbx-view" onClick={() => onWatch(e)}>See move</button>
+                      )}
                     </li>
                   );
                 })}
@@ -358,12 +393,11 @@ function CategoryGrid({ award, groups, prevBoard, onInteract, tv, title = 'Every
   );
 }
 
-function Slide({ award, rows, slug, moves, categories = [], prevBoard, onInteract, onWatch, tv }) {
+function Slide({ award, rows, main = 'open', top = null, slug, moves, categories = [], prevBoard, onInteract, onWatch, tv }) {
   const [picked, setPicked] = useState(null);
   const meta = AWARDS[award];
   const brilliant = award === 'brilliant_move';
-  // The highest-ranked brilliant move that can be replayed
-  const top = brilliant ? rows.find(canShowMoment) : null;
+  // top: the highest-ranked brilliant move that can be replayed, from Open or a category
   // Open on one side, every category on the other (wide screens and the TV)
   const split = categories.some((g) => g.rows.length > 0);
   const pick = (e) => {
@@ -385,7 +419,9 @@ function Slide({ award, rows, slug, moves, categories = [], prevBoard, onInterac
               <span aria-hidden="true">▶</span> Watch the top brilliant move
             </button>
           )}
-          {split && <span className="lbx-open-tag">Open · every player</span>}
+          {main === 'overall'
+            ? <span className="lbx-open-tag">Overall · every player</span>
+            : split && <span className="lbx-open-tag">Open</span>}
         </div>
       </div>
 
@@ -394,7 +430,9 @@ function Slide({ award, rows, slug, moves, categories = [], prevBoard, onInterac
       {rows.length === 0 && (
         <div className="lbx-empty">
           <Trophy size={64} />
-          <p>No one has taken this trophy yet. It's still up for grabs.</p>
+          <p>{split
+            ? `Nothing on the ${main === 'overall' ? 'Overall' : 'Open'} board yet. See the category boards.`
+            : "No one has taken this trophy yet. It's still up for grabs."}</p>
         </div>
       )}
 
@@ -429,12 +467,13 @@ function Slide({ award, rows, slug, moves, categories = [], prevBoard, onInterac
 
       {split && (
         <div className="lbx-split-side">
-          <CategoryGrid award={award} groups={categories} prevBoard={prevBoard} onInteract={onInteract} tv={tv} />
+          <CategoryGrid award={award} groups={categories} prevBoard={prevBoard} onInteract={onInteract} tv={tv}
+                        onWatch={brilliant ? pick : null} />
         </div>
       )}
       </div>
 
-      {brilliant && rows.length > 0 && !top && !tv && (
+      {brilliant && (rows.length > 0 || split) && !top && !tv && (
         <p className="lbx-moment-private">The positions are shown once both players have agreed to make their game public.</p>
       )}
 
@@ -442,6 +481,285 @@ function Slide({ award, rows, slug, moves, categories = [], prevBoard, onInterac
         <div className="lbx-picked">
           <button type="button" className="lbx-close" onClick={() => setPicked(null)} aria-label="Close game">×</button>
           <GameReplay slug={slug} gameId={picked.game_id} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Players grouped by how many clean games they have, most first: [[3, [...]], [2, [...]], …]
+function tiersOf(players) {
+  const tiers = new Map();
+  players.forEach((e) => {
+    if (!tiers.has(e.clean_count)) tiers.set(e.clean_count, []);
+    tiers.get(e.clean_count).push(e);
+  });
+  return [...tiers.entries()].sort((a, b) => b[0] - a[0]);
+}
+
+// Clean game: everyone who played one, most clean games first. No ranks, no games.
+const TV_CLEAN_NAMES = 24;
+
+function CleanRoll({ rows, main = 'open', categories = [], onInteract, tv }) {
+  const [group, setGroup] = useState('');
+  const meta = AWARDS.clean_game;
+  const filled = categories.filter((g) => g.rows.length);
+  const list = group ? (filled.find((g) => g.key === group)?.rows || []) : rows;
+  const named = list.filter((e) => !e.locked);
+  const unclaimed = list.length - named.length;
+  const shown = tv ? named.slice(0, TV_CLEAN_NAMES) : named;
+  const more = named.length - shown.length;
+
+  return (
+    <div className="lbx-slide" key="clean_game">
+      <div className="lbx-slide-head">
+        <div>
+          <div className="lbx-kicker">Award</div>
+          <h2 className="lbx-title">{meta.title}</h2>
+          <p className="lbx-blurb">{meta.blurb}</p>
+        </div>
+        <div className="lbx-head-side">
+          {main === 'overall' && <span className="lbx-open-tag">Overall · every player</span>}
+        </div>
+      </div>
+      {!tv && filled.length > 0 && (
+        <div className="lbx-controls lbx-acad-controls">
+          <select value={group} onChange={(e) => { onInteract(); setGroup(e.target.value); }} aria-label="Category">
+            <option value="">{main === 'overall' ? 'Overall' : 'Open'}</option>
+            {filled.map((g) => <option key={g.key} value={g.key}>{g.label}</option>)}
+          </select>
+        </div>
+      )}
+      {list.length === 0 ? (
+        <div className="lbx-empty"><Trophy size={64} /><p>No clean games yet. Still up for grabs.</p></div>
+      ) : (
+        <>
+          <div className="lbx-tiers">
+            {tiersOf(shown).map(([n, people], t) => (
+              <div key={n} className={'lbx-tier' + (t === 0 ? ' top' : '')} style={{ '--d': `${t * 120}ms` }}>
+                <div className="lbx-tier-count">
+                  <b>{n}</b>
+                  <small>clean game{n === 1 ? '' : 's'}</small>
+                </div>
+                <ul className="lbx-roll">
+                  {people.map((e, i) => (
+                    <li key={lineKey('clean_game', e)} className="lbx-roll-item" style={{ '--d': `${t * 120 + Math.min(i, 20) * 35}ms` }}>
+                      <span className="lbx-roll-avatar">{avatarText(e)}</span>
+                      <span className="lbx-roll-text">
+                        <span className="lbx-roll-name">{e.title && <em>{e.title}</em>}{e.display_name}</span>
+                        <span className="lbx-roll-cat">{e.category || 'Open'}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          {(more > 0 || unclaimed > 0) && (
+            <p className="lbx-roll-more">
+              {[more > 0 && `and ${more} more`, unclaimed > 0 && `${unclaimed} clean game${unclaimed === 1 ? '' : 's'} by players who haven’t linked a Kibitzz profile yet`]
+                .filter(Boolean).join(' · ')}
+            </p>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+// Live standings: the points table the backend reads from chess-results.
+// Overall (every section merged) replaces the section / category tables when it is on.
+const TV_STANDING_ROWS = 12;
+
+function standingGroups(data) {
+  const all = data?.boards || {};
+  if (all.overall?.length) return [{ key: 'overall', label: 'Overall', rows: all.overall }];
+  const labels = {};
+  (data?.groups || []).forEach((g) => { labels[g.key] = g.label; });
+  const groups = Object.keys(all)
+    .filter((k) => k !== 'overall' && (all[k] || []).length)
+    .map((k) => ({ key: k, label: labels[k] || (k === 'open' ? 'Open' : k.replace(/^(cat|band|section):/, '')), rows: all[k] }));
+  const open = groups.filter((g) => g.key === 'open');
+  return [...open, ...sortGroups(groups.filter((g) => g.key !== 'open'))];
+}
+
+// 4.5 -> 4½
+function fmtPoints(v) {
+  if (v === null || v === undefined || v === '') return '—';
+  const n = Number(v);
+  if (Number.isNaN(n)) return String(v);
+  const whole = Math.floor(n);
+  return n - whole === 0.5 ? `${whole || ''}½` : String(n);
+}
+
+function fmtTime(iso) {
+  if (!iso) return '';
+  try {
+    return new Date(iso).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  } catch {
+    return '';
+  }
+}
+
+function StandingsSlide({ data, groups, onInteract, tv }) {
+  const [pickedKey, setPickedKey] = useState(null);
+  const [page, setPage] = useState(0);
+  // On the TV every table gets its turn
+  useEffect(() => {
+    if (!tv || groups.length < 2) return undefined;
+    const id = setInterval(() => setPage((p) => (p + 1) % groups.length), TV_PAGE_MS);
+    return () => clearInterval(id);
+  }, [tv, groups.length]);
+  const group = tv
+    ? groups[page % groups.length]
+    : groups.find((g) => g.key === pickedKey) || groups[0];
+  const tbLabels = (data?.tiebreak_labels || []).slice(0, tv ? 1 : 3);
+  const rows = (group?.rows || []).slice(0, tv ? TV_STANDING_ROWS : undefined);
+  const updated = fmtTime(data?.updated_at);
+
+  return (
+    <div className="lbx-slide" key="standings">
+      <div className="lbx-slide-head">
+        <div>
+          <div className="lbx-kicker"><span className="lbx-live-dot" aria-hidden="true" /> Live · from chess-results</div>
+          <h2 className="lbx-title">Standings</h2>
+          <p className="lbx-blurb">
+            {data?.round_no ? `After round ${data.round_no}` : 'Current standings'}
+            {updated && ` · updated ${updated}`}
+            {!tv && data?.source_url && <> · <a href={data.source_url} target="_blank" rel="noreferrer">chess-results</a></>}
+          </p>
+        </div>
+        <div className="lbx-head-side">
+          {group?.key === 'overall' && <span className="lbx-open-tag">Overall · every player</span>}
+          {tv && groups.length > 1 && group && <span className="lbx-open-tag">{group.label}</span>}
+        </div>
+      </div>
+      {!tv && groups.length > 1 && (
+        <div className="lbx-seg lbx-stand-groups" role="group" aria-label="Section">
+          {groups.map((g) => (
+            <button key={g.key} type="button" aria-pressed={g.key === group?.key} className={g.key === group?.key ? 'on' : ''}
+                    onClick={() => { onInteract(); setPickedKey(g.key); }}>
+              {g.label}
+            </button>
+          ))}
+        </div>
+      )}
+      {rows.length === 0 ? (
+        <div className="lbx-empty"><Trophy size={64} /><p>No standings yet.</p></div>
+      ) : (
+        <div className={'lbx-acad-scroll' + (tv ? '' : ' lbx-stand-scroll')}>
+          <table className="lbx-acad-table lbx-stand-table">
+            <thead>
+              <tr>
+                <th>Rk</th>
+                <th className="l">Player</th>
+                <th>Rtg</th>
+                <th>Pts</th>
+                {tbLabels.map((l) => <th key={l}>{l}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((e, i) => (
+                <tr key={`${e.start_no ?? ''}-${e.name}-${i}`} style={{ '--d': `${Math.min(i, 20) * 40}ms` }}>
+                  <td><span className={'lbx-cat-rank' + (e.rank <= 3 ? ` lbx-${MEDALS[e.rank]}` : '')}>{e.rank ?? i + 1}</span></td>
+                  <td className="l">
+                    <span className="lbx-stand-name">{e.title && <em>{e.title}</em>}{e.name}</span>
+                    {!tv && (e.club || e.category) && (
+                      <span className="lbx-stand-meta">{[e.category, e.club].filter(Boolean).join(' · ')}</span>
+                    )}
+                  </td>
+                  <td>{e.rating || '—'}</td>
+                  <td className="lbx-stand-pts">{fmtPoints(e.points)}</td>
+                  {tbLabels.map((l, j) => <td key={l}>{e.tiebreaks?.[j] ?? '—'}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// The Academies slide: academy / school standings from players' points.
+// Only in the carousel once an organiser allows it in the admin.
+const ACADEMY_SORTS = [['total_points', 'Total points'], ['avg_points', 'Avg points'], ['top_n_points', 'Top-N points']];
+const TV_ACADEMY_ROWS = 8;
+
+function academyPath(slug, { category = '', sortBy = 'total_points', topN = 4 } = {}) {
+  const qs = new URLSearchParams({ sort_by: sortBy });
+  if (category) qs.set('category', category);
+  if (sortBy === 'top_n_points' && Number(topN) > 0) qs.set('top_n_players', String(Number(topN)));
+  return `/api/public/t/${slug}/academies/leaderboard?${qs}`;
+}
+
+function AcademySlide({ slug, initial, onInteract, tv }) {
+  const [category, setCategory] = useState('');
+  const [sortBy, setSortBy] = useState('total_points');
+  const [topN, setTopN] = useState(4);
+  const filtered = category || sortBy !== 'total_points';
+  // The page already holds the default view; only fetch again once a filter changes
+  const own = useJson(filtered ? academyPath(slug, { category, sortBy, topN }) : null, REFRESH_MS);
+  const data = filtered ? own.data : initial;
+  const rows = (data?.academies || []).slice(0, tv ? TV_ACADEMY_ROWS : undefined);
+  const categories = initial?.categories || [];
+  const num = (v, d = 1) => (v === null || v === undefined ? '—' : Number.isInteger(Number(v)) ? String(Number(v)) : Number(v).toFixed(d));
+  const change = (fn) => (e) => { onInteract(); fn(e.target.value); };
+
+  return (
+    <div className="lbx-slide" key="academies">
+      <div className="lbx-slide-head">
+        <div>
+          <div className="lbx-kicker">Academies &amp; schools</div>
+          <h2 className="lbx-title">Top Academies</h2>
+          <p className="lbx-blurb">Points scored by each academy's or school's players across the tournament.</p>
+        </div>
+      </div>
+      {!tv && (
+        <div className="lbx-controls lbx-acad-controls">
+          <select value={category} onChange={change(setCategory)} aria-label="Category">
+            <option value="">All categories</option>
+            {categories.map((c) => <option key={c} value={c}>{c}</option>)}
+          </select>
+          <select value={sortBy} onChange={change(setSortBy)} aria-label="Sort by">
+            {ACADEMY_SORTS.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+          </select>
+          {sortBy === 'top_n_points' && (
+            <label className="lbx-acad-topn">
+              Top
+              <input type="number" min={1} max={20} value={topN} onChange={change(setTopN)} aria-label="Top N players" />
+              players
+            </label>
+          )}
+        </div>
+      )}
+      {filtered && own.loading && !own.data ? (
+        <p className="lbx-loading">Loading…</p>
+      ) : rows.length === 0 ? (
+        <div className="lbx-empty"><Trophy size={64} /><p>No academies in this category yet.</p></div>
+      ) : (
+        <div className="lbx-acad-scroll">
+          <table className="lbx-acad-table">
+            <thead>
+              <tr>
+                <th>Rank</th><th className="l">Academy / school</th><th>Students</th><th>Games</th>
+                <th>Total pts</th><th>Avg pts</th><th>Top-{data?.top_n_players || 'N'} pts</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((a, i) => (
+                <tr key={a.academy} className={(a.rank ?? i + 1) === 1 ? 'first' : ''} style={{ '--d': `${200 + i * 70}ms` }}>
+                  <td>{a.rank ?? i + 1}</td>
+                  <td className="l"><b>{a.academy}</b></td>
+                  <td>{a.student_count ?? '—'}</td>
+                  <td>{a.games_played ?? '—'}</td>
+                  <td>{num(a.total_points)}</td>
+                  <td>{num(a.avg_points, 2)}</td>
+                  <td>{num(a.top_n_points)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
     </div>
@@ -498,6 +816,45 @@ function BrandSpot({ onDone }) {
   );
 }
 
+// Round schedule from the organiser. Dates come as YYYY-MM-DD, times as HH:MM;
+// anything missing reads TBD. Rounds already published are ticked, the next one marked.
+function scheduleDate(iso) {
+  const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return iso || 'TBD';
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+}
+
+function RoundSchedule({ schedule, published }) {
+  const rows = [...schedule].sort((a, b) => a.round_no - b.round_no);
+  const done = new Set(published.map((r) => r.round_no));
+  const next = rows.find((r) => !done.has(r.round_no))?.round_no;
+  return (
+    <section className="lbx-sched" aria-label="Round schedule">
+      <h2 className="lbx-sched-title">Round schedule</h2>
+      <ol className="lbx-sched-list">
+        {rows.map((r) => {
+          const state = done.has(r.round_no) ? 'done' : r.round_no === next ? 'next' : '';
+          return (
+            <li key={r.round_no} className={'lbx-sched-item' + (state ? ` ${state}` : '')}>
+              <span className="lbx-sched-round">
+                Round {r.round_no}
+                {state === 'done' && <span className="lbx-sched-tag">Published</span>}
+                {state === 'next' && <span className="lbx-sched-tag next">Next</span>}
+              </span>
+              <span className="lbx-sched-when">
+                <b>{r.date ? scheduleDate(r.date) : 'TBD'}</b>
+                <span>{r.time || 'TBD'}</span>
+              </span>
+              {r.note && <span className="lbx-sched-note">{r.note}</span>}
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
 function Shell({ children, dark, tv }) {
   useEffect(() => { window.scrollTo(0, 0); }, []);
   // The hall TV gets the board alone: no site menu or footer
@@ -526,6 +883,8 @@ function Note({ children, tone }) {
 export function LeaderboardIndex() {
   const { loading, data, error } = useJson('/api/public/tournaments');
   useEffect(() => { document.title = 'Tournament leaderboards | Kibitzz'; }, []);
+  // The API should leave hidden tournaments out; this also drops any still marked hidden
+  const tournaments = (data?.tournaments || []).filter((t) => t.listed !== false);
 
   return (
     <Shell>
@@ -536,10 +895,10 @@ export function LeaderboardIndex() {
       </p>
       {loading && <Note>Loading tournaments…</Note>}
       {error && <Note tone="bad">Couldn't load the leaderboards. {error.message}</Note>}
-      {data && data.tournaments.length === 0 && <Note>No leaderboards have been published yet.</Note>}
-      {data && data.tournaments.length > 0 && (
+      {data && tournaments.length === 0 && <Note>No leaderboards have been published yet.</Note>}
+      {data && tournaments.length > 0 && (
         <ul className="lb-list">
-          {data.tournaments.map((t) => (
+          {tournaments.map((t) => (
             <li key={t.slug}>
               <Link to={'/leaderboards/' + t.slug} className="lb-tournament">
                 <Trophy size={40} />
@@ -592,25 +951,66 @@ export function LeaderboardPage() {
   }, [info.data]);
 
   const content = board.data;
-  const awards = useMemo(() => (content ? Object.keys(AWARDS).filter((a) => content.boards[a]) : []), [content]);
-  // The main board of every award is Open; any other group keys become category cards
-  const rowsFor = useCallback((a) => (content?.boards[a]?.open) || [], [content]);
+  const boards = useMemo(() => shownBoards(content), [content]);
+  const prevBoards = useMemo(() => shownBoards(prev.data), [prev.data]);
+  // Academies join the carousel only when the organiser allowed it and some players have one
+  // Live standings: the backend answers only when the organiser turned them on
+  const standings = useJson(`/api/public/t/${slug}/standings`, REFRESH_MS);
+  const standingsGroups = useMemo(() => (standings.error ? [] : standingGroups(standings.data)), [standings.data, standings.error]);
+  const standingsRows = useMemo(() => standingsGroups[0]?.rows || [], [standingsGroups]);
+  const academiesOn = info.data?.show_academies === true;
+  const academies = useJson(academiesOn ? academyPath(slug) : null, REFRESH_MS);
+  const academyRows = useMemo(() => (academiesOn && academies.data?.academies) || [], [academiesOn, academies.data]);
+  const awards = useMemo(() => {
+    const list = content ? Object.keys(AWARDS).filter((a) => boards[a]) : [];
+    return [
+      ...(standingsRows.length ? ['standings'] : []),
+      ...list,
+      ...(content && academyRows.length ? ['academies'] : []),
+    ];
+  }, [content, boards, academyRows, standingsRows]);
+  // The main board of every award is Overall when it has lines (it already holds the
+  // Open players), otherwise Open; every other group key becomes a category card
+  const mainKey = useCallback((a) => (boards?.[a]?.overall?.length ? 'overall' : 'open'), [boards]);
+  const rowsFor = useCallback((a) => (boards?.[a]?.[mainKey(a)]) || [], [boards, mainKey]);
   const categoriesFor = useCallback((a) => {
-    const board = content?.boards[a];
+    const board = boards?.[a];
     if (!board) return [];
     const labels = {};
     (content.groups || []).forEach((g) => { labels[g.key] = g.label; });
+    // Overall replaces every other board of the award: Open and the categories alike
+    if (mainKey(a) === 'overall') return [];
     const groups = Object.keys(board)
-      .filter((k) => k !== 'open')
+      // An empty Overall is left out rather than shown as an empty card
+      .filter((k) => k !== 'open' && k !== 'overall')
       .map((k) => ({ key: k, label: labels[k] || k.replace(/^(cat|band):/, ''), rows: board[k] || [] }));
     return groups.some((g) => g.rows.length) ? sortGroups(groups) : [];
-  }, [content]);
+  }, [content, boards, mainKey]);
+  // Every line of an award, Open first then the category boards, each line once.
+  // A brilliant move can sit only on a category board (e.g. U11) and not in Open;
+  // it still counts for the tab and can still be replayed.
+  const entriesFor = useCallback((a) => {
+    if (a === 'academies') return academyRows;
+    if (a === 'standings') return standingsRows;
+    const seen = new Set();
+    return [rowsFor(a), ...categoriesFor(a).map((g) => g.rows)].flat().filter((e) => {
+      // Locked lines carry no game or move, so they can't be matched across boards
+      if (a === 'brilliant_move' && !e.game_id) return true;
+      const k = lineKey(a, e);
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+  }, [rowsFor, categoriesFor, academyRows, standingsRows]);
+  // The brilliant move to replay: the best in Open, else the best from a category
+  const momentFor = useCallback((a) => (a === 'brilliant_move' ? entriesFor(a).find(canShowMoment) || null : null), [entriesFor]);
 
   const active = awards.length ? awards[index % awards.length] : null;
   // On the TV a resting mouse must not freeze the rotation
   const running = playing && (tv || !hovering) && awards.length > 1 && !replay && !brand;
   const catPages = active ? Math.ceil(categoriesFor(active).filter((g) => g.rows.length).length / TV_CATS_PER_PAGE) : 0;
-  const slideMs = tv ? Math.max(TV_SLIDE_MS, catPages * TV_PAGE_MS) : SLIDE_MS;
+  const pages = active === 'standings' ? standingsGroups.length : catPages;
+  const slideMs = tv ? Math.max(TV_SLIDE_MS, pages * TV_PAGE_MS) : SLIDE_MS;
 
   const go = useCallback((step) => {
     if (!awards.length) return;
@@ -618,11 +1018,11 @@ export function LeaderboardPage() {
       // Skip empty awards while rotating, unless everything is empty
       for (let k = 1; k <= awards.length; k += 1) {
         const n = (((i + step * k) % awards.length) + awards.length) % awards.length;
-        if (rowsFor(awards[n]).length || k === awards.length) return n;
+        if (entriesFor(awards[n]).length || k === awards.length) return n;
       }
       return i;
     });
-  }, [awards, rowsFor]);
+  }, [awards, entriesFor]);
 
   // Next slide; on the TV, once every full rotation, the Kibitzz spot comes first
   const advance = useCallback(() => {
@@ -636,12 +1036,12 @@ export function LeaderboardPage() {
     if (!running) return undefined;
     const id = setTimeout(() => {
       // After the brilliant leaderboard has had its time, play the top move full screen
-      const top = active === 'brilliant_move' ? rowsFor(active).find(canShowMoment) : null;
+      const top = momentFor(active);
       if (top) setReplay({ entry: top, auto: true });
       else advance();
     }, slideMs);
     return () => clearTimeout(id);
-  }, [running, index, advance, slideMs, active, rowsFor]);
+  }, [running, index, advance, slideMs, active, momentFor]);
 
   const endReplay = useCallback(() => {
     if (replay?.auto) advance();
@@ -658,8 +1058,10 @@ export function LeaderboardPage() {
   const moves = useMemo(() => {
     if (!prev.data || !content || !active) return {};
     const before = {};
-    const prevBoard = prev.data.boards[active];
-    const prevRows = prevBoard?.open || [];
+    const prevBoard = prevBoards?.[active];
+    // Compare like with like: a round published before Overall existed has no ranks to compare
+    const prevRows = prevBoard?.[mainKey(active)];
+    if (!prevRows) return {};
     prevRows.forEach((e) => { before[lineKey(active, e)] = e.rank; });
     const out = {};
     rowsFor(active).forEach((e) => {
@@ -667,7 +1069,7 @@ export function LeaderboardPage() {
       out[k] = before[k] === undefined ? 'new' : before[k] - e.rank;
     });
     return out;
-  }, [prev.data, content, active, rowsFor]);
+  }, [prev.data, prevBoards, content, active, rowsFor, mainKey]);
 
   if (info.loading) return <Shell dark tv={tv}><div className="lbx-wrap"><p className="lbx-loading">Loading…</p></div></Shell>;
   if (info.error) {
@@ -731,11 +1133,13 @@ export function LeaderboardPage() {
           </div>
         )}
 
-        {rounds.length === 0 ? (
+        {!tv && t.schedule?.length > 0 && <RoundSchedule schedule={t.schedule} published={rounds} />}
+
+        {rounds.length === 0 && !standingsRows.length ? (
           <div className="lbx-stage"><div className="lbx-empty"><Trophy size={64} /><p>The first leaderboard hasn't been published yet.</p></div></div>
         ) : (
           <>
-            {!tv && <div className="lbx-controls">
+            {!tv && rounds.length > 0 && <div className="lbx-controls">
               <select value={current} onChange={(e) => setRound(Number(e.target.value))} aria-label="Round">
                 {rounds.map((r) => <option key={r.round_no} value={r.round_no}>Round {r.round_no}</option>)}
               </select>
@@ -749,9 +1153,9 @@ export function LeaderboardPage() {
             </div>}
 
             {board.error && <Note tone="bad">{board.error.message}</Note>}
-            {board.loading && !content && <div className="lbx-stage"><p className="lbx-loading">Loading leaderboard…</p></div>}
+            {board.loading && !content && !active && <div className="lbx-stage"><p className="lbx-loading">Loading leaderboard…</p></div>}
             {content && !active && <div className="lbx-stage"><p className="lbx-loading">No awards are being shown right now.</p></div>}
-            {content && active && (
+            {active && (
               <section
                 className="lbx-stage"
                 aria-roledescription="carousel"
@@ -769,10 +1173,10 @@ export function LeaderboardPage() {
                 <div className="lbx-tabs" role="tablist">
                   {awards.map((a, i) => (
                     <button key={a} type="button" role="tab" aria-selected={a === active}
-                            className={'lbx-tab' + (a === active ? ' on' : '') + (rowsFor(a).length ? '' : ' empty')}
+                            className={'lbx-tab' + (a === active ? ' on' : '') + (entriesFor(a).length ? '' : ' empty')}
                             onClick={() => pick(i)}>
-                      {AWARDS[a].short}
-                      <span className="lbx-count">{rowsFor(a).length}</span>
+                      {AWARDS[a]?.short || { academies: 'Academies', standings: 'Standings' }[a]}
+                      <span className="lbx-count">{entriesFor(a).length}</span>
                       {a === active && (
                         <span key={`${index}-${running}`} className={'lbx-progress' + (running && !reduced ? ' run' : '')}
                               style={{ animationDuration: `${slideMs}ms` }} />
@@ -787,18 +1191,32 @@ export function LeaderboardPage() {
                   <button type="button" className="lbx-icon" onClick={() => { go(1); setPlaying(false); }} aria-label="Next award">›</button>
                 </div>
 
+                {active === 'standings' ? (
+                  <StandingsSlide key="standings" data={standings.data} groups={standingsGroups} tv={tv}
+                                  onInteract={tv ? () => {} : () => setPlaying(false)} />
+                ) : active === 'clean_game' ? (
+                  <CleanRoll key={`clean_game-${current}-${scope}`} rows={rowsFor(active)} main={mainKey(active)}
+                             categories={categoriesFor(active)} tv={tv}
+                             onInteract={tv ? () => {} : () => setPlaying(false)} />
+                ) : active === 'academies' ? (
+                  <AcademySlide key="academies" slug={slug} initial={academies.data} tv={tv}
+                                onInteract={tv ? () => {} : () => setPlaying(false)} />
+                ) : (
                 <Slide
                   key={`${active}-${current}-${scope}`}
                   award={active}
                   slug={slug}
                   rows={rowsFor(active)}
+                  main={mainKey(active)}
+                  top={momentFor(active)}
                   moves={moves}
                   categories={categoriesFor(active)}
-                  prevBoard={prev.data?.boards?.[active]}
+                  prevBoard={prevBoards?.[active]}
                   onInteract={tv ? () => {} : () => setPlaying(false)}
                   onWatch={(e) => setReplay({ entry: e, auto: false })}
                   tv={tv}
                 />
+                )}
               </section>
             )}
             {replay && (
@@ -806,8 +1224,14 @@ export function LeaderboardPage() {
             )}
             {brand && <BrandSpot onDone={endBrand} />}
             {!tv && <p className="lbx-foot">
-              {content && <>Published {fmtDate(content.published_at)} · </>}
-              Only players who linked their profile in the Kibitzz app and agreed to be shown appear here.
+              {active === 'standings' ? (
+                <>Standings are read from chess-results and refreshed every few minutes.</>
+              ) : (
+                <>
+                  {content && <>Published {fmtDate(content.published_at)} · </>}
+                  Only players who linked their profile in the Kibitzz app and agreed to be shown appear here.
+                </>
+              )}
             </p>}
           </>
         )}

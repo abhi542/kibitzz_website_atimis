@@ -121,3 +121,5 @@ a.bb-btn{text-decoration:none;display:inline-block}
 .bb-switch input:checked+.bb-switch-track{background:#1B7274}
 .bb-switch input:checked+.bb-switch-track::after{transform:translateX(16px)}
 .bb-switch input:focus-visible+.bb-switch-track{outline:2px solid #1B7274;outline-offset:2px}
+
+.bb-result-mismatch{color:#B3261E;font-weight:700;font-size:12px}

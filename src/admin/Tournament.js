@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, downloadFile } from './api';
+import Academies from './Academies';
 import AutoApprove from './AutoApprove';
 import CategorySwitches from './CategorySwitches';
 import Prizes from './Prizes';
-import { Action, Badge, Counts, ErrorText, ImportFlow, Loading, useLoad, Warnings, fmtDate } from './ui';
+import Schedule from './Schedule';
+import { Action, Badge, Counts, ErrorText, ImportFlow, Loading, ToggleSwitch, useLoad, Warnings, fmtDate } from './ui';
 import { LinksInput, SectionsSummary, parseLinks } from './Tournaments';
 
 const STATUS_MOVES = { draft: ['live'], live: ['finished', 'draft'], finished: ['live'] };
-const TABS = ['Overview', 'Players', 'Claims', 'Rounds', 'Prizes', 'Audit'];
+const TABS = ['Overview', 'Players', 'Academies', 'Claims', 'Rounds', 'Prizes', 'Audit'];
 
 export default function Tournament({ me }) {
   const { tid } = useParams();
@@ -35,6 +37,7 @@ export default function Tournament({ me }) {
           </div>
           {tab === 'Overview' && <Overview tour={tour} reload={t.reload} me={me} />}
           {tab === 'Players' && <Players tid={tid} />}
+          {tab === 'Academies' && <Academies tid={tid} />}
           {tab === 'Claims' && <Claims tid={tid} onChange={t.reload} initialStatus={tour.counts.claims_disputed > 0 ? 'disputed' : 'pending'} />}
           {tab === 'Rounds' && <Rounds tid={tid} sections={tour.sections} />}
           {tab === 'Prizes' && <Prizes tour={tour} />}
@@ -46,7 +49,7 @@ export default function Tournament({ me }) {
 }
 
 // The on/off switches and shortlist sizes have their own cards; this leaves the rules
-const withoutSwitches = ({ awards, group_types, prize_shortlist, ...rules } = {}) => rules;
+const withoutSwitches = ({ awards, group_types, prize_shortlist, difficulty, show_academies, overall_awards, ...rules } = {}) => rules;
 
 function Overview({ tour, reload, me }) {
   const navigate = useNavigate();
@@ -106,6 +109,7 @@ function Overview({ tour, reload, me }) {
               </Action>
             ))}
           </div>
+          <ListedSwitch tour={tour} onDone={reload} />
         </div>
       </div>
 
@@ -159,6 +163,8 @@ function Overview({ tour, reload, me }) {
         onDone={reload}
       />
 
+      <Schedule tour={tour} onSaved={reload} />
+
       <AutoApprove tour={tour} />
 
       <CategorySwitches tour={tour} />
@@ -199,6 +205,43 @@ function Overview({ tour, reload, me }) {
   );
 }
 
+// Whether the tournament appears on the public leaderboards list (kibitzz.in/leaderboards)
+function ListedSwitch({ tour, onDone }) {
+  const [listed, setListed] = useState(tour.listed !== false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+  const toggle = async () => {
+    const next = !listed;
+    if (!next && !window.confirm('Remove this tournament from the public leaderboards list?')) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await api.post(`/api/admin/t/${tour.id}/listed`, { listed: next });
+      setListed(res?.listed ?? next);
+      onDone && onDone();
+    } catch (e) {
+      setError(e);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div style={{ marginTop: 14 }}>
+      <label className={`bb-switch${busy ? ' off' : ''}`}>
+        <input type="checkbox" checked={listed} disabled={busy} onChange={toggle} />
+        <span className="bb-switch-track" aria-hidden="true" />
+        Show on the public leaderboards list
+      </label>
+      <p className="bb-hint" style={{ marginTop: 4 }}>
+        {listed
+          ? 'Listed on kibitzz.in/leaderboards once a round is published.'
+          : 'Hidden from kibitzz.in/leaderboards. Nothing is deleted; turn it back on at any time.'}
+      </p>
+      <ErrorText error={error} />
+    </div>
+  );
+}
+
 // Turning it on for an under-18 needs a note on how the parent consented
 function showOnLeaderboard(tid, p) {
   const show = !p.show_on_leaderboard;
@@ -219,7 +262,7 @@ function Players({ tid }) {
   return (
     <div className="bb-card">
       <div className="bb-row">
-        <input type="text" placeholder="Search by name, FIDE ID or start no" value={q} onChange={(e) => setQ(e.target.value)} style={{ width: 300 }} />
+        <input type="text" placeholder="Search by name, FIDE ID, start no or academy" value={q} onChange={(e) => setQ(e.target.value)} style={{ width: 300 }} />
         <select value={only} onChange={(e) => setOnly(e.target.value)} aria-label="Show">
           <option value="">All players</option>
           <option value="linked">Linked</option>
@@ -237,7 +280,7 @@ function Players({ tid }) {
             hidden: (p) => p.linked && !p.show_on_leaderboard,
           }[only];
           const rows = players.filter(
-            (p) => keep(p) && (!needle || `${p.start_no} ${p.section_no ?? ''} ${p.display_name} ${p.fide_id || ''} ${p.club || ''}`.toLowerCase().includes(needle)),
+            (p) => keep(p) && (!needle || `${p.start_no} ${p.section_no ?? ''} ${p.display_name} ${p.fide_id || ''} ${p.club || ''} ${p.academy || ''}`.toLowerCase().includes(needle)),
           );
           return (
             <>
@@ -245,7 +288,7 @@ function Players({ tid }) {
               <div className="bb-table-wrap">
                 <table className="bb-table">
                   <thead>
-                    <tr><th>No</th><th>Section</th><th>Title</th><th>Name</th><th>FIDE ID</th><th>Rating</th><th>Cat.</th><th>Groups</th><th>Linked</th><th>Show on leaderboard</th></tr>
+                    <tr><th>No</th><th>Section</th><th>Title</th><th>Name</th><th>FIDE ID</th><th>Rating</th><th>Cat.</th><th>Academy</th><th>Groups</th><th>Linked</th><th>Show on leaderboard</th></tr>
                   </thead>
                   <tbody>
                     {rows.map((p) => (
@@ -257,6 +300,7 @@ function Players({ tid }) {
                         <td>{p.fide_id}</td>
                         <td>{p.rating || '—'}</td>
                         <td>{p.category}</td>
+                        <td>{p.academy || <span className="bb-muted">—</span>}</td>
                         <td className="bb-muted">{(p.groups || []).join(', ')}</td>
                         <td>{p.linked ? <Badge value="approved" /> : <span className="bb-muted">no</span>}</td>
                         <td>
@@ -463,6 +507,85 @@ export function RoundFilePreview({ p }) {
   );
 }
 
+// Republishing a round runs the normal steps: back to review (if published), read the
+// fresh leaderboard preview, publish it. The public boards are rebuilt from today's
+// settings (Overall, categories, difficulty…) and today's approved games.
+async function republishRound(tid, round) {
+  const base = `/api/admin/t/${tid}/rounds/${round.round_no}`;
+  if (round.status === 'published') await api.post(`${base}/start-review`);
+  const p = await api.get(`${base}/leaderboard/preview`);
+  return api.post(`${base}/publish`, {
+    expected_hash: { round: p.round.content_hash, cumulative: p.cumulative.content_hash },
+  });
+}
+
+function Republish({ tid, rounds, onDone }) {
+  // Only rounds that have been published, or are back in review, can be republished
+  const eligible = rounds.filter((r) => ['published', 'reviewing'].includes(r.status)).sort((a, b) => a.round_no - b.round_no);
+  const [state, setState] = useState({});
+  const [running, setRunning] = useState(false);
+
+  const run = async (list) => {
+    setRunning(true);
+    // In round order: each cumulative board builds on the rounds before it
+    for (const r of list) {
+      setState((s) => ({ ...s, [r.round_no]: { busy: true } }));
+      try {
+        await republishRound(tid, r);
+        setState((s) => ({ ...s, [r.round_no]: { ok: true } }));
+      } catch (e) {
+        setState((s) => ({ ...s, [r.round_no]: { error: e } }));
+      }
+    }
+    setRunning(false);
+    onDone();
+  };
+
+  if (!eligible.length) return null;
+  const failed = Object.entries(state).filter(([, v]) => v.error);
+  return (
+    <div className="bb-card">
+      <h3>Republish leaderboards</h3>
+      <p className="bb-muted">
+        Rebuilds a round's public leaderboard with the current settings (Overall, categories, difficulty) and approved
+        games. Use it after changing the leaderboard switches.
+      </p>
+      <div className="bb-row" style={{ marginTop: 10 }}>
+        {eligible.map((r) => {
+          const st = state[r.round_no] || {};
+          return (
+            <button
+              key={r.round_no}
+              type="button"
+              className={`bb-btn bb-btn-sm ${st.ok ? 'bb-btn-primary' : 'bb-btn-ghost'}`}
+              disabled={running}
+              title={st.error ? st.error.message : r.status === 'reviewing' ? 'In review: publishes it' : 'Republish this round'}
+              onClick={() => window.confirm(`Republish the round ${r.round_no} leaderboard?`) && run([r])}
+            >
+              {st.busy ? `Round ${r.round_no}…` : `Round ${r.round_no}`}{st.ok ? ' ✓' : ''}{st.error ? ' ✕' : ''}
+            </button>
+          );
+        })}
+        <button
+          type="button"
+          className="bb-btn bb-btn-primary bb-btn-sm"
+          disabled={running}
+          onClick={() => window.confirm(`Republish all ${eligible.length} rounds, in order?`) && run(eligible)}
+        >
+          {running ? 'Republishing…' : 'Republish all'}
+        </button>
+      </div>
+      {failed.length > 0 && (
+        <Warnings
+          tone="bad"
+          title="Some rounds were not republished"
+          items={failed.map(([n, v]) => `Round ${n}: ${v.error.message}${v.error.code ? ` (${v.error.code})` : ''}. Open the round to finish it.`)}
+        />
+      )}
+    </div>
+  );
+}
+
 function Rounds({ tid, sections }) {
   const state = useLoad(() => api.get(`/api/admin/t/${tid}/rounds`), [tid]);
   const [n, setN] = useState('');
@@ -487,22 +610,21 @@ function Rounds({ tid, sections }) {
                   </div>
                   <div className="bb-row" style={{ margin: 0 }}>
                     <Badge value={r.status} />
-                    {r.status !== 'paired' && (
-                      <Action
-                        small
-                        kind={r.uploads_open ? 'ghost' : 'primary'}
-                        confirm={r.uploads_open ? `Close uploads for round ${r.round_no}?` : `Reopen uploads for round ${r.round_no}?`}
-                        run={() => api.post(`/api/admin/t/${tid}/rounds/${r.round_no}/uploads`, { open: !r.uploads_open })}
-                        onDone={state.reload}
-                      >
-                        {r.uploads_open ? 'Uploads open · Close' : 'Uploads closed · Reopen'}
-                      </Action>
-                    )}
+                    <ToggleSwitch
+                      checked={r.uploads_open}
+                      label={r.uploads_open ? 'Uploads open' : 'Uploads closed'}
+                      confirm={(open) => (open
+                        ? `Open uploads for round ${r.round_no}${r.status === 'paired' ? ' before its results are imported' : ''}?`
+                        : `Close uploads for round ${r.round_no}?`)}
+                      run={(open) => api.post(`/api/admin/t/${tid}/rounds/${r.round_no}/uploads`, { open })}
+                      onDone={state.reload}
+                    />
                     <Link className="bb-btn bb-btn-ghost bb-btn-sm" to={`/admin/t/${tid}/round/${r.round_no}`}>Open</Link>
                   </div>
                 </div>
               ))}
             </div>
+            <Republish tid={tid} rounds={rounds} onDone={state.reload} />
             <div className="bb-card" style={{ paddingBottom: 4 }}>
               <div className="bb-row" style={{ margin: 0 }}>
                 <span className="bb-label">Round number</span>
@@ -513,8 +635,8 @@ function Rounds({ tid, sections }) {
               key={roundNo}
               title={`Import round ${roundNo} pairings`}
               hint={sections?.length
-                ? `Reads round ${roundNo} from all ${sections.length} chess-results sections. Uploads stay closed until results are imported.`
-                : 'chess-results → Pairings for this round → Excel export. Uploads stay closed until results are imported.'}
+                ? `Reads round ${roundNo} from all ${sections.length} chess-results sections. Uploads open when results are imported, or open them early from the round list.`
+                : 'chess-results → Pairings for this round → Excel export. Uploads open when results are imported, or open them early from the round list.'}
               previewUpload={(file) => api.upload(`/api/admin/t/${tid}/rounds/${roundNo}/pairings/preview`, file)}
               fileUpload={!sections?.length}
               fetchLabel={`Fetch round ${roundNo} from chess-results`}

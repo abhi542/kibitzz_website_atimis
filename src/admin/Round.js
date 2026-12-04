@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api, downloadFile, getServer } from './api';
-import { Action, Badge, ImportFlow, Loading, useLoad, Warnings, fmtDate } from './ui';
+import { Action, Badge, ImportFlow, Loading, ToggleSwitch, useLoad, Warnings, fmtDate } from './ui';
 import { RoundFilePreview } from './Tournament';
 import GameViewer, { rowOpens } from './GameViewer';
 
@@ -46,7 +46,8 @@ export default function Round() {
   );
 }
 
-// Players can upload once results are in; the organiser closes and reopens this by hand
+// Players can upload once results are in; the organiser can also open uploads early,
+// while the round is only paired, and closes and reopens them by hand
 export function UploadsToggle({ base, round, reload }) {
   const before = round.status === 'paired';
   const open = round.uploads_open;
@@ -54,22 +55,19 @@ export function UploadsToggle({ base, round, reload }) {
     <div className="bb-card">
       <h3>Player uploads</h3>
       <div className="bb-row">
-        {before ? (
-          <span className="bb-muted">Uploads open when this round's results are imported.</span>
-        ) : (
-          <>
-            <span className={`bb-badge ${open ? 'bb-good' : 'bb-bad'}`}>{open ? 'Open' : 'Closed'}</span>
-            <Action
-              kind={open ? 'danger' : 'primary'}
-              confirm={open ? 'Close uploads for this round? Players will see "Uploads closed".' : 'Reopen uploads for this round?'}
-              run={() => api.post(`${base}/uploads`, { open: !open })}
-              onDone={reload}
-            >
-              {open ? 'Close uploads' : 'Reopen uploads'}
-            </Action>
-          </>
-        )}
+        <ToggleSwitch
+          checked={open}
+          label={open ? 'Players can upload games for this round' : 'Uploads closed'}
+          confirm={(next) => (next
+            ? (before ? "Open uploads now, before this round's results are imported?" : 'Reopen uploads for this round?')
+            : 'Close uploads for this round? Players will see "Uploads closed".')}
+          run={(next) => api.post(`${base}/uploads`, { open: next })}
+          onDone={reload}
+        />
       </div>
+      {before && !open && (
+        <p className="bb-muted">Uploads open by themselves when this round's results are imported, or open them now.</p>
+      )}
       <p className="bb-muted">
         Games uploaded after the round is published don't reach the public leaderboard until you start review and publish again.
       </p>
@@ -187,12 +185,30 @@ function Checks({ checks }) {
   );
 }
 
+// Results as one spelling, so 1/2-1/2, ½-½ and 0.5-0.5 compare equal; anything else
+// (forfeits like +/-, blanks) is not comparable
+function normResult(r) {
+  const v = String(r ?? '').replace(/\s+/g, '').replace(/½/g, '1/2').replace(/0\.5/g, '1/2');
+  return ['1-0', '0-1', '1/2-1/2'].includes(v) ? v : null;
+}
+const shownResult = (r) => (normResult(r) === '1/2-1/2' ? '½-½' : r);
+// The result the uploader picked in the app
+const playerResult = (s) => s.declared_result ?? s.player_result ?? s.selected_result ?? null;
+const resultMismatch = (s) => {
+  const a = normResult(playerResult(s));
+  const b = normResult(s.board_result);
+  return !!a && !!b && a !== b;
+};
+const autoRejectedForResult = (s) => s.status === 'rejected' && (s.reject_code === 'RESULT_MISMATCH' || (s.auto_rejected && resultMismatch(s)));
+
 function Submissions({ base }) {
   const [status, setStatus] = useState('');
   const [selected, setSelected] = useState([]);
   const [bulk, setBulk] = useState(null);
   const [viewing, setViewing] = useState(null);
-  const state = useLoad(() => api.get(`${base}/submissions${status ? `?status=${status}` : ''}`), [base, status]);
+  // "mismatch" is filtered here on the page, from every submission
+  const serverStatus = status === 'mismatch' ? '' : status;
+  const state = useLoad(() => api.get(`${base}/submissions${serverStatus ? `?status=${serverStatus}` : ''}`), [base, serverStatus]);
   const boards = useLoad(() => api.get(`${base}/boards`), [base]);
   const refresh = () => {
     setSelected([]);
@@ -215,7 +231,10 @@ function Submissions({ base }) {
     return api.post(`/api/admin/submissions/${s.id}/approve`, movesBody(text));
   };
   const reject = (s) => () => {
-    const reason = ask('Reject: reason shown to the uploader');
+    const reason = window.prompt(
+      'Reject: reason shown to the uploader',
+      s.needs_review ? "This game doesn't match the official result. Please check it and upload it again." : '',
+    );
     if (reason === null) return Promise.resolve(null);
     return api.post(`/api/admin/submissions/${s.id}/reject`, { reason: reason || null });
   };
@@ -237,6 +256,7 @@ function Submissions({ base }) {
           <option value="disputed">Disputed</option>
           <option value="approved">Approved</option>
           <option value="rejected">Rejected</option>
+          <option value="mismatch">Flagged for review</option>
         </select>
         <Action disabled={!selected.length} run={() => api.post('/api/admin/submissions/bulk-approve', { ids: selected })} onDone={(r) => { setBulk(r); refresh(); }}>
           Approve selected ({selected.length})
@@ -247,9 +267,15 @@ function Submissions({ base }) {
         <Warnings tone={bulk.skipped.length ? 'warn' : 'good'} title={`Approved ${bulk.approved.length}, skipped ${bulk.skipped.length}`} items={bulk.skipped.map((s) => `${s.id}: ${s.reason}`)} />
       )}
       <Loading state={state}>
-        {(rows) =>
-          rows.length === 0 ? (
-            <p className="bb-muted">No submissions{status ? ` with status ${status}` : ''}.</p>
+        {(all) => {
+          // Flagged: the backend's needs_review (mismatch with the official result, forfeit…) or a result mismatch seen here
+          const rows = status === 'mismatch'
+            ? all.filter((s) => (s.needs_review && s.status !== 'rejected') || resultMismatch(s) || autoRejectedForResult(s))
+            : all;
+          return rows.length === 0 ? (
+            <p className="bb-muted">
+              {status === 'mismatch' ? 'Nothing flagged for review.' : `No submissions${status ? ` with status ${status}` : ''}.`}
+            </p>
           ) : (
             <div className="bb-table-wrap">
               <table className="bb-table">
@@ -258,7 +284,7 @@ function Submissions({ base }) {
                 </thead>
                 <tbody>
                   {rows.map((s) => (
-                    <tr key={s.id} className={`bb-row-link ${s.status === 'disputed' || !s.checks_passed ? 'bb-flag-bad' : s.needs_review ? 'bb-flag' : ''}`} onClick={rowOpens(() => open(s))}>
+                    <tr key={s.id} className={`bb-row-link ${s.status === 'disputed' || !s.checks_passed || (resultMismatch(s) && s.status !== 'rejected') ? 'bb-flag-bad' : s.needs_review ? 'bb-flag' : ''}`} onClick={rowOpens(() => open(s))}>
                       <td>
                         {!s.bulk_blocker && (
                           <input type="checkbox" checked={selected.includes(s.id)} onChange={() => setSelected((x) => (x.includes(s.id) ? x.filter((i) => i !== s.id) : [...x, s.id]))} />
@@ -266,7 +292,13 @@ function Submissions({ base }) {
                       </td>
                       <td>
                         <strong>{s.board_no}</strong>
-                        <div className="bb-muted">result {s.board_result || '—'}</div>
+                        <div className="bb-muted">official {s.board_result ? shownResult(s.board_result) : 'not imported yet'}</div>
+                        {playerResult(s) && (
+                          <div className={resultMismatch(s) ? 'bb-result-mismatch' : 'bb-muted'}>
+                            player {shownResult(playerResult(s))}
+                            {resultMismatch(s) && ' · mismatch'}
+                          </div>
+                        )}
                       </td>
                       <td>{s.source}</td>
                       <td>
@@ -280,8 +312,10 @@ function Submissions({ base }) {
                       </td>
                       <td>
                         <Badge value={s.status} />
-                        {s.auto_approved && <div className="bb-muted">auto, all checks passed</div>}
-                        {s.needs_review && <div className="bb-muted">{s.needs_review_reason || 're-review'}</div>}
+                        {/* A flagged game is no longer "all checks passed", even if it was auto-approved */}
+                        {s.auto_approved && !s.needs_review && <div className="bb-muted">auto, all checks passed</div>}
+                        {s.needs_review && <div className="bb-result-mismatch">Needs review: {s.needs_review_reason || 're-review'}</div>}
+                        {autoRejectedForResult(s) && <div className="bb-result-mismatch">Auto-rejected: result mismatch</div>}
                         {s.reject_reason && <div className="bb-muted">{s.reject_reason}</div>}
                       </td>
                       <td className="bb-muted">{fmtDate(s.created_at)}</td>
@@ -295,7 +329,11 @@ function Submissions({ base }) {
                             </>
                           )}
                           {s.status === 'approved' && s.needs_review && (
-                            <Action small run={() => api.post(`/api/admin/submissions/${s.id}/keep`)} onDone={refresh}>Keep as is</Action>
+                            <>
+                              <Action small run={() => api.post(`/api/admin/submissions/${s.id}/keep`)} onDone={refresh}>Keep as is</Action>
+                              {/* Flagged after the results came in (e.g. it doesn't match the official result) */}
+                              <Action small kind="danger" run={reject(s)} onDone={(r) => r && refresh()}>Reject</Action>
+                            </>
                           )}
                           {s.status === 'approved' && (
                             <Action small kind="ghost" run={correct(s)} onDone={(r) => r && refresh()}>Correct moves</Action>
@@ -307,8 +345,8 @@ function Submissions({ base }) {
                 </tbody>
               </table>
             </div>
-          )
-        }
+          );
+        }}
       </Loading>
       {viewing && <GameViewer game={viewing} onClose={() => setViewing(null)} />}
     </div>
