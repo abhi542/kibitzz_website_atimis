@@ -197,3 +197,33 @@ export function ImportFlow({ title, hint, previewUpload, renderPreview, confirm,
 }
 
 export const fmtDate = (iso) => (iso ? new Date(iso).toLocaleString() : '—');
+
+// An on/off switch for a server setting: confirms if asked, saves, shows its own error.
+export function ToggleSwitch({ checked, label, run, onDone, confirm, disabled }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+  const change = async () => {
+    const message = typeof confirm === 'function' ? confirm(!checked) : confirm;
+    if (message && !window.confirm(message)) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const result = await run(!checked);
+      onDone && onDone(result);
+    } catch (e) {
+      setError(e);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <span className="bb-action">
+      <label className={`bb-switch${busy || disabled ? ' off' : ''}`} style={{ margin: 0 }}>
+        <input type="checkbox" checked={!!checked} disabled={busy || disabled} onChange={change} />
+        <span className="bb-switch-track" aria-hidden="true" />
+        {busy ? 'Saving…' : label}
+      </label>
+      {error && <ErrorText error={error} />}
+    </span>
+  );
+}

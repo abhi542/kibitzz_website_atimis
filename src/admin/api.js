@@ -54,13 +54,14 @@ export class ApiError extends Error {
   }
 }
 
-async function request(method, path, { body, file, auth = true } = {}) {
+async function request(method, path, { body, file, fields, auth = true } = {}) {
   const headers = {};
   if (auth && token) headers.Authorization = `Bearer ${token}`;
   let payload;
   if (file) {
     payload = new FormData();
     payload.append('file', file);
+    Object.entries(fields || {}).forEach(([k, v]) => v != null && v !== '' && payload.append(k, v));
   } else if (body !== undefined) {
     headers['Content-Type'] = 'application/json';
     payload = JSON.stringify(body);
@@ -90,7 +91,7 @@ export const api = {
   get: (path) => request('GET', path),
   post: (path, body = {}) => request('POST', path, { body }),
   del: (path) => request('DELETE', path),
-  upload: (path, file) => request('POST', path, { file }),
+  upload: (path, file, fields) => request('POST', path, { file, fields }),
   login: (body) => request('POST', '/api/admin/auth/login', { body, auth: false }),
 };
 
