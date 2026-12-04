@@ -23,6 +23,7 @@ import blogWccGame4Cover from '../assets/blog-wcc-game4-cover.jpg';
 import blogWccGame5Cover from '../assets/blog-wcc-game5-cover.jpg';
 import blogWccGame6Cover from '../assets/blog-wcc-game6-cover.jpg';
 import blogWccGame7Cover from '../assets/blog-wcc-game7-cover.jpg';
+import blogWccGame8Cover from '../assets/blog-wcc-game8-cover.jpg';
 import blogWccFormatCover from '../assets/blog-wcc-format-cover.jpg';
 import wccGame1KibitzzApp from '../assets/wcc-game1-kibitzz-app.jpg';
 import wccGame1KibitzzReview from '../assets/wcc-game1-kibitzz-review.jpg';
@@ -38,10 +39,91 @@ import wccGame6KibitzzApp from '../assets/wcc-game6-kibitzz-app.jpg';
 import wccGame6KibitzzReview from '../assets/wcc-game6-kibitzz-review.jpg';
 import wccGame7KibitzzApp from '../assets/wcc-game7-kibitzz-app.jpg';
 import wccGame7KibitzzReview from '../assets/wcc-game7-kibitzz-review.jpg';
+import wccGame8KibitzzApp from '../assets/wcc-game8-kibitzz-app.jpg';
+import wccGame8KibitzzReview from '../assets/wcc-game8-kibitzz-review.jpg';
 import playerGukesh from '../assets/player-gukesh.jpg';
 import playerSindarov from '../assets/player-sindarov.jpg';
 
 const posts = [
+  {
+    slug: 'world-chess-championship-2026-game-8-gukesh-sindarov',
+    published: '2026-12-03',
+    category: 'World Chess Championship',
+    summaryLabel: 'Game 8 snapshot',
+    image: blogWccGame8Cover,
+    imageAlt: 'D. Gukesh vs Javokhir Sindarov — World Chess Championship 2026 Game 8 cover',
+    title: 'World Chess Championship 2026, Game 8: Sindarov neutralizes English Opening to lead 5–3',
+    metaTitle: 'World Chess Championship 2026 Game 8: Gukesh vs Sindarov Draw (3–5) — Kibitzz',
+    description:
+      'Full breakdown of Game 8 of the 2026 FIDE World Chess Championship in Geneva: Gukesh opens 1. c4, Sindarov surprises with 5...Bxf3 and equalizes cleanly to hold a 41-move draw and keep a 5–3 lead.',
+    blurb: 'Gukesh tries 1. c4 for the first time in the match, but Sindarov springs 5...Bxf3 and equalizes effortlessly in a 41-move draw (3–5).',
+    answer:
+      'In Game 8 of the 2026 World Chess Championship in Geneva, defending champion D. Gukesh (White) tried the English Opening (1. c4) for the first time in the match. Challenger Javokhir Sindarov mirrored White\'s setup before surprising with 5...Bxf3, equalizing by move 12 with 12...d5 and steering the game to a 41-move draw—keeping his 5–3 lead with six games remaining.',
+    sections: [
+      {
+        h: 'The matchup: Gukesh tries 1. c4, Sindarov springs 5...Bxf3',
+        body: [
+          {
+            matchup: {
+              event: 'Salesforce FIDE World Championship 2026 · Round 8 · Geneva',
+              result: '½–½ (Match: 3–5)',
+              white: { name: 'D. Gukesh', meta: 'Defending Champion · India', image: playerGukesh },
+              black: { name: 'Javokhir Sindarov', meta: 'Challenger · Uzbekistan', image: playerSindarov },
+            },
+          },
+          'Trailing by two points with seven games left, [[D. Gukesh]] switched away from `1. d4` and `1. e4` and opened with the [[English Opening]] (`1. c4`). [[Javokhir Sindarov]] mirrored White\'s fianchetto setup move for move (`1...c5`, `2...b6`, `3...Bb7`, `4...Nf6`) before springing an early surprise on move 5: `5...Bxf3`.',
+          'Taking the knight right away gave Black a clean, risk-free structure—one Sindarov had already tested with reversed colors against Fabiano Caruana. After `10. d4 cxd4 11. Nxd4 Nxd4 12. Qxd4 d5`, Black achieved the symmetrical pawn break and equalized completely.',
+          {
+            board: {
+              fen: 'rn1qkb1r/p2ppppp/1p3n2/2p5/2P5/1P3bP1/PB1PPP1P/RN1QKB1R w KQkq - 0 6',
+              from: 'b7',
+              to: 'f3',
+              caption: 'After 5...Bxf3: Sindarov breaks the symmetry early, neutralizing White\'s opening plan.',
+            },
+          },
+        ],
+      },
+      {
+        h: '14. O-O-O?! and missed chances for Black',
+        body: [
+          'Unwilling to accept an early liquidation, Gukesh spent 22 minutes on `13. cxd5 Qxd5` and another 7 minutes before castling queenside with `14. O-O-O?!`, hoping to keep tension on the board. Sindarov responded quickly and solidly with `14...Rac8+ 15. Kb1 Rfd8`, forcing the queens off (`16. Qxd5 Nxd5`).',
+          'Later, after `20. Bf3`, Sindarov had a sharp practical chance with `20...Bd2!` to freeze White\'s rooks and press for a win, but chose the safe `20...e6` instead. With all four rooks traded off by move 31 (`31. Rxc5 Bxc5`), the opposite-colored bishops and symmetrical pawns left no winning chances, and the players agreed to a draw on move 41—putting Sindarov just [[2.5 points away]] from the title at [[5–3]].',
+          {
+            board: {
+              fen: 'r4rk1/p3ppbp/1p3np1/3q4/3Q4/1P3PP1/PB3PBP/2KR3R b - - 1 14',
+              from: 'e1',
+              to: 'c1',
+              spot: true,
+              caption: 'After 14. O-O-O: Gukesh castles long to keep the game alive, but Sindarov\'s 14...Rac8+ and 15...Rfd8 neutralize any initiative.',
+            },
+          },
+        ],
+      },
+      {
+        h: 'Full Game 8 moves (PGN) & Kibitzz App preview',
+        body: [
+          'Here is how Game 8 looks inside the [[Kibitzz]] app—showing the Board Analysis at move `17...Nc3+` (`-0.0` evaluation) alongside the Coach\'s Review & Move Statistics (`27` Best moves for each player, `1` mistake for Gukesh, `0` mistakes for Sindarov, and zero blunders):',
+          {
+            images: [
+              {
+                src: wccGame8KibitzzApp,
+                alt: 'Kibitzz app Board Analysis screenshot of World Chess Championship 2026 Game 8 between Gukesh D and Javokhir Sindarov at move 17...Nc3+ (-0.0)',
+              },
+              {
+                src: wccGame8KibitzzReview,
+                alt: 'Kibitzz app Game Review of World Chess Championship 2026 Game 8 showing Coach\'s Review and Move Statistics (27 vs 27 Best moves, 1 mistake)',
+              },
+            ],
+            caption: 'Game 8 in the Kibitzz app: Board Analysis (left, -0.0) and Coach\'s Review & Move Statistics (right).',
+          },
+          'Copy this verified 41-move PGN into [[Kibitzz]] to replay every move with Stockfish:',
+          { code: '[Event "Gukesh - Sindarov World Championship Match"]\n[Site "Geneva SUI"]\n[Date "2026.12.03"]\n[Round "8"]\n[White "Gukesh D"]\n[Black "Sindarov, Javokhir"]\n[Result "1/2-1/2"]\n[Opening "English Opening: Symmetrical Variation"]\n\n1. c4 c5 2. b3 b6 3. Bb2 Bb7 4. Nf3 Nf6 5. g3 Bxf3 6. exf3 Nc6 7. Bg2 g6 8. Na3 Bg7 9. Nc2 O-O 10. d4 cxd4 11. Nxd4 Nxd4 12. Qxd4 d5 13. cxd5 Qxd5 14. O-O-O Rac8+ 15. Kb1 Rfd8 16. Qxd5 Nxd5 17. f4 Nc3+ 18. Bxc3 Bxc3 19. Bb7 Rb8 20. Bf3 e6 21. Kc2 Bd4 22. Rd2 Rbc8+ 23. Kb1 Bc3 24. Rxd8+ Rxd8 25. Rc1 Bb4 26. Rc2 Ba3 27. Re2 Rc8 28. Rc2 Rc5 29. h3 Kg7 30. g4 f5 31. Rxc5 Bxc5 32. gxf5 exf5 33. Kc2 Bxf2 34. Kd3 Bc5 35. Bd5 b5 36. a4 b4 37. Ke2 Bd6 38. Kf3 Kf6 39. Bg8 a5 40. Bc4 Bc7 41. Bg8 1/2-1/2' },
+        ],
+      },
+    ],
+    related: ['world-chess-championship-2026-game-7-sindarov-gukesh', 'world-chess-championship-2026-game-6-gukesh-sindarov', 'world-chess-championship-2026-format-time-control-tiebreaks'],
+  },
+
   {
     slug: 'world-chess-championship-2026-game-7-sindarov-gukesh',
     published: '2026-12-02',
