@@ -24,6 +24,7 @@ import blogWccGame5Cover from '../assets/blog-wcc-game5-cover.jpg';
 import blogWccGame6Cover from '../assets/blog-wcc-game6-cover.jpg';
 import blogWccGame7Cover from '../assets/blog-wcc-game7-cover.jpg';
 import blogWccGame8Cover from '../assets/blog-wcc-game8-cover.jpg';
+import blogWccGame9Cover from '../assets/blog-wcc-game9-cover.jpg';
 import blogWccFormatCover from '../assets/blog-wcc-format-cover.jpg';
 import wccGame1KibitzzApp from '../assets/wcc-game1-kibitzz-app.jpg';
 import wccGame1KibitzzReview from '../assets/wcc-game1-kibitzz-review.jpg';
@@ -41,10 +42,98 @@ import wccGame7KibitzzApp from '../assets/wcc-game7-kibitzz-app.jpg';
 import wccGame7KibitzzReview from '../assets/wcc-game7-kibitzz-review.jpg';
 import wccGame8KibitzzApp from '../assets/wcc-game8-kibitzz-app.jpg';
 import wccGame8KibitzzReview from '../assets/wcc-game8-kibitzz-review.jpg';
+import wccGame9KibitzzApp from '../assets/wcc-game9-kibitzz-app.jpg';
+import wccGame9KibitzzReview from '../assets/wcc-game9-kibitzz-review.jpg';
 import playerGukesh from '../assets/player-gukesh.jpg';
 import playerSindarov from '../assets/player-sindarov.jpg';
 
 const posts = [
+  {
+    slug: 'world-chess-championship-2026-game-9-sindarov-gukesh',
+    published: '2026-12-04',
+    category: 'World Chess Championship',
+    summaryLabel: 'Game 9 snapshot',
+    image: blogWccGame9Cover,
+    imageAlt: 'Javokhir Sindarov vs D. Gukesh — World Chess Championship 2026 Game 9 cover',
+    title: 'World Chess Championship 2026, Game 9: Sindarov survives wild Modern Defense to lead 5.5–3.5',
+    metaTitle: 'World Chess Championship 2026 Game 9: Sindarov vs Gukesh Draw (5.5–3.5) — Kibitzz',
+    description:
+      'Full breakdown of Game 9 of the 2026 FIDE World Chess Championship in Geneva: Gukesh unleashes the Modern Defense (1. e4 g6), Sindarov lifts 11. Rh3, and both survive a fiery two-way time scramble in a 41-move draw.',
+    blurb: 'Gukesh gambles with the Modern Defense and an opposite-wing pawn storm, but both players survive a frantic time scramble to draw in 41 moves (5.5–3.5).',
+    answer:
+      'In Game 9 of the 2026 World Chess Championship in Geneva, defending champion D. Gukesh (Black) unleashed the Modern Defense (1. e4 g6) in a must-fight battle. Javokhir Sindarov responded aggressively with 7. h4, 8. g4, and 11. Rh3 before castling queenside. After a fiery two-way time scramble where both players dropped near a minute for move 40, queens came off on move 35 and the game ended in a 41-move draw—leaving Sindarov ahead 5.5–3.5 with five games left.',
+    sections: [
+      {
+        h: 'The opening gamble: Modern Defense and 11. Rh3',
+        body: [
+          {
+            matchup: {
+              event: 'Salesforce FIDE World Championship 2026 · Round 9 · Geneva',
+              result: '½–½ (Match: 5.5–3.5)',
+              white: { name: 'Javokhir Sindarov', meta: 'Challenger · Uzbekistan', image: playerSindarov },
+              black: { name: 'D. Gukesh', meta: 'Defending Champion · India', image: playerGukesh },
+            },
+          },
+          'Trailing 3–5 with six scheduled games left, [[D. Gukesh]] needed chaos—not another quiet theoretical draw. Playing Black, he unveiled the [[Modern Defense]] (`1. e4 g6`), inviting [[Javokhir Sindarov]] to claim a broad pawn center (`2. d4`, `3. Nc3`, `6. f3`) while Black expanded on the queenside (`3...a6`, `5...b5`).',
+          'Sindarov showed zero interest in sitting on his two-point lead. He pushed `7. h4` and `8. g4` on consecutive moves, and after Gukesh burned nearly [[26 minutes on move 10]] (`10...Ngf6`), Sindarov uncorked the provocative rook lift `11. Rh3` before castling queenside (`13. O-O-O`). Gukesh immediately tore open lines toward White\'s king with `13...b4` and `14...cxb4`, igniting a fierce opposite-wing race.',
+          {
+            board: {
+              fen: 'r2qk2r/1b1nppb1/p2p1npp/1pp5/3PP1PP/P1N1BP1R/1PPQN3/R3KB2 b Qkq - 2 11',
+              from: 'h1',
+              to: 'h3',
+              caption: 'After 11. Rh3: Sindarov lifts his rook off the back rank to fuel a kingside attack before castling long.',
+            },
+          },
+        ],
+      },
+      {
+        h: 'Time pressure & Sindarov’s +3.0 missed win',
+        body: [
+          'The razor-sharp complications came at a heavy cost on the clock. Gukesh dropped to barely [[20 minutes remaining]] after move 19 and under [[10 minutes]] after move 25. Meanwhile, after `20...Kd7`, White\'s attack had broken through—Stockfish rates the position at [[+3.0]] for Sindarov.',
+          'Rather than immediately grabbing Black\'s vulnerable `b4`-pawn, Sindarov twice bypassed it to keep the clock pressure cranked up: "I was just trying to play for his time, to be faster," he explained afterward. When he finally captured on move 26 (`26. Bxb4`), it came after a nearly [[14-minute think]] that wiped out his own time advantage.',
+          {
+            board: {
+              fen: '7r/2qkppb1/r2p1npp/7P/ppnPP1P1/3QBPNR/NPP5/1KR5 w - - 2 21',
+              from: 'e8',
+              to: 'd7',
+              spot: true,
+              caption: 'After 20...Kd7 (+3.0): Sindarov holds a winning advantage as Gukesh’s king steps into the center, but mutual time trouble is about to blur the calculation.',
+            },
+          },
+        ],
+      },
+      {
+        h: 'Mutual scramble to move 40 and a 41-move draw',
+        body: [
+          'Both players plunged into a nerve-searing two-way time scramble, reaching move 40 with little more than a minute on their clocks. Gukesh kept creating practical problems even while objectively worse: "I knew after the rooks had exchanged that I was probably losing or maybe just lost," he admitted. "But we were both low on time and I was just like, OK, it\'s time for tricks."',
+          'Sindarov acknowledged the missed chance: "At some moment I was feeling that I was just completely winning, but I didn\'t manage to understand [the position] in time trouble. But OK, still happy to not lose this game." After `35. Qxc6+ Kxc6` liquidated the queens, the endgame settled into rook, bishop, knight, and two pawns apiece, and they agreed to a draw on move 41 after 4 hours and 1 minute. Sindarov now leads [[5.5–3.5]] with five games left—just two points shy of the title.',
+        ],
+      },
+      {
+        h: 'Full Game 9 moves (PGN) & Kibitzz App preview',
+        body: [
+          'Here is how Game 9 looks inside the [[Kibitzz]] app—showing the Board Analysis at move `20...Kd7` (`+3.0` evaluation for Sindarov) alongside the Coach\'s Review & Move Statistics (`18` Best moves for Sindarov vs `20` Best moves for Gukesh, `4` mistakes vs `3` mistakes, and zero blunders):',
+          {
+            images: [
+              {
+                src: wccGame9KibitzzApp,
+                alt: 'Kibitzz app Board Analysis screenshot of World Chess Championship 2026 Game 9 between Javokhir Sindarov and Gukesh D at move 20...Kd7 (+3.0)',
+              },
+              {
+                src: wccGame9KibitzzReview,
+                alt: 'Kibitzz app Game Review of World Chess Championship 2026 Game 9 showing Coach\'s Review and Move Statistics (18 vs 20 Best moves, 4 vs 3 mistakes, 0 blunders)',
+              },
+            ],
+            caption: 'Game 9 in the Kibitzz app: Board Analysis at 20...Kd7 (left, +3.0) and Coach\'s Review & Move Statistics (right).',
+          },
+          'Copy this verified 41-move PGN into [[Kibitzz]] to replay every move with Stockfish:',
+          { code: '[Event "Gukesh - Sindarov World Championship Match"]\n[Site "Geneva SUI"]\n[Date "2026.12.04"]\n[Round "9"]\n[White "Sindarov, Javokhir"]\n[Black "Gukesh D"]\n[Result "1/2-1/2"]\n[Opening "Modern Defense"]\n\n1. e4 g6 2. d4 d6 3. Nc3 a6 4. Be3 Bg7 5. Qd2 b5 6. f3 Nd7 7. h4 h6 8. g4 Bb7 9. Nge2 c5 10. a3 Ngf6 11. Rh3 Nb6 12. Ng3 Qc7 13. O-O-O b4 14. axb4 cxb4 15. Na2 a5 16. h5 Ba6 17. Bxa6 Rxa6 18. Qd3 Nc4 19. Kb1 a4 20. Rc1 Kd7 21. hxg6 fxg6 22. g5 hxg5 23. Rxh8 Bxh8 24. Nf1 Ra5 25. Bd2 Nh5 26. Bxb4 Ra8 27. Nd2 Nxd2+ 28. Bxd2 Qb6 29. c3 a3 30. b4 e5 31. Bxg5 exd4 32. e5 dxe5 33. Qc4 Qe6 34. Qb5+ Qc6 35. Qxc6+ Kxc6 36. cxd4+ Kd6 37. dxe5+ Bxe5 38. Kc2 Ng7 39. Be3 Ne6 40. Rd1+ Ke7 41. Rd3 1/2-1/2' },
+        ],
+      },
+    ],
+    related: ['world-chess-championship-2026-game-8-gukesh-sindarov', 'world-chess-championship-2026-game-7-sindarov-gukesh', 'world-chess-championship-2026-format-time-control-tiebreaks'],
+  },
+
   {
     slug: 'world-chess-championship-2026-game-8-gukesh-sindarov',
     published: '2026-12-03',

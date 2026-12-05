@@ -18,6 +18,7 @@ Kibitzz is built by ATIMIS (https://www.atimis.in/). Contact: contact@kibitzz.in
 
 - [Home — what Kibitzz does, how it works, features, FAQ](https://kibitzz.in/): overview of the app and answers to common questions.
 - [Blog](https://kibitzz.in/blog): guides, ideas and updates for chess players and coaches, including articles on chess scoresheets, PGN and game analysis.
+- [World Chess Championship 2026, Game 9: Sindarov survives wild Modern Defense to lead 5.5–3.5](https://kibitzz.in/blog/world-chess-championship-2026-game-9-sindarov-gukesh): Game 9 report, PGN and board positions as Sindarov and Gukesh draw a fiery 41-move time scramble.
 - [World Chess Championship 2026, Game 8: Sindarov neutralizes English Opening to lead 5–3](https://kibitzz.in/blog/world-chess-championship-2026-game-8-gukesh-sindarov): Game 8 report, PGN and board positions as Sindarov answers Gukesh's 1. c4 with 5...Bxf3 to hold a 41-move draw.
 - [World Chess Championship 2026, Game 7: Gukesh presses, Sindarov holds 4.5–2.5 lead](https://kibitzz.in/blog/world-chess-championship-2026-game-7-sindarov-gukesh): Game 7 report, PGN, board positions and Kibitzz app review as Gukesh's French Defense ends in a 48-move draw.
 - [World Chess Championship 2026, Game 6: Sindarov wins brilliantly to lead 4–2](https://kibitzz.in/blog/world-chess-championship-2026-game-6-gukesh-sindarov): Game 6 report, PGN and board positions as Sindarov sacrifices the exchange (`13...Rxf3!`) to beat Gukesh in 25 moves.
