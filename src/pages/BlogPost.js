@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import GetTheApp from '../components/GetTheApp';
 import ChessBoard from '../components/ChessBoard';
+import appLogo from '../assets/kibitzz_logo.png';
 import { getArticle, formatDate, readingMinutes } from '../content/blog';
 
 const heading = "'Plus Jakarta Sans',sans-serif";
@@ -10,12 +12,27 @@ const p = {fontSize:18,color:'#33454F',lineHeight:1.75,marginBottom:18};
 const li = {fontSize:18,color:'#33454F',lineHeight:1.7,marginBottom:10};
 const list = {listStylePosition:'outside',paddingLeft:26,marginBottom:20};
 
-// [[word]] -> teal, bold, brand-font highlight. Everything else stays plain text.
+// [[word]] -> teal, bold, brand-font highlight; [[Kibitzz]] links to /api/get.
 const highlight = {fontFamily:heading,fontWeight:800,color:'#1B7274'};
+const kibitzzGetUrl = 'https://www.kibitzz.in/api/get?src=blog';
 function Inline({ text }) {
-  return text.split(/\[\[(.+?)\]\]/g).map((part, i) =>
-    i % 2 === 1 ? <strong key={i} style={highlight}>{part}</strong> : part
-  );
+  return text.split(/\[\[(.+?)\]\]/g).map((part, i) => {
+    if (i % 2 !== 1) return part;
+    if (part === 'Kibitzz') {
+      return (
+        <a
+          key={i}
+          href={kibitzzGetUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{...highlight, textDecoration:'underline', textUnderlineOffset:3}}
+        >
+          {part}
+        </a>
+      );
+    }
+    return <strong key={i} style={highlight}>{part}</strong>;
+  });
 }
 
 function CodeBlock({ code }) {
@@ -94,6 +111,43 @@ function Block({ item }) {
             {item.caption}
           </figcaption>
         )}
+        <div style={{marginTop:22,background:'#0E1A24',color:'#fff',borderRadius:20,padding:'22px 24px',display:'flex',flexWrap:'wrap',gap:18,alignItems:'center',justifyContent:'space-between'}}>
+          <div style={{display:'flex',alignItems:'center',gap:14,minWidth:220,flex:'1 1 260px'}}>
+            <img src={appLogo} alt="Kibitzz app icon" width="48" height="48" style={{width:48,height:48,borderRadius:12,flexShrink:0}} />
+            <div>
+              <div style={{fontFamily:heading,fontWeight:800,fontSize:17,lineHeight:1.25}}>Try this on your own games</div>
+              <div style={{fontSize:14,color:'#AEBCC4',lineHeight:1.45,marginTop:2}}>Scan any scoresheet or paste a PGN for instant Stockfish analysis &amp; Coach&apos;s Review.</div>
+            </div>
+          </div>
+          <div style={{display:'flex',gap:10,flexWrap:'wrap',alignItems:'center'}}>
+            <a
+              href="https://www.kibitzz.in/api/get?src=blog_preview"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{background:'#279D9F',color:'#fff',fontFamily:heading,fontWeight:700,fontSize:14,padding:'11px 18px',borderRadius:10,textDecoration:'none',whiteSpace:'nowrap'}}
+            >
+              Get Kibitzz App
+            </a>
+            <a
+              href="https://apps.apple.com/in/app/kibitzz-scan-chess-scoresheet/id6817059397"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{display:'inline-flex',alignItems:'center',gap:8,background:'#fff',color:'#0E1A24',fontFamily:heading,fontWeight:700,fontSize:14,padding:'10px 14px',borderRadius:10,textDecoration:'none',whiteSpace:'nowrap'}}
+            >
+              <span style={{fontSize:18,lineHeight:1}}>&#xF8FF;</span>
+              <span>App Store</span>
+            </a>
+            <a
+              href="https://play.google.com/store/apps/details?id=com.chesslens.chess_scan&hl=en"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{display:'inline-flex',alignItems:'center',gap:8,background:'#fff',color:'#0E1A24',fontFamily:heading,fontWeight:700,fontSize:14,padding:'10px 14px',borderRadius:10,textDecoration:'none',whiteSpace:'nowrap'}}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.61 1.814A1.82 1.82 0 003 3.293v17.414a1.82 1.82 0 00.61 1.479l.078.066 9.767-9.767v-.23L3.688 1.749l-.078.065z" fill="#4285F4"/><path d="M16.711 15.74l-3.256-3.255v-.23l3.256-3.256.073.042 3.86 2.193c1.102.626 1.102 1.65 0 2.276l-3.86 2.193-.073.037z" fill="#FBBC04"/><path d="M16.784 15.703L13.455 12.37 3.61 22.186c.363.385.964.432 1.636.048l11.538-6.531z" fill="#EA4335"/><path d="M16.784 8.999L5.246 2.466C4.574 2.082 3.973 2.13 3.61 2.514L13.455 12.37l3.329-3.371z" fill="#34A853"/></svg>
+              <span>Google Play</span>
+            </a>
+          </div>
+        </div>
       </figure>
     );
   }
@@ -297,6 +351,7 @@ export default function BlogPost() {
           ))}
         </ul>
       </main>
+      <GetTheApp />
       <Footer />
     </>
   );

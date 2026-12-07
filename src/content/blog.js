@@ -25,6 +25,7 @@ import blogWccGame6Cover from '../assets/blog-wcc-game6-cover.jpg';
 import blogWccGame7Cover from '../assets/blog-wcc-game7-cover.jpg';
 import blogWccGame8Cover from '../assets/blog-wcc-game8-cover.jpg';
 import blogWccGame9Cover from '../assets/blog-wcc-game9-cover.jpg';
+import blogWccGame10Cover from '../assets/blog-wcc-game10-cover.jpg';
 import blogWccFormatCover from '../assets/blog-wcc-format-cover.jpg';
 import wccGame1KibitzzApp from '../assets/wcc-game1-kibitzz-app.jpg';
 import wccGame1KibitzzReview from '../assets/wcc-game1-kibitzz-review.jpg';
@@ -44,10 +45,98 @@ import wccGame8KibitzzApp from '../assets/wcc-game8-kibitzz-app.jpg';
 import wccGame8KibitzzReview from '../assets/wcc-game8-kibitzz-review.jpg';
 import wccGame9KibitzzApp from '../assets/wcc-game9-kibitzz-app.jpg';
 import wccGame9KibitzzReview from '../assets/wcc-game9-kibitzz-review.jpg';
+import wccGame10KibitzzApp from '../assets/wcc-game10-kibitzz-app.jpg';
+import wccGame10KibitzzReview from '../assets/wcc-game10-kibitzz-review.jpg';
 import playerGukesh from '../assets/player-gukesh.jpg';
 import playerSindarov from '../assets/player-sindarov.jpg';
 
 const posts = [
+  {
+    slug: 'world-chess-championship-2026-game-10-gukesh-sindarov',
+    published: '2026-12-06',
+    category: 'World Chess Championship',
+    summaryLabel: 'Game 10 snapshot',
+    image: blogWccGame10Cover,
+    imageAlt: 'D. Gukesh vs Javokhir Sindarov — World Chess Championship 2026 Game 10 cover',
+    title: 'World Chess Championship 2026, Game 10: Gukesh sacrifices rook, lets winning chance slip in 43-move draw',
+    metaTitle: 'World Chess Championship 2026 Game 10: Gukesh vs Sindarov Draw (4–6) — Kibitzz',
+    description:
+      'Full breakdown of Game 10 of the 2026 FIDE World Chess Championship in Geneva: Gukesh unleashes a stunning rook sacrifice (17. Ng5!!) in the Petrov Defense, misses a winning chance after 23...Qe5?, and survives with 18 seconds left in a 43-move draw (4–6).',
+    blurb: 'Gukesh sacrifices a rook with 17. Ng5!! to tear open Sindarov’s king, misses a winning follow-up after 23...Qe5?, and reaches move 40 with 18 seconds left in a 43-move draw (4–6).',
+    answer:
+      'In Game 10 of the 2026 World Chess Championship in Geneva, defending champion D. Gukesh (White) played the Nimzowitsch Attack against the Petrov Defense and unleashed a brilliant rook sacrifice (17. Ng5!!) to storm Javokhir Sindarov’s kingside. After Sindarov erred with 23...Qe5?, Gukesh gained a winning attack with 24. Be4, but spent 21 minutes on 25. f4 and 26. f5 instead of 25. a4, letting the win slip and scraping past move 40 with 18 seconds left in a 43-move draw—leaving Sindarov ahead 6–4 with four games left.',
+    sections: [
+      {
+        h: 'The breakthrough: 17. Ng5!! rook sacrifice in the Petrov',
+        body: [
+          {
+            matchup: {
+              event: 'Salesforce FIDE World Championship 2026 · Round 10 · Geneva',
+              result: '½–½ (Match: 4–6)',
+              white: { name: 'D. Gukesh', meta: 'Defending Champion · India', image: playerGukesh },
+              black: { name: 'Javokhir Sindarov', meta: 'Challenger · Uzbekistan', image: playerSindarov },
+            },
+          },
+          'Needing a spark with four White games left, [[D. Gukesh]] chose the [[Nimzowitsch Attack]] against [[Javokhir Sindarov]]’s Petrov Defense (`5. Nc3 Nxc3 6. dxc3`), castled queenside (`9. O-O-O`), and spent 23 minutes before launching `10. h4`. Twice he declined queen trades to keep the tension alive.',
+          'On move 17, Gukesh unleashed the move of the match: [[17. Ng5!!]], clearing the diagonal so Sindarov’s bishop could capture White’s rook (`17...Bxd1`) while White’s knight crashed into `h7` (`19. Nxh7`) to rip open the black king’s shelter. Sindarov sank into nearly half an hour of thought—his longest think of the match—before playing `18...Rfe8` and eventually returning the exchange (`22...Rxe3`) to restore material equality.',
+          {
+            board: {
+              fen: '1r3rk1/ppp2ppp/2np1b2/6Nb/q6P/2PBB3/PPP2PPQ/1K1R3R b - - 14 17',
+              from: 'f3',
+              to: 'g5',
+              spot: true,
+              caption: 'After 17. Ng5!!: Gukesh sacrifices a full rook on d1 to strip away the pawns shielding Sindarov’s king.',
+            },
+          },
+        ],
+      },
+      {
+        h: 'The missed win: 23...Qe5? and 24. Be4',
+        body: [
+          'Even after returning the rook, Sindarov’s king remained exposed—and on move 23 he made his first real mistake of the match: [[23...Qe5?]] instead of pushing his g-pawn to keep the position level. Gukesh immediately centralized his bishop with `24. Be4`, hitting Black’s knight while `Rh1` pinned the king down.',
+          '"After 24. Be4, I felt that I was in some trouble. I was really scared for my position," Sindarov admitted afterward. The engines swung sharply in Gukesh’s favor, giving him a winning position for the first time in two weeks. On move 25, however, instead of pushing `25. a4`—which Sindarov said would have put him "in real trouble"—Gukesh spent over [[21 minutes]] advancing `25. f4` and `26. f5`, turning a 14-minute clock lead into a seven-minute deficit.',
+          {
+            board: {
+              fen: '1r3k2/ppp2pp1/2np4/4q3/4B3/2P1Q3/PPP2PP1/1K5R b - - 2 24',
+              from: 'd3',
+              to: 'e4',
+              caption: 'After 24. Be4: Punishing 23...Qe5?, Gukesh seizes a winning attack—only to let the decisive 25. a4 slip.',
+            },
+          },
+        ],
+      },
+      {
+        h: '18 seconds on the clock and a heartbreaking 43-move draw',
+        body: [
+          'Sindarov walked his king toward safety and set a sharp tactical trap with `33...c5`, threatening to win White’s bishop if Gukesh captured on `g7`. Gukesh burned over five of his remaining eight minutes on `34. Ka2`, found `39. f6` with one minute left, and reached the move-40 time control (`40. Rh4`) with just [[18 seconds]] on his clock.',
+          'With the extra 30 minutes added after move 40, Gukesh captured two pawns and Sindarov’s last rook (`43. Qxe8`), sealing a draw after 4 hours and 21 minutes. "During the game, I was sure that at some point I should have just been, like, completely winning," Gukesh said afterward. Sindarov now leads [[6–4]] with four scheduled games left, needing just 1.5 points to clinch the title.',
+        ],
+      },
+      {
+        h: 'Full Game 10 moves (PGN) & Kibitzz App preview',
+        body: [
+          'Here is how Game 10 looks inside the [[Kibitzz]] app—showing the Board Analysis at move `19. Nxh7` (`-0.2` evaluation) alongside the Coach\'s Review & Move Statistics (`24` Best moves for Gukesh vs `23` Best moves for Sindarov, `0` mistakes for Gukesh vs `2` for Sindarov, and zero blunders):',
+          {
+            images: [
+              {
+                src: wccGame10KibitzzApp,
+                alt: 'Kibitzz app Board Analysis screenshot of World Chess Championship 2026 Game 10 between Gukesh D and Javokhir Sindarov at move 19. Nxh7 (-0.2)',
+              },
+              {
+                src: wccGame10KibitzzReview,
+                alt: 'Kibitzz app Game Review of World Chess Championship 2026 Game 10 showing Coach\'s Review and Move Statistics (24 vs 23 Best moves, 0 vs 2 mistakes, 0 blunders)',
+              },
+            ],
+            caption: 'Game 10 in the Kibitzz app: Board Analysis at 19. Nxh7 (left, -0.2) and Coach\'s Review & Move Statistics (right).',
+          },
+          'Copy this verified 43-move PGN into [[Kibitzz]] to replay every move with Stockfish:',
+          { code: '[Event "Gukesh - Sindarov World Championship Match"]\n[Site "Geneva SUI"]\n[Date "2026.12.06"]\n[Round "10"]\n[White "Gukesh D"]\n[Black "Sindarov, Javokhir"]\n[Result "1/2-1/2"]\n[Opening "Petrov\'s Defense: Nimzowitsch Attack"]\n\n1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. Nc3 Nxc3 6. dxc3 Be7 7. Be3 Nc6 8. Qe2 O-O 9. O-O-O Rb8 10. h4 Bg4 11. Qc4 Qd7 12. Qf4 Qf5 13. Qg3 Bh5 14. Bd3 Qg4 15. Qh2 Qa4 16. Kb1 Bf6 17. Ng5 Bxd1 18. Rxd1 Rfe8 19. Nxh7 Qxh4 20. Nxf6+ Qxf6 21. Rh1 Kf8 22. Qg3 Rxe3 23. Qxe3 Qe5 24. Be4 Re8 25. f4 Qe6 26. f5 Qe5 27. a4 Ke7 28. Qf3 Kd7 29. Bd5 Nd8 30. Bc4 c6 31. Bd3 Kc7 32. Qg4 d5 33. Rh7 c5 34. Ka2 c4 35. Bf1 Qe4 36. Qg3+ Kd7 37. Qf2 Qe1 38. Qf3 Qd2 39. f6 gxf6 40. Rh4 Nc6 41. Qxf6 Qxc2 42. Qxf7+ Kd6 43. Qxe8 1/2-1/2' },
+        ],
+      },
+    ],
+    related: ['world-chess-championship-2026-game-9-sindarov-gukesh', 'world-chess-championship-2026-game-8-gukesh-sindarov', 'world-chess-championship-2026-format-time-control-tiebreaks'],
+  },
+
   {
     slug: 'world-chess-championship-2026-game-9-sindarov-gukesh',
     published: '2026-12-04',
