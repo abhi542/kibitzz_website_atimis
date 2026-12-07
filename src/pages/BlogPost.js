@@ -116,7 +116,7 @@ function Block({ item }) {
             <img src={appLogo} alt="Kibitzz app icon" width="48" height="48" style={{width:48,height:48,borderRadius:12,flexShrink:0}} />
             <div>
               <div style={{fontFamily:heading,fontWeight:800,fontSize:17,lineHeight:1.25}}>Try this on your own games</div>
-              <div style={{fontSize:14,color:'#AEBCC4',lineHeight:1.45,marginTop:2}}>Scan any scoresheet or paste a PGN for instant Stockfish analysis &amp; Coach&apos;s Review.</div>
+              <div style={{fontSize:14,color:'#AEBCC4',lineHeight:1.45,marginTop:2}}>Scan any scoresheet or paste a PGN for instant engine analysis &amp; Coach&apos;s Review.</div>
             </div>
           </div>
           <div style={{display:'flex',gap:10,flexWrap:'wrap',alignItems:'center'}}>
