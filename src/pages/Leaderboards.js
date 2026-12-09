@@ -7,7 +7,8 @@ import { QRCodeSVG } from 'qrcode.react';
 
 // Published Brilliancy Board leaderboards. Reads only /api/public, which serves
 // frozen snapshots, so nothing shows here until an organiser publishes a round.
-export const PUBLIC_API = process.env.REACT_APP_API_URL || 'https://kibitzz-dev.onrender.com';
+// Defaults to same-origin (/api/*) so Vercel/dev proxies handle routing without CORS.
+export const PUBLIC_API = (process.env.REACT_APP_API_URL || '').replace(/\/+$/, '');
 // Where the hall QR code sends phones. Set it when the TV runs on a local or preview address.
 const PUBLIC_SITE = process.env.REACT_APP_PUBLIC_SITE_URL || (typeof window !== 'undefined' ? window.location.origin : 'https://kibitzz.in');
 

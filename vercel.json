@@ -1,5 +1,24 @@
 {
   "rewrites": [
-    { "source": "/get", "destination": "/api/get" }
+    { "source": "/get", "destination": "/api/get" },
+    { "source": "/api/:path*", "destination": "https://kibitzz-dev.onrender.com/api/:path*" },
+    { "source": "/ops", "destination": "https://kibitzz-dev.onrender.com/admin" },
+    { "source": "/ops/:path*", "destination": "https://kibitzz-dev.onrender.com/admin/:path*" },
+    { "source": "/login", "destination": "/index.html" },
+    { "source": "/login/:path*", "destination": "/index.html" },
+    { "source": "/portal", "destination": "/index.html" },
+    { "source": "/portal/:path*", "destination": "/index.html" },
+    { "source": "/coach", "destination": "/index.html" },
+    { "source": "/coach/:path*", "destination": "/index.html" },
+    { "source": "/student", "destination": "/index.html" },
+    { "source": "/student/:path*", "destination": "/index.html" },
+    { "source": "/join", "destination": "/index.html" },
+    { "source": "/join/:path*", "destination": "/index.html" },
+    { "source": "/t", "destination": "/index.html" },
+    { "source": "/t/:path*", "destination": "/index.html" },
+    { "source": "/leaderboards", "destination": "/index.html" },
+    { "source": "/leaderboards/:path*", "destination": "/index.html" },
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/admin/:path*", "destination": "/index.html" }
   ]
 }

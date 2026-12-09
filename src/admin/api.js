@@ -2,11 +2,12 @@
 // so the console can be pointed at the dev deployment or a local backend.
 
 export const SERVERS = [
+  { label: 'Same origin (/api proxy)', url: '' },
   { label: 'Dev (kibitzz-dev.onrender.com)', url: 'https://kibitzz-dev.onrender.com' },
   { label: 'Local (localhost:8000)', url: 'http://localhost:8000' },
 ];
 
-const DEFAULT_SERVER = process.env.REACT_APP_BRILLIANCY_API_URL || SERVERS[0].url;
+const DEFAULT_SERVER = process.env.REACT_APP_BRILLIANCY_API_URL ?? SERVERS[0].url;
 const SERVER_KEY = 'bb_admin_server';
 const TOKEN_KEY = 'bb_admin_token';
 
@@ -27,7 +28,8 @@ function write(store, key, value) {
   }
 }
 
-let server = read('localStorage', SERVER_KEY) || DEFAULT_SERVER;
+const storedServer = read('localStorage', SERVER_KEY);
+let server = storedServer !== null ? storedServer : DEFAULT_SERVER;
 let token = read('sessionStorage', TOKEN_KEY);
 let onUnauthorized = () => {};
 
