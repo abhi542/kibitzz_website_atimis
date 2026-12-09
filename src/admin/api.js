@@ -3,6 +3,7 @@
 
 export const SERVERS = [
   { label: 'Same origin (/api proxy)', url: '' },
+  { label: 'Prod (chesslensai.onrender.com)', url: 'https://chesslensai.onrender.com' },
   { label: 'Dev (kibitzz-dev.onrender.com)', url: 'https://kibitzz-dev.onrender.com' },
   { label: 'Local (localhost:8000)', url: 'http://localhost:8000' },
 ];
