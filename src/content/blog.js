@@ -26,6 +26,7 @@ import blogWccGame7Cover from '../assets/blog-wcc-game7-cover.jpg';
 import blogWccGame8Cover from '../assets/blog-wcc-game8-cover.jpg';
 import blogWccGame9Cover from '../assets/blog-wcc-game9-cover.jpg';
 import blogWccGame10Cover from '../assets/blog-wcc-game10-cover.jpg';
+import blogWccGame11Cover from '../assets/blog-wcc-game11-cover.jpg';
 import blogWccFormatCover from '../assets/blog-wcc-format-cover.jpg';
 import wccGame1KibitzzApp from '../assets/wcc-game1-kibitzz-app.jpg';
 import wccGame1KibitzzReview from '../assets/wcc-game1-kibitzz-review.jpg';
@@ -47,10 +48,91 @@ import wccGame9KibitzzApp from '../assets/wcc-game9-kibitzz-app.jpg';
 import wccGame9KibitzzReview from '../assets/wcc-game9-kibitzz-review.jpg';
 import wccGame10KibitzzApp from '../assets/wcc-game10-kibitzz-app.jpg';
 import wccGame10KibitzzReview from '../assets/wcc-game10-kibitzz-review.jpg';
+import wccGame11KibitzzApp from '../assets/wcc-game11-kibitzz-app.jpg';
+import wccGame11KibitzzReview from '../assets/wcc-game11-kibitzz-review.jpg';
 import playerGukesh from '../assets/player-gukesh.jpg';
 import playerSindarov from '../assets/player-sindarov.jpg';
 
 const posts = [
+  {
+    slug: 'world-chess-championship-2026-game-11-sindarov-gukesh',
+    published: '2026-12-07',
+    category: 'World Chess Championship',
+    summaryLabel: 'Game 11 snapshot',
+    image: blogWccGame11Cover,
+    imageAlt: 'Javokhir Sindarov vs D. Gukesh — World Chess Championship 2026 Game 11 cover',
+    title: 'World Chess Championship 2026, Game 11: Gukesh strikes back with Black to cut lead to 6–5',
+    metaTitle: 'World Chess Championship 2026 Game 11: Gukesh Beats Sindarov (5–6) — Kibitzz',
+    description:
+      'Full breakdown of Game 11 of the 2026 FIDE World Chess Championship in Geneva: Gukesh plays 11...g5 with Black, outlasts Sindarov after a missed draw at move 42 (42. Qe6), and wins a 68-move rook endgame to trail 6–5.',
+    blurb: 'Gukesh goes all-in with 11...g5 as Black, absorbs Sindarov’s middlegame pawn sacrifice, and converts a 68-move rook endgame to hand Sindarov his first loss (5–6).',
+    answer:
+      'In Game 11 of the 2026 World Chess Championship in Geneva, defending champion D. Gukesh (Black) scored his first victory of the match, defeating challenger Javokhir Sindarov in 68 moves. After Gukesh signaled aggressive intent with 11...g5, Sindarov sacrificed a pawn with 33. d5 and missed a drawing perpetual check at move 42 (42. Qe6 instead of 42. Qxb7). Gukesh converted the resulting rook endgame cleanly after 54. Rc4 Rd5, cutting Sindarov’s lead to 6–5 with three games left—two of them with Gukesh playing White.',
+    sections: [
+      {
+        h: 'The strategy: Gukesh goes all-in with 11...g5',
+        body: [
+          {
+            matchup: {
+              event: 'Salesforce FIDE World Championship 2026 · Round 11 · Geneva',
+              result: '0–1 (Match: 6–5)',
+              white: { name: 'Javokhir Sindarov', meta: 'Challenger · Uzbekistan', image: playerSindarov },
+              black: { name: 'D. Gukesh', meta: 'Defending Champion · India', image: playerGukesh },
+            },
+          },
+          'Trailing 4–6 with just four games left, [[D. Gukesh]] needed a win—and he wasn\'t waiting for his White games. Facing [[Javokhir Sindarov]]\'s `1. Nf3` (the same opening White used to win Game 5), Gukesh steered away on move 3 with `3...c6` and signaled his intent on move 11 with [[11...g5]], grabbing space on the kingside while keeping his king flexible.',
+          'The battle stayed tense through a long maneuvering phase until `32. d4 bxc5`, where Sindarov spent just 15 seconds before playing `33. d5`, sacrificing a pawn for counterplay. Gukesh accepted cleanly (`33...cxd5 34. exd5 Bd7`) and neutralized White\'s activity.',
+          {
+            board: {
+              fen: 'r2qkb1r/pp1n1p2/2p1b2p/4p1p1/4P3/1P3NP1/P1P2PBP/R1B1QRK1 w kq - 0 12',
+              from: 'g7',
+              to: 'g5',
+              caption: 'After 11...g5: Playing Black and trailing by two points, Gukesh commits to an aggressive kingside expansion.',
+            },
+          },
+        ],
+      },
+      {
+        h: 'Move 42 turning point & rook endgame conversion',
+        body: [
+          'The critical moment arrived at move 41 after `41...Qb7`. Sindarov could have bailed out with `42. Qe6`, using `42...Qb1+ 43. Kf2 Rb7 44. d7 Rb2+ 45. Kg3 Qg1+ 46. Kf3 Qd1+` to force a draw by perpetual check—an idea Gukesh spotted during the game. Instead, Sindarov traded queens with `42. Qxb7 Rxb7`, relieving the pressure on Gukesh and entering a rook endgame.',
+          'Gukesh pressed relentlessly on both the board and the clock. After `53...Kd7`, Sindarov played `54. Rc4`, allowing `54...Rd5 55. Rxe4 Rxa5`, which gave Black a decisive passed a-pawn. Once the pawn marched to `a3`, Sindarov resigned after `68. Ra5 Kf4`. "I feel good to finally break him," Gukesh said afterward—his first classical win over Sindarov, narrowing the match to [[6–5]] with two White games still ahead in the final three rounds.',
+          {
+            board: {
+              fen: '8/pq1r2k1/3P1p2/P2Qp1p1/2p3P1/4P3/7R/6K1 w - - 2 42',
+              from: 'c8',
+              to: 'b7',
+              spot: true,
+              caption: 'After 41...Qb7: Sindarov played 42. Qxb7 instead of 42. Qe6, missing a drawing perpetual check and walking into a lost rook endgame.',
+            },
+          },
+        ],
+      },
+      {
+        h: 'Full Game 11 moves (PGN) & Kibitzz App preview',
+        body: [
+          'Here is how Game 11 looks inside the [[Kibitzz]] app—showing the Board Analysis at move `66...Kf3` (`-3.5` evaluation) alongside the Coach\'s Review & Move Statistics (`40` Best moves for Sindarov vs `42` Best moves for Gukesh, zero mistakes or misses):',
+          {
+            images: [
+              {
+                src: wccGame11KibitzzApp,
+                alt: 'Kibitzz app Board Analysis screenshot of World Chess Championship 2026 Game 11 between Javokhir Sindarov and Gukesh D at move 66...Kf3 (-3.5)',
+              },
+              {
+                src: wccGame11KibitzzReview,
+                alt: 'Kibitzz app Game Review of World Chess Championship 2026 Game 11 showing Coach\'s Review and Move Statistics (40 vs 42 Best moves, 0 mistakes)',
+              },
+            ],
+            caption: 'Game 11 in the Kibitzz app: Board Analysis at 66...Kf3 (left, -3.5) and Coach\'s Review & Move Statistics (right).',
+          },
+          'Copy this verified 68-move PGN into [[Kibitzz]] to replay every move with engine analysis:',
+          { code: '[Event "Gukesh - Sindarov World Championship Match"]\n[Site "Geneva SUI"]\n[Date "2026.12.07"]\n[Round "11"]\n[White "Sindarov, Javokhir"]\n[Black "Gukesh D"]\n[Result "0-1"]\n[Opening "King\'s Indian Attack"]\n\n1. Nf3 d5 2. g3 Nf6 3. Bg2 c6 4. d3 Bf5 5. O-O Nbd7 6. Nc3 h6 7. Qe1 e5 8. e4 dxe4 9. Nxe4 Nxe4 10. dxe4 Be6 11. b3 g5 12. Qc3 f6 13. Be3 Bd6 14. Ne1 h5 15. h3 Bc7 16. Nd3 Bb6 17. b4 Bxe3 18. fxe3 Qe7 19. a4 O-O 20. a5 Rac8 21. Rfd1 Rc7 22. Nc5 Nxc5 23. bxc5 Rd8 24. Rd3 Rcd7 25. Rad1 Kf8 26. Kh2 Kg7 27. Qb4 Rxd3 28. cxd3 Qc7 29. Rd2 Rd7 30. Kg1 Rf7 31. Qc3 b6 32. d4 bxc5 33. d5 cxd5 34. exd5 Bd7 35. d6 Qc8 36. Bd5 Be6 37. Qc4 Bxd5 38. Qxd5 Rd7 39. g4 hxg4 40. hxg4 c4 41. Rh2 Qb7 42. Qxb7 Rxb7 43. Rc2 Kf7 44. Rxc4 Ke6 45. Rc6 Rd7 46. Kf2 Rxd6 47. Rc5 Rd5 48. Rc6+ Rd6 49. Rc5 e4 50. Ke2 a6 51. Ke1 Rd5 52. Rc6+ Rd6 53. Rc5 Kd7 54. Rc4 Rd5 55. Rxe4 Rxa5 56. Rd4+ Kc6 57. e4 Ra2 58. Kf1 a5 59. Rc4+ Kd6 60. Rd4+ Kc6 61. Rc4+ Kd6 62. Rd4+ Ke5 63. Rd5+ Kxe4 64. Rf5 a4 65. Rxf6 a3 66. Ra6 Kf3 67. Kg1 Kxg4 68. Ra5 Kf4 0-1' },
+        ],
+      },
+    ],
+    related: ['world-chess-championship-2026-game-10-gukesh-sindarov', 'world-chess-championship-2026-game-9-sindarov-gukesh', 'world-chess-championship-2026-format-time-control-tiebreaks'],
+  },
+
   {
     slug: 'world-chess-championship-2026-game-10-gukesh-sindarov',
     published: '2026-12-06',
