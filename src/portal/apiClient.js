@@ -2,7 +2,10 @@
 // Kept completely separate from src/admin/api.js (which uses bb_admin_token for
 // Brilliancy Board organiser email/password login) so tokens never collide.
 
-const API_BASE = (process.env.REACT_APP_API_URL || '').replace(/\/+$/, '');
+// Route portal calls through same-origin /api/* (proxied by vercel.json in prod
+// and package.json proxy in local dev) so legacy REACT_APP_API_URL values in
+// Vercel cannot redirect auth/portal calls to an older backend host.
+const API_BASE = (process.env.REACT_APP_PORTAL_API_URL || '').replace(/\/+$/, '');
 
 export const ACCESS_TOKEN_KEY = 'kibitzz_access_token';
 export const REFRESH_TOKEN_KEY = 'kibitzz_refresh_token';
