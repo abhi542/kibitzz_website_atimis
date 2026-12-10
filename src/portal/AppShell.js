@@ -3,14 +3,15 @@ import appLogo from '../assets/kibitzz_logo.png';
 import { useAuth } from './AuthContext';
 import './portal.css';
 
-export default function AppShell({ title, subtitle, actions, children }) {
+export default function AppShell({ eyebrow, title, subtitle, actions, children }) {
   const { user, isCoach, isPlatformAdmin, roles, logout } = useAuth();
   const { pathname } = useLocation();
 
   const navItems = [
-    ...(isCoach ? [{ to: '/coach', label: 'Coach Portal', active: pathname.startsWith('/coach') }] : []),
-    { to: '/student', label: 'Student Portal', active: pathname.startsWith('/student') },
+    ...(isCoach ? [{ to: '/coach', label: 'Coach Classroom', active: pathname.startsWith('/coach') }] : []),
+    { to: '/student', label: 'Student Classroom', active: pathname.startsWith('/student') },
     { to: '/join', label: 'Join Academy', active: pathname.startsWith('/join') },
+    { to: '/parent', label: 'Parent / Player', active: pathname.startsWith('/parent') },
     { to: '/leaderboards', label: 'Tournaments', active: pathname.startsWith('/leaderboards') || pathname.startsWith('/t/') },
   ];
 
@@ -25,7 +26,7 @@ export default function AppShell({ title, subtitle, actions, children }) {
             </span>
           </Link>
 
-          <nav className="kp-nav" aria-label="Portal navigation">
+          <nav className="kp-nav" aria-label="Classroom navigation">
             {navItems.map((item) => (
               <Link
                 key={item.to}
@@ -58,7 +59,7 @@ export default function AppShell({ title, subtitle, actions, children }) {
                     <span className="kp-user-name">{user.name || user.email}</span>
                     <span className="kp-user-roles">
                       {roles.length ? roles.join(' · ') : 'player'}
-                      {user.academy_id ? ' · academy member' : ''}
+                      {user.academy_id ? ' · academy' : ''}
                     </span>
                   </div>
                 </div>
@@ -71,19 +72,22 @@ export default function AppShell({ title, subtitle, actions, children }) {
         </div>
       </header>
 
-      <main className="kp-main">
-        {(title || subtitle || actions) && (
-          <div className="kp-page-head">
+      {(title || subtitle || actions) && (
+        <section className="kp-hero">
+          <div className="kp-hero-glow" aria-hidden="true" />
+          <div className="kp-hero-glow-left" aria-hidden="true" />
+          <div className="kp-hero-inner">
             <div>
+              {eyebrow && <div className="kp-eyebrow">{eyebrow}</div>}
               {title && <h1 className="kp-h1">{title}</h1>}
               {subtitle && <p className="kp-lead">{subtitle}</p>}
             </div>
             {actions && <div className="kp-head-actions">{actions}</div>}
           </div>
-        )}
-        {children}
-      </main>
+        </section>
+      )}
+
+      <main className="kp-main">{children}</main>
     </div>
   );
 }
-

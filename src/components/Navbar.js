@@ -31,8 +31,8 @@ export default function Navbar() {
             </Link>
             {/* <a href="/#pricing" className="nav-link" style={{color:'#33454F',fontWeight:500,fontSize:16}}>Pricing</a> */}
             <Link to="/blog" className="nav-link" style={{color:'#33454F',fontWeight:500,fontSize:16}}>Blog</Link>
-            <Link to="/portal" className="nav-link" onClick={() => setMenuOpen(false)} style={{color:'#33454F',fontWeight:600,fontSize:16}}>
-              Portal
+            <Link to="/classroom" className="nav-link" onClick={() => setMenuOpen(false)} style={{color:'#33454F',fontWeight:600,fontSize:16}}>
+              Classroom
             </Link>
             <a href="/#support" className="nav-link" style={{color:'#33454F',fontWeight:500,fontSize:16}}>Support</a>
           </div>

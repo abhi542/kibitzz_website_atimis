@@ -38,21 +38,31 @@ function DeltaBadge({ current, previous, unit = '%', higherIsBetter = true }) {
   );
 }
 
+const PHASE_KEYS = ['opening', 'middlegame', 'endgame'];
+
 function normalizePhases(raw) {
-  if (!raw) return [];
+  if (!raw) return { overall: null, phases: [] };
   if (Array.isArray(raw)) {
-    return raw.map((item) => ({
-      key: String(item.phase || item.name || item.label || '').toLowerCase(),
-      label: item.label || item.phase || item.name || 'Phase',
-      accuracy: item.accuracy ?? item.accuracy_pct ?? item.score ?? item.value ?? null,
-      moves: item.moves ?? item.count ?? item.games ?? null,
-      acpl: item.acpl ?? item.avg_cpl ?? null,
-    }));
+    const phases = raw
+      .filter((item) => String(item.phase || item.name || item.label || '').toLowerCase() !== 'overall')
+      .map((item) => ({
+        key: String(item.phase || item.name || item.label || '').toLowerCase(),
+        label: item.label || item.phase || item.name || 'Phase',
+        accuracy: item.accuracy ?? item.accuracy_pct ?? item.score ?? item.value ?? null,
+        moves: item.moves ?? item.count ?? item.games ?? null,
+        acpl: item.acpl ?? item.avg_cpl ?? null,
+      }));
+    return { overall: null, phases };
   }
   if (typeof raw === 'object') {
-    const order = ['opening', 'middlegame', 'endgame'];
-    const keys = [...order.filter((k) => k in raw), ...Object.keys(raw).filter((k) => !order.includes(k))];
-    return keys.map((k) => {
+    const overall = raw.overall ?? raw.overall_accuracy ?? null;
+    const keys = [
+      ...PHASE_KEYS.filter((k) => k in raw),
+      ...Object.keys(raw).filter(
+        (k) => !PHASE_KEYS.includes(k) && !['overall', 'overall_accuracy', 'white', 'black'].includes(k.toLowerCase()),
+      ),
+    ];
+    const phases = keys.map((k) => {
       const v = raw[k];
       if (v && typeof v === 'object') {
         return {
@@ -71,19 +81,27 @@ function normalizePhases(raw) {
         acpl: null,
       };
     });
+    return { overall, phases };
   }
-  return [];
+  return { overall: null, phases: [] };
 }
 
+const PHASE_ICON = {
+  opening: '♟',
+  middlegame: '♞',
+  endgame: '♔',
+};
+
 export function AccuracyByPhase({ data, previousData, title = 'Accuracy by Phase' }) {
-  const phases = useMemo(() => normalizePhases(data), [data]);
+  const { overall, phases } = useMemo(() => normalizePhases(data), [data]);
+  const prevParsed = useMemo(() => normalizePhases(previousData), [previousData]);
   const prevMap = useMemo(() => {
     const map = {};
-    normalizePhases(previousData).forEach((p) => {
+    prevParsed.phases.forEach((p) => {
       map[p.key] = p;
     });
     return map;
-  }, [previousData]);
+  }, [prevParsed]);
 
   return (
     <section className="kp-card">
@@ -92,10 +110,19 @@ export function AccuracyByPhase({ data, previousData, title = 'Accuracy by Phase
           <h3 className="kp-h3">{title}</h3>
           <p className="kp-hint">Move quality across Opening, Middlegame, and Endgame</p>
         </div>
+        {overall != null && (
+          <span className="kp-badge kp-badge-good">
+            Overall: {fmtNum(overall)}%
+            {prevParsed.overall != null && <DeltaBadge current={overall} previous={prevParsed.overall} />}
+          </span>
+        )}
       </div>
 
       {!phases.length ? (
-        <p className="kp-muted">No phase accuracy data yet.</p>
+        <div className="kp-empty-state">
+          <div className="kp-empty-icon">♟</div>
+          <p className="kp-muted">No phase accuracy data yet.</p>
+        </div>
       ) : (
         <div className="kp-bar-list">
           {phases.map((p) => {
@@ -105,9 +132,14 @@ export function AccuracyByPhase({ data, previousData, title = 'Accuracy by Phase
             return (
               <div key={p.key || p.label}>
                 <div className="kp-bar-top">
-                  <strong>{p.label}</strong>
                   <span>
-                    <b>{p.accuracy != null ? `${fmtNum(p.accuracy)}%` : '—'}</b>
+                    <span className="kp-piece-badge" aria-hidden="true">{PHASE_ICON[p.key] || '♟'}</span>
+                    <strong>{p.label}</strong>
+                  </span>
+                  <span>
+                    <span className={`kp-badge ${pct >= 75 ? 'kp-badge-good' : pct >= 60 ? 'kp-badge-warn' : 'kp-badge-bad'}`}>
+                      {p.accuracy != null ? `${fmtNum(p.accuracy)}%` : '—'}
+                    </span>
                     {prev && <DeltaBadge current={p.accuracy} previous={prev.accuracy} />}
                     {p.acpl != null && <span className="kp-hint"> · {fmtNum(p.acpl, 0)} ACPL</span>}
                   </span>
@@ -135,7 +167,8 @@ function normalizePieces(raw) {
         key,
         label: meta.label,
         symbol: meta.symbol,
-        count: item.mistakes ?? item.blunders ?? item.errors ?? item.count ?? item.value ?? 0,
+        count: item.errors ?? item.mistakes ?? item.blunders ?? item.count ?? item.value ?? 0,
+        blunderRate: item.blunder_rate ?? item.percentage ?? item.pct ?? null,
         accuracy: item.accuracy ?? item.accuracy_pct ?? null,
         avgLoss: item.avg_cp_loss ?? item.cp_loss ?? item.avg_loss ?? null,
       };
@@ -149,12 +182,13 @@ function normalizePieces(raw) {
           key,
           label: meta.label,
           symbol: meta.symbol,
-          count: v.mistakes ?? v.blunders ?? v.errors ?? v.count ?? v.value ?? 0,
+          count: v.errors ?? v.mistakes ?? v.blunders ?? v.count ?? v.value ?? 0,
+          blunderRate: v.blunder_rate ?? v.percentage ?? v.pct ?? null,
           accuracy: v.accuracy ?? v.accuracy_pct ?? null,
           avgLoss: v.avg_cp_loss ?? v.cp_loss ?? v.avg_loss ?? null,
         };
       }
-      return { key, label: meta.label, symbol: meta.symbol, count: Number(v) || 0, accuracy: null, avgLoss: null };
+      return { key, label: meta.label, symbol: meta.symbol, count: Number(v) || 0, blunderRate: null, accuracy: null, avgLoss: null };
     });
   }
   return list.sort((a, b) => (Number(b.count) || 0) - (Number(a.count) || 0));
@@ -174,7 +208,10 @@ export function ProblematicPieces({ data, title = 'Problematic Pieces' }) {
       </div>
 
       {!pieces.length ? (
-        <p className="kp-muted">No piece error breakdown yet.</p>
+        <div className="kp-empty-state">
+          <div className="kp-empty-icon">♞</div>
+          <p className="kp-muted">No piece error breakdown yet.</p>
+        </div>
       ) : (
         <div className="kp-bar-list">
           {pieces.map((p) => {
@@ -183,11 +220,12 @@ export function ProblematicPieces({ data, title = 'Problematic Pieces' }) {
               <div key={p.key}>
                 <div className="kp-bar-top">
                   <span>
-                    <span style={{ fontSize: 17, marginRight: 6 }} aria-hidden="true">{p.symbol}</span>
+                    <span className="kp-piece-badge" aria-hidden="true">{p.symbol}</span>
                     <strong>{p.label}</strong>
                   </span>
                   <span className="kp-muted">
                     <b>{p.count}</b> error{Number(p.count) === 1 ? '' : 's'}
+                    {p.blunderRate != null && ` (${fmtNum(p.blunderRate, 0)}%)`}
                     {p.accuracy != null && ` · ${fmtNum(p.accuracy)}% acc`}
                     {p.avgLoss != null && ` · ${fmtNum(p.avgLoss, 0)} cp`}
                   </span>
@@ -290,14 +328,14 @@ function normalizeHeatmap(raw) {
     raw.forEach((item) => {
       const sq = String(item.square || item.sq || '').toLowerCase();
       if (/^[a-h][1-8]$/.test(sq)) {
-        counts[sq] = (counts[sq] || 0) + (Number(item.count ?? item.blunders ?? item.value ?? 1) || 0);
+        counts[sq] = (counts[sq] || 0) + (Number(item.errors ?? item.count ?? item.blunders ?? item.value ?? 1) || 0);
       }
     });
   } else if (typeof raw === 'object') {
     Object.entries(raw).forEach(([sqRaw, val]) => {
       const sq = sqRaw.toLowerCase();
       if (/^[a-h][1-8]$/.test(sq)) {
-        const num = typeof val === 'object' ? (val?.count ?? val?.blunders ?? val?.value ?? 0) : val;
+        const num = typeof val === 'object' ? (val?.errors ?? val?.count ?? val?.blunders ?? val?.value ?? 0) : val;
         counts[sq] = (counts[sq] || 0) + (Number(num) || 0);
       }
     });
@@ -377,9 +415,56 @@ export function BlunderedSquaresHeatmap({ data, title = 'Blundered Squares Heatm
   );
 }
 
+function StyleRadar({ traits }) {
+  if (traits.length < 3) return null;
+  const cx = 95;
+  const cy = 95;
+  const rMax = 66;
+  const n = traits.length;
+
+  const point = (idx, ratio) => {
+    const angle = (Math.PI * 2 * idx) / n - Math.PI / 2;
+    return [cx + Math.cos(angle) * rMax * ratio, cy + Math.sin(angle) * rMax * ratio];
+  };
+
+  const rings = [0.33, 0.66, 1];
+  const poly = traits.map((t, i) => point(i, Math.max(0.08, Math.min(1, t.score / 100))).join(',')).join(' ');
+
+  return (
+    <svg viewBox="0 0 190 190" className="kp-radar-svg" aria-hidden="true">
+      {rings.map((r) => (
+        <polygon
+          key={r}
+          points={traits.map((_, i) => point(i, r).join(',')).join(' ')}
+          fill="none"
+          stroke="#DCE4E3"
+          strokeWidth="1"
+        />
+      ))}
+      {traits.map((_, i) => {
+        const [x, y] = point(i, 1);
+        return <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke="#DCE4E3" strokeWidth="1" />;
+      })}
+      <polygon points={poly} fill="rgba(39, 157, 159, 0.25)" stroke="#1B7274" strokeWidth="2.2" />
+      {traits.map((t, i) => {
+        const [x, y] = point(i, Math.max(0.08, Math.min(1, t.score / 100)));
+        return <circle key={t.key} cx={x} cy={y} r="3.5" fill="#0E1A24" stroke="#7FE0DE" strokeWidth="1.5" />;
+      })}
+    </svg>
+  );
+}
+
 export function PlayingStyleProfile({ data, title = 'Playing Style Profile' }) {
-  const archetype = data?.archetype || data?.style || data?.label || data?.primary_style || null;
+  const archetype =
+    data?.classification ||
+    data?.archetype ||
+    data?.style ||
+    data?.label ||
+    data?.primary_style ||
+    null;
   const summary = data?.summary || data?.description || null;
+  const gamesAnalyzed = data?.games_analyzed ?? data?.analyzed_games ?? data?.game_count ?? null;
+  const requiredGames = data?.required_games ?? data?.min_games ?? 10;
 
   const traits = useMemo(() => {
     if (!data) return [];
@@ -393,7 +478,11 @@ export function PlayingStyleProfile({ data, title = 'Playing Style Profile' }) {
     }
     if (typeof source === 'object') {
       return Object.entries(source)
-        .filter(([k, v]) => typeof v === 'number' && !['games_count', 'total_games'].includes(k))
+        .filter(
+          ([k, v]) =>
+            typeof v === 'number' &&
+            !['games_count', 'game_count', 'total_games', 'games_analyzed', 'analyzed_games', 'required_games', 'min_games'].includes(k),
+        )
         .map(([k, v]) => ({
           key: k,
           label: k.replace(/_/g, ' '),
@@ -410,42 +499,89 @@ export function PlayingStyleProfile({ data, title = 'Playing Style Profile' }) {
           <h3 className="kp-h3">{title}</h3>
           <p className="kp-hint">Decision-making tendencies from analyzed games</p>
         </div>
-        {archetype && <span className="kp-badge kp-badge-good">{archetype}</span>}
+        {archetype && <span className="kp-badge kp-badge-gold">{archetype}</span>}
       </div>
 
       {summary && <p className="kp-muted" style={{ marginBottom: 14 }}>{summary}</p>}
 
-      {!traits.length && !archetype && !summary ? (
-        <p className="kp-muted">Not enough games analyzed to compute a style profile yet.</p>
-      ) : (
-        <div className="kp-bar-list">
-          {traits.map((t) => {
-            const pct = Math.max(0, Math.min(100, t.score));
-            return (
-              <div key={t.key}>
-                <div className="kp-bar-top">
-                  <strong style={{ textTransform: 'capitalize' }}>{t.label}</strong>
-                  <b>{pct}/100</b>
-                </div>
-                <div className="kp-bar-track">
-                  <div className="kp-bar-fill" style={{ width: `${pct}%` }} />
-                </div>
-              </div>
-            );
-          })}
+      {gamesAnalyzed != null && requiredGames > 0 && (
+        <div style={{ marginBottom: 14 }}>
+          <div className="kp-bar-top">
+            <span className="kp-hint">Sample Size Progress</span>
+            <b style={{ fontSize: 13 }}>{gamesAnalyzed} / {requiredGames} games</b>
+          </div>
+          <div className="kp-bar-track">
+            <div
+              className="kp-bar-fill"
+              style={{ width: `${Math.min(100, Math.round((gamesAnalyzed / requiredGames) * 100))}%` }}
+            />
+          </div>
         </div>
       )}
+
+      {!traits.length && !archetype && !summary ? (
+        <div className="kp-empty-state">
+          <div className="kp-empty-icon">♛</div>
+          <p className="kp-muted">Not enough games analyzed to compute a style profile yet.</p>
+        </div>
+      ) : traits.length > 0 ? (
+        <div className="kp-radar-wrap">
+          <StyleRadar traits={traits} />
+          <div className="kp-bar-list" style={{ flex: 1, minWidth: 180 }}>
+            {traits.map((t) => {
+              const pct = Math.max(0, Math.min(100, t.score));
+              return (
+                <div key={t.key}>
+                  <div className="kp-bar-top">
+                    <strong style={{ textTransform: 'capitalize' }}>{t.label}</strong>
+                    <b>{pct}/100</b>
+                  </div>
+                  <div className="kp-bar-track">
+                    <div className="kp-bar-fill" style={{ width: `${pct}%` }} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
     </section>
   );
+}
+
+function normalizeRecommendedGroups(puzzles) {
+  if (!puzzles) return [];
+  if (Array.isArray(puzzles)) {
+    return puzzles.length
+      ? [{ motif: null, theory_link: null, puzzles_link: null, puzzles }]
+      : [];
+  }
+  if (Array.isArray(puzzles.items) || Array.isArray(puzzles.puzzles)) {
+    const items = puzzles.items || puzzles.puzzles || [];
+    return items.length ? [{ motif: puzzles.motif || null, theory_link: puzzles.theory_link || null, puzzles_link: puzzles.puzzles_link || null, puzzles: items }] : [];
+  }
+  if (typeof puzzles === 'object') {
+    return Object.entries(puzzles)
+      .filter(([, val]) => val && typeof val === 'object')
+      .map(([key, val]) => ({
+        motif: val.motif || key,
+        theory_link: val.theory_link || null,
+        puzzles_link: val.puzzles_link || null,
+        puzzles: Array.isArray(val.puzzles) ? val.puzzles : [],
+      }))
+      .filter((g) => g.puzzles.length > 0 || g.theory_link || g.puzzles_link);
+  }
+  return [];
 }
 
 export function RecommendedPuzzles({
   puzzles,
   title = 'Recommended Puzzles',
   onAssign,
+  onPractice,
   assignBusyId = null,
 }) {
-  const list = Array.isArray(puzzles) ? puzzles : puzzles?.items || puzzles?.puzzles || [];
+  const groups = useMemo(() => normalizeRecommendedGroups(puzzles), [puzzles]);
 
   return (
     <section className="kp-card">
@@ -456,41 +592,90 @@ export function RecommendedPuzzles({
         </div>
       </div>
 
-      {!list.length ? (
+      {!groups.length ? (
         <p className="kp-muted">No recommended puzzles available yet.</p>
       ) : (
-        <div>
-          {list.map((p, idx) => {
-            const id = p.id || p.puzzle_id || p.theme || idx;
-            const theme = p.theme || p.title || p.name || p.topic || `Puzzle #${idx + 1}`;
-            const rating = p.rating || p.difficulty;
-            const reason = p.reason || p.description || p.note;
-            const url = p.url || p.lichess_url;
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          {groups.map((group, gIdx) => {
+            const groupId = group.motif || `group-${gIdx}`;
             return (
-              <div key={id} className="kp-list-row">
-                <div style={{ flex: 1, minWidth: 200 }}>
-                  <div className="kp-row" style={{ gap: 8 }}>
-                    <strong style={{ textTransform: 'capitalize' }}>{String(theme).replace(/_/g, ' ')}</strong>
-                    {rating && <span className="kp-badge kp-badge-info">{rating}</span>}
+              <div key={groupId} style={{ borderTop: gIdx > 0 ? '1px solid #EEF1F0' : 0, paddingTop: gIdx > 0 ? 14 : 0 }}>
+                {group.motif && (
+                  <div className="kp-row" style={{ justifyContent: 'space-between', marginBottom: 8 }}>
+                    <div className="kp-row" style={{ gap: 8 }}>
+                      <strong style={{ textTransform: 'capitalize', fontSize: 15 }}>
+                        {String(group.motif).replace(/_/g, ' ')}
+                      </strong>
+                      {group.theory_link && (
+                        <a href={group.theory_link} target="_blank" rel="noreferrer" className="kp-badge kp-badge-info">
+                          Theory ↗
+                        </a>
+                      )}
+                      {group.puzzles_link && (
+                        <a href={group.puzzles_link} target="_blank" rel="noreferrer" className="kp-badge kp-badge-info">
+                          More puzzles ↗
+                        </a>
+                      )}
+                    </div>
+                    {onAssign && (
+                      <button
+                        type="button"
+                        className="kp-btn kp-btn-primary kp-btn-sm"
+                        disabled={assignBusyId === groupId}
+                        onClick={() => onAssign({ motif: group.motif, count: group.puzzles.length || 5 }, groupId)}
+                      >
+                        {assignBusyId === groupId ? 'Assigning…' : `Assign ${group.puzzles.length || 5} puzzles`}
+                      </button>
+                    )}
                   </div>
-                  {reason && <p className="kp-hint" style={{ marginTop: 4 }}>{reason}</p>}
-                </div>
-                <div className="kp-row">
-                  {url && (
-                    <a href={url} target="_blank" rel="noreferrer" className="kp-btn kp-btn-ghost kp-btn-sm">
-                      Practice
-                    </a>
-                  )}
-                  {onAssign && (
-                    <button
-                      type="button"
-                      className="kp-btn kp-btn-primary kp-btn-sm"
-                      disabled={assignBusyId === id}
-                      onClick={() => onAssign(p, id)}
-                    >
-                      {assignBusyId === id ? 'Assigning…' : 'Assign homework'}
-                    </button>
-                  )}
+                )}
+
+                <div>
+                  {group.puzzles.map((p, idx) => {
+                    const id = p.id || p.puzzle_id || `${groupId}-${idx}`;
+                    const motif = p.motif || group.motif || p.theme || p.topic || `Puzzle #${idx + 1}`;
+                    const label = p.title || p.name || motif;
+                    const rating = p.rating || p.difficulty;
+                    const reason = p.hint || p.reason || p.description || p.note;
+                    const url = p.url || p.lichess_url || group.puzzles_link;
+                    return (
+                      <div key={id} className="kp-list-row">
+                        <div style={{ flex: 1, minWidth: 200 }}>
+                          <div className="kp-row" style={{ gap: 8 }}>
+                            <strong style={{ textTransform: 'capitalize' }}>{String(label).replace(/_/g, ' ')}</strong>
+                            {rating && <span className="kp-badge kp-badge-info">{rating}</span>}
+                          </div>
+                          {reason && <p className="kp-hint" style={{ marginTop: 4 }}>{reason}</p>}
+                        </div>
+                        <div className="kp-row">
+                          {onPractice && (
+                            <button
+                              type="button"
+                              className="kp-btn kp-btn-ghost kp-btn-sm"
+                              onClick={() => onPractice({ ...p, motif })}
+                            >
+                              Practice
+                            </button>
+                          )}
+                          {!onPractice && url && (
+                            <a href={url} target="_blank" rel="noreferrer" className="kp-btn kp-btn-ghost kp-btn-sm">
+                              Practice
+                            </a>
+                          )}
+                          {!group.motif && onAssign && (
+                            <button
+                              type="button"
+                              className="kp-btn kp-btn-primary kp-btn-sm"
+                              disabled={assignBusyId === id}
+                              onClick={() => onAssign({ ...p, motif }, id)}
+                            >
+                              {assignBusyId === id ? 'Assigning…' : 'Assign homework'}
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             );
@@ -501,20 +686,28 @@ export function RecommendedPuzzles({
   );
 }
 
+export function normalizeDashboard(dashboard) {
+  if (!dashboard) return {};
+  return dashboard.game_insights || dashboard.insights || dashboard;
+}
+
 export function extractInsights(dashboard) {
   if (!dashboard) return {};
-  const insights = dashboard.insights || dashboard;
+  const l = normalizeDashboard(dashboard);
   return {
-    accuracyByPhase: insights.accuracy_by_phase || insights.phase_accuracy || dashboard.accuracy_by_phase,
-    problematicPieces: insights.problematic_pieces || insights.piece_errors || dashboard.problematic_pieces,
-    mistakesByCategory: insights.mistakes_by_category || insights.error_categories || dashboard.mistakes_by_category,
-    blunderedSquares: insights.blundered_squares || insights.blunder_squares || dashboard.blundered_squares,
-    playingStyle: insights.playing_style || insights.style_profile || dashboard.playing_style,
-    recommendedPuzzles: insights.recommended_puzzles || dashboard.recommended_puzzles || dashboard.puzzles,
+    accuracyByPhase: l.accuracy_by_phase || l.phase_accuracy || l.accuracy || dashboard.accuracy_by_phase,
+    problematicPieces: l.problematic_pieces || l.piece_errors || dashboard.problematic_pieces,
+    mistakesByCategory:
+      l.mistakes_by_category || l.tactical_motifs || l.error_categories || dashboard.mistakes_by_category,
+    blunderedSquares:
+      l.top_blundered_squares || l.blundered_squares || l.blunder_squares || dashboard.blundered_squares,
+    playingStyle: l.playing_style || l.style_profile || dashboard.playing_style,
+    recommendedPuzzles:
+      l.recommended_puzzles || dashboard.recommended_puzzles || dashboard.puzzles,
   };
 }
 
-export function StudentInsightsGrid({ dashboard, previousDashboard, onAssignPuzzle, assignBusyId }) {
+export function StudentInsightsGrid({ dashboard, previousDashboard, onAssignPuzzle, onPracticePuzzle, assignBusyId }) {
   const cur = extractInsights(dashboard);
   const prev = extractInsights(previousDashboard);
 
@@ -528,6 +721,7 @@ export function StudentInsightsGrid({ dashboard, previousDashboard, onAssignPuzz
       <RecommendedPuzzles
         puzzles={cur.recommendedPuzzles}
         onAssign={onAssignPuzzle}
+        onPractice={onPracticePuzzle}
         assignBusyId={assignBusyId}
       />
     </div>

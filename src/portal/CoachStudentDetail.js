@@ -3,13 +3,14 @@ import { Link, useParams } from 'react-router-dom';
 import { portalApi } from './apiClient';
 import AppShell from './AppShell';
 import { StudentInsightsGrid } from './InsightsWidgets';
+import { GameReplayModal } from './InteractiveBoard';
 
 const TIMEFRAMES = [
+  { key: 'all', label: 'All time' },
   { key: 'compare_30', label: 'Report Card (Last 30 vs Prev 30)' },
   { key: '30d', label: 'Last 30 days' },
   { key: '7d', label: 'Last 7 days' },
   { key: '90d', label: 'Last 90 days' },
-  { key: 'all', label: 'All time' },
   { key: 'custom', label: 'Custom dates' },
 ];
 
@@ -36,10 +37,14 @@ function ReportCardComparison({ current, previous }) {
   const curInsufficient = current?.status === 'insufficient_games';
   const prevInsufficient = previous?.status === 'insufficient_games';
 
-  const curAcc = metricValue(current, ['avg_accuracy', 'average_accuracy', 'accuracy']);
-  const prevAcc = metricValue(previous, ['avg_accuracy', 'average_accuracy', 'accuracy']);
-  const curGames = metricValue(current, ['games_reviewed', 'reviewed_games', 'total_games', 'games_count']);
-  const prevGames = metricValue(previous, ['games_reviewed', 'reviewed_games', 'total_games', 'games_count']);
+  const curAcc =
+    (typeof current?.accuracy === 'object' && current?.accuracy !== null ? current.accuracy.overall : current?.accuracy) ??
+    metricValue(current, ['avg_accuracy', 'average_accuracy']);
+  const prevAcc =
+    (typeof previous?.accuracy === 'object' && previous?.accuracy !== null ? previous.accuracy.overall : previous?.accuracy) ??
+    metricValue(previous, ['avg_accuracy', 'average_accuracy']);
+  const curGames = metricValue(current, ['games_analyzed', 'games_reviewed', 'reviewed_games', 'total_games', 'games_count']);
+  const prevGames = metricValue(previous, ['games_analyzed', 'games_reviewed', 'reviewed_games', 'total_games', 'games_count']);
   const curBlunders = metricValue(current, ['blunders_per_game', 'avg_blunders', 'blunders']);
   const prevBlunders = metricValue(previous, ['blunders_per_game', 'avg_blunders', 'blunders']);
 
@@ -57,7 +62,10 @@ function ReportCardComparison({ current, previous }) {
 
       <div className="kp-grid-3">
         <div className="kp-stat">
-          <div className="kp-stat-label">Last 30 Days</div>
+          <div className="kp-stat-top">
+            <div className="kp-stat-label">Last 30 Days</div>
+            <span className="kp-stat-icon" aria-hidden="true">♞</span>
+          </div>
           {curInsufficient ? (
             <>
               <div className="kp-stat-val" style={{ fontSize: 18 }}>Insufficient games</div>
@@ -79,7 +87,10 @@ function ReportCardComparison({ current, previous }) {
         </div>
 
         <div className="kp-stat">
-          <div className="kp-stat-label">Previous 30 Days</div>
+          <div className="kp-stat-top">
+            <div className="kp-stat-label">Previous 30 Days</div>
+            <span className="kp-stat-icon navy" aria-hidden="true">♟</span>
+          </div>
           {prevInsufficient ? (
             <>
               <div className="kp-stat-val" style={{ fontSize: 18 }}>Insufficient games</div>
@@ -101,7 +112,10 @@ function ReportCardComparison({ current, previous }) {
         </div>
 
         <div className="kp-stat">
-          <div className="kp-stat-label">30-Day Change</div>
+          <div className="kp-stat-top">
+            <div className="kp-stat-label">30-Day Change</div>
+            <span className="kp-stat-icon gold" aria-hidden="true">▲</span>
+          </div>
           <div className="kp-stat-val">
             {accDelta != null && !curInsufficient && !prevInsufficient ? (
               <span style={{ color: accDelta >= 0 ? '#067647' : '#B42318' }}>
@@ -126,13 +140,15 @@ function ReportCardComparison({ current, previous }) {
 export default function CoachStudentDetail() {
   const { studentId } = useParams();
   const [tab, setTab] = useState('insights');
-  const [mode, setMode] = useState('compare_30');
+  const [mode, setMode] = useState('all');
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
+  const [replayGame, setReplayGame] = useState(null);
 
   const [dashState, setDashState] = useState({ loading: true, current: null, previous: null, error: null });
   const [gamesState, setGamesState] = useState({ loading: true, data: null, error: null });
-  const [hwState, setHwState] = useState({ loading: true, data: null, error: null });
+  const [hwState, setHwState] = useState({ loading: true, assignments: [], progress: null, error: null });
+  const [catalogMotifs, setCatalogMotifs] = useState([]);
 
   const [noteText, setNoteText] = useState('');
   const [noteBusy, setNoteBusy] = useState(false);
@@ -142,7 +158,14 @@ export default function CoachStudentDetail() {
   const [gameBusy, setGameBusy] = useState(false);
   const [gameError, setGameError] = useState(null);
 
-  const [hwForm, setHwForm] = useState({ title: '', theme: '', difficulty: 'Intermediate', url: '', instructions: '' });
+  const [hwMode, setHwMode] = useState('motif'); // 'motif' | 'custom'
+  const [hwForm, setHwForm] = useState({
+    motif: 'fork',
+    count: 5,
+    custom_title: '',
+    custom_pgn: '',
+    custom_hint: '',
+  });
   const [hwBusy, setHwBusy] = useState(false);
   const [hwMsg, setHwMsg] = useState(null);
   const [hwError, setHwError] = useState(null);
@@ -178,17 +201,32 @@ export default function CoachStudentDetail() {
   const loadGames = useCallback(() => {
     setGamesState((s) => ({ ...s, loading: true, error: null }));
     portalApi
-      .get(`/api/coach/students/${encodeURIComponent(studentId)}/games`)
+      .get(`/api/coach/students/${encodeURIComponent(studentId)}/games?page=1&limit=50`)
       .then((data) => setGamesState({ loading: false, data, error: null }))
       .catch((error) => setGamesState({ loading: false, data: null, error }));
   }, [studentId]);
 
-  const loadHomework = useCallback(() => {
+  const loadHomework = useCallback(async () => {
     setHwState((s) => ({ ...s, loading: true, error: null }));
-    portalApi
-      .get(`/api/coach/students/${encodeURIComponent(studentId)}/puzzle_progress`)
-      .then((data) => setHwState({ loading: false, data, error: null }))
-      .catch((error) => setHwState({ loading: false, data: null, error }));
+    try {
+      const [assignedRes, progressRes] = await Promise.allSettled([
+        portalApi.get(`/api/coach/students/${encodeURIComponent(studentId)}/assigned_puzzles`),
+        portalApi.get(`/api/coach/students/${encodeURIComponent(studentId)}/puzzle_progress`),
+      ]);
+      const assignedData = assignedRes.status === 'fulfilled' ? assignedRes.value : null;
+      const progressData = progressRes.status === 'fulfilled' ? progressRes.value : null;
+      if (!assignedData && !progressData) {
+        const err = progressRes.reason || assignedRes.reason;
+        throw err;
+      }
+      const rawList =
+        (Array.isArray(assignedData) ? assignedData : assignedData?.assignments || assignedData?.puzzles || assignedData?.items) ||
+        (Array.isArray(progressData) ? progressData : progressData?.assignments || progressData?.puzzles || progressData?.items) ||
+        [];
+      setHwState({ loading: false, assignments: rawList, progress: progressData, error: null });
+    } catch (error) {
+      setHwState({ loading: false, assignments: [], progress: null, error });
+    }
   }, [studentId]);
 
   useEffect(() => {
@@ -198,13 +236,20 @@ export default function CoachStudentDetail() {
   useEffect(() => {
     loadGames();
     loadHomework();
+    portalApi
+      .get('/api/tactics/catalog', { auth: false })
+      .then((res) => {
+        const list = Array.isArray(res) ? res : res?.motifs || res?.catalog || res?.items || [];
+        setCatalogMotifs(list);
+      })
+      .catch(() => {});
   }, [loadGames, loadHomework]);
 
   const student = dashState.current?.student || dashState.current?.profile || {};
   const studentName = student.student_name || student.name || dashState.current?.student_name || 'Student Detail';
 
   useEffect(() => {
-    document.title = `${studentName} — Coach Portal | Kibitzz`;
+    document.title = `${studentName} — Coach Classroom | Kibitzz`;
   }, [studentName]);
 
   const addNote = async (e) => {
@@ -214,8 +259,7 @@ export default function CoachStudentDetail() {
     setNoteError(null);
     try {
       await portalApi.post(`/api/coach/students/${encodeURIComponent(studentId)}/notes`, {
-        note: noteText.trim(),
-        content: noteText.trim(),
+        text: noteText.trim(),
       });
       setNoteText('');
       loadDashboard();
@@ -230,8 +274,7 @@ export default function CoachStudentDetail() {
     setNoteError(null);
     try {
       await portalApi.del(
-        `/api/coach/students/${encodeURIComponent(studentId)}/notes?note_id=${encodeURIComponent(noteId)}`,
-        { body: { note_id: noteId } },
+        `/api/coach/students/${encodeURIComponent(studentId)}/notes/${encodeURIComponent(noteId)}`,
       );
       loadDashboard();
     } catch (err) {
@@ -279,27 +322,34 @@ export default function CoachStudentDetail() {
 
   const handleAssignRecommended = async (puzzle, id) => {
     setAssignBusyId(id);
+    const motif = puzzle.motif || puzzle.theme || puzzle.topic || puzzle.title || 'tactics';
     await assignPuzzle({
-      puzzle_id: puzzle.id || puzzle.puzzle_id || undefined,
-      title: puzzle.title || puzzle.theme || 'Recommended Training',
-      theme: puzzle.theme || puzzle.topic || puzzle.title,
-      difficulty: puzzle.difficulty || puzzle.rating ? String(puzzle.difficulty || puzzle.rating) : undefined,
-      url: puzzle.url || puzzle.lichess_url || undefined,
-      instructions: puzzle.reason || puzzle.description || undefined,
+      motif: String(motif).toLowerCase().replace(/\s+/g, '_'),
+      count: Number(puzzle.count) || 5,
+      custom_pgn: puzzle.pgn || puzzle.custom_pgn || undefined,
+      custom_title: puzzle.title || undefined,
+      custom_hint: puzzle.reason || puzzle.description || undefined,
     });
     setAssignBusyId(null);
   };
 
   const submitCustomHomework = async (e) => {
     e.preventDefault();
-    await assignPuzzle({
-      title: hwForm.title.trim(),
-      theme: hwForm.theme.trim() || hwForm.title.trim(),
-      difficulty: hwForm.difficulty,
-      url: hwForm.url.trim() || undefined,
-      instructions: hwForm.instructions.trim() || undefined,
-    });
-    setHwForm({ title: '', theme: '', difficulty: 'Intermediate', url: '', instructions: '' });
+    if (hwMode === 'custom') {
+      await assignPuzzle({
+        custom_title: hwForm.custom_title.trim(),
+        custom_pgn: hwForm.custom_pgn.trim(),
+        custom_hint: hwForm.custom_hint.trim() || undefined,
+      });
+      setHwForm((prev) => ({ ...prev, custom_title: '', custom_pgn: '', custom_hint: '' }));
+    } else {
+      await assignPuzzle({
+        motif: hwForm.motif.trim() || 'fork',
+        count: Math.max(1, Math.min(25, Number(hwForm.count) || 5)),
+        custom_hint: hwForm.custom_hint.trim() || undefined,
+      });
+      setHwForm((prev) => ({ ...prev, custom_hint: '' }));
+    }
   };
 
   const cur = dashState.current;
@@ -307,21 +357,21 @@ export default function CoachStudentDetail() {
   const games = Array.isArray(gamesState.data)
     ? gamesState.data
     : gamesState.data?.games || gamesState.data?.items || [];
-  const hwList = Array.isArray(hwState.data)
-    ? hwState.data
-    : hwState.data?.assignments || hwState.data?.puzzles || hwState.data?.items || [];
+  const hwList = hwState.assignments || [];
+  const hwSummary = hwState.progress?.summary || hwState.progress || null;
 
   return (
     <AppShell
+      eyebrow="Student Report Card"
       title={studentName}
       subtitle={
         [student.email, student.batch && `Batch: ${student.batch}`, student.level && `Level: ${student.level}`]
           .filter(Boolean)
-          .join(' · ') || 'Student report card, games, coach notes, and homework'
+          .join(' · ') || 'Performance insights, games, coach notes, and homework'
       }
       actions={
         <Link to="/coach" className="kp-btn kp-btn-ghost kp-btn-sm">
-          ← Back to Coach Portal
+          ← Back to Coach Classroom
         </Link>
       }
     >
@@ -445,12 +495,22 @@ export default function CoachStudentDetail() {
                         {fmtDate(g.played_at || g.created_at)}
                       </div>
                     </div>
-                    {g.status && <span className="kp-badge kp-badge-info">{g.status}</span>}
+                    <div className="kp-row">
+                      {g.status && <span className="kp-badge kp-badge-info">{g.status}</span>}
+                      <button
+                        type="button"
+                        className="kp-btn kp-btn-primary kp-btn-sm"
+                        onClick={() => setReplayGame(g)}
+                      >
+                        Replay
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>
             )}
           </section>
+          {replayGame && <GameReplayModal game={replayGame} onClose={() => setReplayGame(null)} />}
 
           <form className="kp-card" onSubmit={addGame}>
             <h2 className="kp-h2">Add Game (PGN)</h2>
@@ -581,13 +641,17 @@ export default function CoachStudentDetail() {
             <div className="kp-card-head">
               <div>
                 <h2 className="kp-h2">Puzzle &amp; Homework Progress</h2>
-                <p className="kp-hint">Assignments given to this student</p>
+                <p className="kp-hint">
+                  Assignments &amp; completion metrics
+                  {hwSummary?.accuracy != null && ` · Accuracy: ${Number(hwSummary.accuracy).toFixed(1)}%`}
+                  {hwSummary?.time_spent_seconds != null && ` · Time: ${Math.round(hwSummary.time_spent_seconds / 60)}m`}
+                </p>
               </div>
               <button type="button" className="kp-btn kp-btn-ghost kp-btn-sm" onClick={loadHomework}>
                 Refresh
               </button>
             </div>
-            {hwState.loading && !hwState.data && <p className="kp-muted">Loading progress…</p>}
+            {hwState.loading && !hwList.length && <p className="kp-muted">Loading progress…</p>}
             {hwState.error && <div className="kp-error" role="alert">{hwState.error.message}</div>}
             {!hwState.loading && !hwState.error && hwList.length === 0 && (
               <p className="kp-muted">No homework assigned to this student yet.</p>
@@ -600,14 +664,21 @@ export default function CoachStudentDetail() {
                     <div key={hw.assignment_id || hw.id || i} className="kp-list-row">
                       <div style={{ flex: 1 }}>
                         <div className="kp-row" style={{ gap: 8 }}>
-                          <strong>{hw.title || hw.theme || 'Training Puzzle'}</strong>
+                          <strong style={{ textTransform: 'capitalize' }}>
+                            {String(hw.custom_title || hw.title || hw.motif || hw.theme || 'Training Puzzle').replace(/_/g, ' ')}
+                          </strong>
                           <span className={`kp-badge ${done ? 'kp-badge-good' : 'kp-badge-warn'}`}>
                             {done ? 'Completed' : hw.status || 'Assigned'}
                           </span>
+                          {hw.count && <span className="kp-badge kp-badge-info">{hw.count} puzzles</span>}
                         </div>
-                        {hw.instructions && <p className="kp-hint" style={{ marginTop: 4 }}>{hw.instructions}</p>}
+                        {(hw.custom_hint || hw.instructions) && (
+                          <p className="kp-hint" style={{ marginTop: 4 }}>{hw.custom_hint || hw.instructions}</p>
+                        )}
                         <p className="kp-hint" style={{ marginTop: 4 }}>
                           Assigned {fmtDate(hw.assigned_at || hw.created_at)}
+                          {hw.solved_count != null && ` · Solved ${hw.solved_count}`}
+                          {hw.accuracy != null && ` · ${Number(hw.accuracy).toFixed(0)}% acc`}
                           {hw.completed_at && ` · Completed ${fmtDate(hw.completed_at)}`}
                         </p>
                       </div>
@@ -621,66 +692,118 @@ export default function CoachStudentDetail() {
           <form className="kp-card" onSubmit={submitCustomHomework}>
             <h2 className="kp-h2">Assign Homework</h2>
             <p className="kp-muted" style={{ marginBottom: 14 }}>
-              Create a tactical theme or custom puzzle assignment for this student.
+              Assign a tactical motif set from the Kibitzz library or create a custom PGN study puzzle.
             </p>
-            <label className="kp-field">
-              <span className="kp-label">Title *</span>
-              <input
-                type="text"
-                className="kp-input"
-                value={hwForm.title}
-                onChange={(e) => setHwForm({ ...hwForm, title: e.target.value })}
-                placeholder="e.g. Back-rank mate tactics (15 puzzles)"
-                required
-              />
-            </label>
-            <div className="kp-grid-2">
-              <label className="kp-field">
-                <span className="kp-label">Theme</span>
-                <input
-                  type="text"
-                  className="kp-input"
-                  value={hwForm.theme}
-                  onChange={(e) => setHwForm({ ...hwForm, theme: e.target.value })}
-                  placeholder="e.g. Pin, Fork, Endgame"
-                />
-              </label>
-              <label className="kp-field">
-                <span className="kp-label">Difficulty</span>
-                <select
-                  className="kp-select"
-                  value={hwForm.difficulty}
-                  onChange={(e) => setHwForm({ ...hwForm, difficulty: e.target.value })}
-                >
-                  <option value="Beginner">Beginner</option>
-                  <option value="Intermediate">Intermediate</option>
-                  <option value="Advanced">Advanced</option>
-                </select>
-              </label>
+
+            <div className="kp-tabs" style={{ marginBottom: 16 }}>
+              <button
+                type="button"
+                className={`kp-tab${hwMode === 'motif' ? ' active' : ''}`}
+                onClick={() => setHwMode('motif')}
+              >
+                Motif Set
+              </button>
+              <button
+                type="button"
+                className={`kp-tab${hwMode === 'custom' ? ' active' : ''}`}
+                onClick={() => setHwMode('custom')}
+              >
+                Custom PGN Study
+              </button>
             </div>
+
+            {hwMode === 'motif' ? (
+              <div className="kp-grid-2">
+                <label className="kp-field">
+                  <span className="kp-label">Tactical Motif *</span>
+                  {catalogMotifs.length > 0 ? (
+                    <select
+                      className="kp-select"
+                      value={hwForm.motif}
+                      onChange={(e) => setHwForm({ ...hwForm, motif: e.target.value })}
+                    >
+                      {catalogMotifs.map((m) => {
+                        const key = typeof m === 'string' ? m : m.motif || m.id || m.key || m.name;
+                        const label = typeof m === 'string' ? m : m.label || m.name || m.motif;
+                        return (
+                          <option key={key} value={key}>
+                            {String(label).replace(/_/g, ' ')}
+                          </option>
+                        );
+                      })}
+                    </select>
+                  ) : (
+                    <input
+                      type="text"
+                      className="kp-input"
+                      value={hwForm.motif}
+                      onChange={(e) => setHwForm({ ...hwForm, motif: e.target.value })}
+                      placeholder="e.g. fork, pin, skewer, back_rank_mate"
+                      required
+                    />
+                  )}
+                </label>
+                <label className="kp-field">
+                  <span className="kp-label">Puzzle Count</span>
+                  <input
+                    type="number"
+                    min={1}
+                    max={25}
+                    className="kp-input"
+                    value={hwForm.count}
+                    onChange={(e) => setHwForm({ ...hwForm, count: e.target.value })}
+                  />
+                </label>
+              </div>
+            ) : (
+              <>
+                <label className="kp-field">
+                  <span className="kp-label">Study Title *</span>
+                  <input
+                    type="text"
+                    className="kp-input"
+                    value={hwForm.custom_title}
+                    onChange={(e) => setHwForm({ ...hwForm, custom_title: e.target.value })}
+                    placeholder="e.g. Find the winning tactical blow"
+                    required
+                  />
+                </label>
+                <label className="kp-field">
+                  <span className="kp-label">Custom PGN *</span>
+                  <textarea
+                    rows={4}
+                    className="kp-textarea"
+                    value={hwForm.custom_pgn}
+                    onChange={(e) => setHwForm({ ...hwForm, custom_pgn: e.target.value })}
+                    placeholder="1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7#"
+                    required
+                  />
+                </label>
+              </>
+            )}
+
             <label className="kp-field">
-              <span className="kp-label">Puzzle URL (optional)</span>
-              <input
-                type="url"
-                className="kp-input"
-                value={hwForm.url}
-                onChange={(e) => setHwForm({ ...hwForm, url: e.target.value })}
-                placeholder="https://..."
-              />
-            </label>
-            <label className="kp-field">
-              <span className="kp-label">Instructions (optional)</span>
+              <span className="kp-label">Coach Hint / Instructions (optional)</span>
               <textarea
-                rows={3}
+                rows={2}
                 className="kp-textarea"
-                value={hwForm.instructions}
-                onChange={(e) => setHwForm({ ...hwForm, instructions: e.target.value })}
-                placeholder="Focus on candidate moves before calculating."
+                value={hwForm.custom_hint}
+                onChange={(e) => setHwForm({ ...hwForm, custom_hint: e.target.value })}
+                placeholder="Look for forcing checks and undefended pieces."
               />
             </label>
             {hwMsg && <div className="kp-note kp-note-good">{hwMsg}</div>}
             {hwError && <div className="kp-error" role="alert">{hwError}</div>}
-            <button type="submit" className="kp-btn kp-btn-primary" disabled={hwBusy || !hwForm.title.trim()}>
+            <button
+              type="submit"
+              className="kp-btn kp-btn-primary"
+              disabled={
+                hwBusy ||
+                (hwMode === 'custom'
+                  ? !hwForm.custom_title.trim() || !hwForm.custom_pgn.trim()
+                  : !hwForm.motif.trim())
+              }
+            >
               {hwBusy ? 'Assigning…' : 'Assign puzzle'}
             </button>
           </form>

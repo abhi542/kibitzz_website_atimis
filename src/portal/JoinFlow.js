@@ -83,7 +83,7 @@ export function ShareJoinPage() {
   const expiredOrInvalid = linkState.error?.status === 410 || linkState.error?.status === 404;
 
   return (
-    <AppShell title="Join Academy" subtitle="Complete your registration using your coach's 48-hour share link.">
+    <AppShell eyebrow="Academy Share Link" title="Join Academy" subtitle="Complete your registration using your coach's 48-hour share link.">
       <div style={{ maxWidth: 560, margin: '0 auto' }}>
         {linkState.loading && (
           <div className="kp-card">
@@ -104,7 +104,7 @@ export function ShareJoinPage() {
             </p>
             <div className="kp-row">
               <Link to="/join" className="kp-btn kp-btn-primary">Enter 6-character code instead</Link>
-              <Link to="/student" className="kp-btn kp-btn-ghost">Student Portal</Link>
+              <Link to="/student" className="kp-btn kp-btn-ghost">Student Classroom</Link>
             </div>
           </div>
         )}
@@ -144,7 +144,7 @@ export function ShareJoinPage() {
                 </div>
                 <div className="kp-row" style={{ marginTop: 16 }}>
                   <button type="button" className="kp-btn kp-btn-primary" onClick={() => navigate('/student')}>
-                    Go to Student Portal
+                    Go to Student Classroom
                   </button>
                 </div>
               </div>
@@ -278,7 +278,6 @@ export function JoinPage() {
     setCodeError(null);
     try {
       const res = await portalApi.post('/api/enterprise/academy/join_by_code', {
-        code: cleaned,
         join_code: cleaned,
       });
       setCodeJoined(res || { status: 'joined' });
@@ -293,7 +292,7 @@ export function JoinPage() {
   if (inviteToken) {
     const academyName = inviteState.data?.academy_name || inviteState.data?.academy?.name || 'Academy';
     return (
-      <AppShell title="Accept Academy Invite" subtitle="Review your pre-approved academy invitation below.">
+      <AppShell eyebrow="Academy Invite" title="Accept Academy Invite" subtitle="Review your pre-approved academy invitation below.">
         <div style={{ maxWidth: 540, margin: '0 auto' }}>
           {inviteState.loading && (
             <div className="kp-card"><p className="kp-muted">Inspecting invite token…</p></div>
@@ -341,7 +340,7 @@ export function JoinPage() {
                         className="kp-btn kp-btn-primary"
                         onClick={() => navigate(inviteState.data?.role === 'coach' || inviteState.data?.role === 'admin' ? '/coach' : '/student')}
                       >
-                        Open Portal
+                        Open Classroom
                       </button>
                     </div>
                   </div>
@@ -362,7 +361,7 @@ export function JoinPage() {
   }
 
   return (
-    <AppShell title="Join an Academy" subtitle="Enter the 6-character academy code shared by your coach.">
+    <AppShell eyebrow="Academy Code" title="Join an Academy" subtitle="Enter the 6-character academy code shared by your coach.">
       <div style={{ maxWidth: 500, margin: '0 auto' }}>
         {authLoading ? (
           <div className="kp-card"><p className="kp-muted">Checking your session…</p></div>
@@ -383,7 +382,7 @@ export function JoinPage() {
               {codeJoined.message || codeJoined.academy_name || 'Your membership is now active.'}
             </div>
             <div className="kp-row" style={{ marginTop: 14 }}>
-              <Link to="/student" className="kp-btn kp-btn-primary">Go to Student Portal</Link>
+              <Link to="/student" className="kp-btn kp-btn-primary">Go to Student Classroom</Link>
             </div>
           </div>
         ) : (

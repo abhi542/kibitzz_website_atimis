@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import appLogo from '../assets/kibitzz_logo.png';
 import {
   clearTokens,
   getAccessToken,
@@ -249,15 +250,19 @@ export function GoogleSignInButton({ onSuccess, label = 'continue_with' }) {
   );
 }
 
-export function SignInCard({ title = 'Sign in to Kibitzz', subtitle = 'Use your Google account to access your Kibitzz coaching and student portal.', onSuccess }) {
+export function SignInCard({ title = 'Sign in to Kibitzz', subtitle = 'Use your Google account to access your Kibitzz coaching and student classroom.', onSuccess }) {
   return (
     <div className="kp-auth-wrap">
       <div className="kp-card kp-auth-card">
-        <div className="kp-eyebrow">Kibitzz Portal</div>
+        <div className="kp-auth-brand">
+          <img src={appLogo} alt="Kibitzz logo" width="36" height="36" />
+          <span>Kibit<em>zz</em></span>
+        </div>
+        <div className="kp-eyebrow">Kibitzz Classroom</div>
         <h1 className="kp-h1" style={{ fontSize: 28, marginBottom: 8 }}>{title}</h1>
         <p className="kp-muted" style={{ marginBottom: 22 }}>{subtitle}</p>
         <GoogleSignInButton onSuccess={onSuccess} />
-        <p className="kp-hint" style={{ marginTop: 18 }}>
+        <p className="kp-hint" style={{ marginTop: 20 }}>
           By signing in, you agree to our <Link to="/terms">Terms of Service</Link> and{' '}
           <Link to="/privacy">Privacy Policy</Link>.
         </p>
@@ -291,11 +296,15 @@ export function TermsGate({ onAccepted }) {
   return (
     <div className="kp-auth-wrap">
       <form className="kp-card kp-auth-card" onSubmit={submit}>
+        <div className="kp-auth-brand">
+          <img src={appLogo} alt="Kibitzz logo" width="36" height="36" />
+          <span>Kibit<em>zz</em></span>
+        </div>
         <div className="kp-eyebrow">One last step</div>
         <h1 className="kp-h1" style={{ fontSize: 26, marginBottom: 8 }}>Accept Terms to continue</h1>
         <p className="kp-muted" style={{ marginBottom: 18 }}>
           Signed in as <strong>{user?.email || user?.name}</strong>. Please review and accept the Kibitzz Terms of
-          Service and Privacy Policy before opening your portal.
+          Service and Privacy Policy before opening your classroom.
         </p>
 
         <label className="kp-check">
@@ -359,7 +368,7 @@ export function ProtectedRoute({ requireRole, requirePlatformAdmin = false, chil
             Your account ({user.email}) does not have platform administrator permissions.
           </p>
           <Link to={defaultPortalPath(user)} className="kp-btn kp-btn-primary">
-            Go to my portal
+            Go to my classroom
           </Link>
         </div>
       </div>
@@ -375,7 +384,7 @@ export function ProtectedRoute({ requireRole, requirePlatformAdmin = false, chil
             Your account ({user.email}) is signed in as a player rather than a coach or academy admin.
           </p>
           <div className="kp-row">
-            <Link to="/student" className="kp-btn kp-btn-primary">Open Student Portal</Link>
+            <Link to="/student" className="kp-btn kp-btn-primary">Open Student Classroom</Link>
             <Link to="/join" className="kp-btn kp-btn-ghost">Join an Academy</Link>
           </div>
         </div>

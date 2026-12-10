@@ -16,6 +16,8 @@ const AdminApp = lazy(() => import('./admin/AdminApp'));
 const StudentPortal = lazy(() => import('./portal/StudentPortal'));
 const CoachPortal = lazy(() => import('./portal/CoachPortal'));
 const CoachStudentDetail = lazy(() => import('./portal/CoachStudentDetail'));
+const TournamentCompanion = lazy(() => import('./portal/TournamentCompanion'));
+const OpsAdmin = lazy(() => import('./portal/OpsAdmin'));
 
 function PortalRedirect() {
   const { user } = useAuth();
@@ -58,14 +60,17 @@ export function AppRoutes() {
             <Route path="/t" element={<LeaderboardIndex />} />
             <Route path="/t/:slug" element={<LeaderboardPage />} />
 
-            {/* Google OAuth Portal & Academy Join Flows */}
+            {/* Google OAuth Classroom & Academy Join Flows */}
             <Route path="/login" element={<ProtectedRoute><PortalRedirect /></ProtectedRoute>} />
             <Route path="/portal" element={<ProtectedRoute><PortalRedirect /></ProtectedRoute>} />
+            <Route path="/classroom" element={<ProtectedRoute><PortalRedirect /></ProtectedRoute>} />
             <Route path="/join" element={<JoinPage />} />
             <Route path="/join/share" element={<ShareJoinPage />} />
             <Route path="/student" element={<ProtectedRoute><StudentPortal /></ProtectedRoute>} />
             <Route path="/coach" element={<ProtectedRoute requireRole="coach"><CoachPortal /></ProtectedRoute>} />
             <Route path="/coach/students/:studentId" element={<ProtectedRoute requireRole="coach"><CoachStudentDetail /></ProtectedRoute>} />
+            <Route path="/parent" element={<ProtectedRoute><TournamentCompanion /></ProtectedRoute>} />
+            <Route path="/ops" element={<ProtectedRoute requirePlatformAdmin><OpsAdmin /></ProtectedRoute>} />
 
             {/* Brilliancy Board Tournament Organiser Console (email/password + bb_admin_token) */}
             <Route path="/admin/*" element={<AdminApp />} />
