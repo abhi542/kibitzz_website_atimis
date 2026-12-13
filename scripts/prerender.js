@@ -142,21 +142,26 @@ ROUTES.push(
 
 articles.forEach((a) => {
   const articlePath = '/blog/' + a.slug;
+  const ogImage = a.image ? SITE + a.image : SITE + '/og-image.png';
   ROUTES.push({
     path: articlePath,
     title: a.metaTitle,
     description: a.description,
+    ogType: 'article',
+    ogImage,
+    ogImageAlt: a.imageAlt || a.title,
     jsonLd: [
       {
         '@context': 'https://schema.org',
         '@type': 'Article',
         headline: a.title,
         description: a.description,
+        articleSection: a.category,
         datePublished: a.published,
         dateModified: a.updated || a.published,
         author: { '@type': 'Organization', name: 'Kibitzz', url: SITE + '/' },
         publisher,
-        image: SITE + '/og-image.png',
+        image: ogImage,
         mainEntityOfPage: { '@type': 'WebPage', '@id': SITE + articlePath },
       },
       breadcrumbLd([
@@ -238,9 +243,15 @@ for (const route of ROUTES) {
 
   html = replaceOnce(html, /<title>[\s\S]*?<\/title>/, '<title>' + escText(route.title) + '</title>', '<title>');
   html = setMeta(html, 'name', 'description', route.description);
+  html = setMeta(html, 'property', 'og:type', route.ogType || 'website');
   html = setMeta(html, 'property', 'og:title', route.home ? 'Kibitzz — Turn handwritten chess scoresheets into meaningful learning' : route.title);
   html = setMeta(html, 'property', 'og:description', route.description);
   html = setMeta(html, 'property', 'og:url', url);
+  if (route.ogImage) {
+    html = setMeta(html, 'property', 'og:image', route.ogImage);
+    html = setMeta(html, 'property', 'og:image:alt', route.ogImageAlt || route.title);
+    html = setMeta(html, 'name', 'twitter:image', route.ogImage);
+  }
   html = setMeta(html, 'name', 'twitter:title', route.home ? 'Kibitzz — Turn handwritten chess scoresheets into meaningful learning' : route.title);
   html = setMeta(html, 'name', 'twitter:description', route.description);
   html = replaceOnce(html, /<link\b[^>]*rel=["']?canonical["']?[^>]*>/, '<link rel="canonical" href="' + url + '"/>', 'canonical link');
