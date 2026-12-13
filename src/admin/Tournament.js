@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, downloadFile } from './api';
 import Academies from './Academies';
@@ -208,6 +208,8 @@ function Overview({ tour, reload, me }) {
 // Whether the tournament appears on the public leaderboards list (kibitzz.in/leaderboards)
 function ListedSwitch({ tour, onDone }) {
   const [listed, setListed] = useState(tour.listed !== false);
+  // Follow the server after every reload, not just the first render
+  useEffect(() => { setListed(tour.listed !== false); }, [tour.listed]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   const toggle = async () => {
@@ -237,6 +239,9 @@ function ListedSwitch({ tour, onDone }) {
           ? 'Listed on kibitzz.in/leaderboards once a round is published.'
           : 'Hidden from kibitzz.in/leaderboards. Nothing is deleted; turn it back on at any time.'}
       </p>
+      {tour.listed === undefined && (
+        <p className="bb-hint">The server didn't say whether this tournament is listed, so this switch may not match it.</p>
+      )}
       <ErrorText error={error} />
     </div>
   );

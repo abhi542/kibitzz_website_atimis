@@ -570,7 +570,7 @@ function CleanRoll({ rows, main = 'open', categories = [], onInteract, tv }) {
 
 // Live standings: the points table the backend reads from chess-results.
 // Overall (every section merged) replaces the section / category tables when it is on.
-const TV_STANDING_ROWS = 12;
+const TV_STANDING_ROWS = 8;
 
 function standingGroups(data) {
   const all = data?.boards || {};
@@ -623,7 +623,9 @@ function StandingsSlide({ data, groups, onInteract, tv }) {
       <div className="lbx-slide-head">
         <div>
           <div className="lbx-kicker"><span className="lbx-live-dot" aria-hidden="true" /> Live · from chess-results</div>
-          <h2 className="lbx-title">Standings</h2>
+          <h2 className="lbx-title">
+            Standings{tv && group && group.key !== 'overall' && <span className="lbx-stand-section"> · {group.label}</span>}
+          </h2>
           <p className="lbx-blurb">
             {data?.round_no ? `After round ${data.round_no}` : 'Current standings'}
             {updated && ` · updated ${updated}`}
@@ -632,7 +634,6 @@ function StandingsSlide({ data, groups, onInteract, tv }) {
         </div>
         <div className="lbx-head-side">
           {group?.key === 'overall' && <span className="lbx-open-tag">Overall · every player</span>}
-          {tv && groups.length > 1 && group && <span className="lbx-open-tag">{group.label}</span>}
         </div>
       </div>
       {!tv && groups.length > 1 && (
@@ -965,11 +966,13 @@ export function LeaderboardPage() {
   const awards = useMemo(() => {
     const list = content ? Object.keys(AWARDS).filter((a) => boards[a]) : [];
     return [
-      ...(standingsRows.length ? ['standings'] : []),
+      // On the TV every standings section (Open, U10, Women…) is its own slide
+      ...(standingsRows.length ? (tv ? standingsGroups.map((g) => `standings:${g.key}`) : ['standings']) : []),
       ...list,
       ...(content && academyRows.length ? ['academies'] : []),
     ];
-  }, [content, boards, academyRows, standingsRows]);
+  }, [content, boards, academyRows, standingsRows, standingsGroups, tv]);
+  const standingsGroupOf = useCallback((a) => standingsGroups.find((g) => `standings:${g.key}` === a), [standingsGroups]);
   // The main board of every award is Overall when it has lines (it already holds the
   // Open players), otherwise Open; every other group key becomes a category card
   const mainKey = useCallback((a) => (boards?.[a]?.overall?.length ? 'overall' : 'open'), [boards]);
@@ -993,6 +996,7 @@ export function LeaderboardPage() {
   const entriesFor = useCallback((a) => {
     if (a === 'academies') return academyRows;
     if (a === 'standings') return standingsRows;
+    if (a.startsWith('standings:')) return standingsGroupOf(a)?.rows || [];
     const seen = new Set();
     return [rowsFor(a), ...categoriesFor(a).map((g) => g.rows)].flat().filter((e) => {
       // Locked lines carry no game or move, so they can't be matched across boards
@@ -1002,7 +1006,7 @@ export function LeaderboardPage() {
       seen.add(k);
       return true;
     });
-  }, [rowsFor, categoriesFor, academyRows, standingsRows]);
+  }, [rowsFor, categoriesFor, academyRows, standingsRows, standingsGroupOf]);
   // The brilliant move to replay: the best in Open, else the best from a category
   const momentFor = useCallback((a) => (a === 'brilliant_move' ? entriesFor(a).find(canShowMoment) || null : null), [entriesFor]);
 
@@ -1010,7 +1014,7 @@ export function LeaderboardPage() {
   // On the TV a resting mouse must not freeze the rotation
   const running = playing && (tv || !hovering) && awards.length > 1 && !replay && !brand;
   const catPages = active ? Math.ceil(categoriesFor(active).filter((g) => g.rows.length).length / TV_CATS_PER_PAGE) : 0;
-  const pages = active === 'standings' ? standingsGroups.length : catPages;
+  const pages = active === 'standings' ? standingsGroups.length : active?.startsWith('standings:') ? 1 : catPages;
   const slideMs = tv ? Math.max(TV_SLIDE_MS, pages * TV_PAGE_MS) : SLIDE_MS;
 
   const go = useCallback((step) => {
@@ -1172,18 +1176,25 @@ export function LeaderboardPage() {
                 }}
               >
                 <div className="lbx-tabs" role="tablist">
-                  {awards.map((a, i) => (
-                    <button key={a} type="button" role="tab" aria-selected={a === active}
+                  {awards.map((a, i) => {
+                    // On the TV the standings sections share one tab that follows the section shown
+                    const section = a.startsWith('standings:');
+                    const shownSection = active.startsWith('standings:') ? active : awards.find((x) => x.startsWith('standings:'));
+                    if (section && a !== shownSection) return null;
+                    return (
+                    <button key={section ? 'standings-sections' : a} type="button" role="tab" aria-selected={a === active}
                             className={'lbx-tab' + (a === active ? ' on' : '') + (entriesFor(a).length ? '' : ' empty')}
                             onClick={() => pick(i)}>
-                      {AWARDS[a]?.short || { academies: 'Academies', standings: 'Standings' }[a]}
+                      {AWARDS[a]?.short || { academies: 'Academies', standings: 'Standings' }[a]
+                        || (a === active ? `Standings · ${standingsGroupOf(a)?.label}` : 'Standings')}
                       <span className="lbx-count">{entriesFor(a).length}</span>
                       {a === active && (
                         <span key={`${index}-${running}`} className={'lbx-progress' + (running && !reduced ? ' run' : '')}
                               style={{ animationDuration: `${slideMs}ms` }} />
                       )}
                     </button>
-                  ))}
+                    );
+                  })}
                   <span className="lbx-tabs-spacer" />
                   <button type="button" className="lbx-icon" onClick={() => { go(-1); setPlaying(false); }} aria-label="Previous award">‹</button>
                   <button type="button" className="lbx-icon" onClick={() => setPlaying(!playing)} aria-label={playing ? 'Pause rotation' : 'Play rotation'}>
@@ -1192,8 +1203,9 @@ export function LeaderboardPage() {
                   <button type="button" className="lbx-icon" onClick={() => { go(1); setPlaying(false); }} aria-label="Next award">›</button>
                 </div>
 
-                {active === 'standings' ? (
-                  <StandingsSlide key="standings" data={standings.data} groups={standingsGroups} tv={tv}
+                {active.startsWith('standings') ? (
+                  <StandingsSlide key={active} data={standings.data} tv={tv}
+                                  groups={active === 'standings' ? standingsGroups : [standingsGroupOf(active)].filter(Boolean)}
                                   onInteract={tv ? () => {} : () => setPlaying(false)} />
                 ) : active === 'clean_game' ? (
                   <CleanRoll key={`clean_game-${current}-${scope}`} rows={rowsFor(active)} main={mainKey(active)}
